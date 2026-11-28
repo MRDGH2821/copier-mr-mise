@@ -1,0 +1,16 @@
+// Config used only to run the package's step tests with `hk test`.
+// `hk test` collects tests from top-level hook steps only, so this config
+// loads every step flat via the generated `all` inventory — same pattern as
+// jdx/hk's test/builtins_tests.bats.
+// Run with: mise run pkl:test (copies this package to a scratch project first;
+// `hk test` misselects test files when the config sits in a subdirectory of a
+// git work tree.)
+amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+
+import "MrHkHooks.pkl"
+
+hooks {
+  ["check"] {
+    steps = MrHkHooks.all
+  }
+}

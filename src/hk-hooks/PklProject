@@ -1,0 +1,14 @@
+amends "pkl:Project"
+
+package {
+  name = "mr-hk-hooks"
+  authors { "MRDGH2821 <MRDGH2821@users.noreply.github.com>" }
+  version = read?("env:VERSION")?.replaceFirst("v", "") ?? "0.0.1-SNAPSHOT"
+  // The registry URI names the package (`mr-hk-hooks@<version>.zip`), even
+  // though distribution is via GitHub release URLs, not the pkl registry.
+  baseUri = "package://pkg.pkl-lang.org/github.com/MRDGH2821/mr-hk-hooks"
+  packageZipUrl = "https://github.com/MRDGH2821/copier-mr-mise/releases/download/v\(version)/\(name)@\(version).zip"
+  sourceCode = "https://github.com/MRDGH2821/copier-mr-mise"
+  sourceCodeUrlScheme = "https://github.com/MRDGH2821/copier-mr-mise/blob/\(version)/src/hk-hooks%{path}#%{line}-%{endLine}"
+  description = "Custom hk steps for MRDGH2821 projects"
+}

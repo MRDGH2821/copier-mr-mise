@@ -1,0 +1,46 @@
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+
+import "../MrHkHooks.pkl"
+import "./test/helpers.pkl"
+
+@MrHkHooks.meta {
+  category = "Sorters"
+  description = "Checks and fixes TOML key order with toml-sort"
+  mise_tools = List("pypi:toml-sort")
+}
+toml_sort = new Config.Step {
+  exclude = List("**/tombi.toml")
+  check = new Config.CommandSpec {
+    command = "toml-sort --check --sort-table-keys --sort-inline-tables {{files}}"
+    effect = "read"
+  }
+  fix = new Config.CommandSpec {
+    command = "toml-sort --in-place --sort-table-keys --sort-inline-tables {{files}}"
+    effect = "write"
+  }
+  types = List("toml")
+  tests {
+    local const testMaker = new helpers.TestMaker { filename = "file.toml" }
+    local const bad =
+      """
+      b = 2
+      [tab]
+      z = 1
+      a = 2
+
+      """
+    local const good =
+      """
+      b = 2
+
+      [tab]
+      a = 2
+      z = 1
+
+      """
+    ["check bad file"] = testMaker.checkFail(bad, 1)
+    ["check good file"] = testMaker.checkPass(good)
+    ["fix bad file"] = testMaker.fixPass(bad, good)
+    ["fix good file"] = testMaker.fixPass(good, good)
+  }
+}

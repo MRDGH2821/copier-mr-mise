@@ -1,0 +1,45 @@
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+
+import "../MrHkHooks.pkl"
+import "./test/helpers.pkl"
+
+@MrHkHooks.meta {
+  category = "Sorters"
+  description = "Sorts all keys in JSON files"
+  mise_tools = List("yq")
+}
+key_sort = new Config.Step {
+  fix = new Config.CommandSpec {
+    command =
+      """
+      failed=0
+      for f in {{ files }}; do
+      yq -iP 'sort_keys(..)' "$f" || failed=1
+      done
+      exit $failed
+      """
+    effect = "write"
+  }
+  types = List("json")
+  tests {
+    local const testMaker = new helpers.TestMaker { filename = "file.json" }
+    local const bad =
+      """
+      {"b": 1, "a": {"z": 1, "m": 2}}
+
+      """
+    local const good =
+      """
+      {
+        "a": {
+          "m": 2,
+          "z": 1
+        },
+        "b": 1
+      }
+
+      """
+    ["fix bad file"] = testMaker.fixPass(bad, good)
+    ["fix good file"] = testMaker.fixPass(good, good)
+  }
+}

@@ -1,0 +1,59 @@
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+
+import "../MrHkHooks.pkl"
+import "./test/helpers.pkl"
+
+@MrHkHooks.meta {
+  category = "Sorters"
+  description = "Sorts cspell words and ignorePaths case-insensitively"
+  mise_tools = List("yq")
+}
+cspell_sort = new Config.Step {
+  exclude = List("**/*.pkl")
+  glob =
+    List(
+      "**/.cSpell*",
+      "**/.cspell*",
+      "**/cSpell*",
+      "**/cspell*",
+      ".cSpell*",
+      ".cspell*",
+      "cSpell*",
+      "cspell*",
+    )
+  fix = new Config.CommandSpec {
+    command =
+      """
+      failed=0
+      for f in {{ files }}; do
+      yq -i '.words|= sort_by(downcase)|.ignorePaths|=sort_by(downcase)' "$f" || failed=1
+      done
+      exit $failed
+      """
+    effect = "write"
+  }
+  tests {
+    local const testMaker = new helpers.TestMaker { filename = ".cspell.json" }
+    local const bad =
+      """
+      {"words": ["b", "A"], "ignorePaths": ["Z", "a"]}
+
+      """
+    local const good =
+      """
+      {
+        "words": [
+          "A",
+          "b"
+        ],
+        "ignorePaths": [
+          "a",
+          "Z"
+        ]
+      }
+
+      """
+    ["fix bad file"] = testMaker.fixPass(bad, good)
+    ["fix good file"] = testMaker.fixPass(good, good)
+  }
+}

@@ -1,0 +1,48 @@
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+
+import "../MrHkHooks.pkl"
+import "./test/helpers.pkl"
+
+@MrHkHooks.meta {
+  category = "Text"
+  description = "Sorts tables marked with an <!-- smt --> comment"
+  mise_tools = List("github:MRDGH2821/Sort-Markdown-Tables")
+}
+sort_markdown_tables = new Config.Step {
+  check = new Config.CommandSpec {
+    command = "smt --check {{files}}"
+    effect = "read"
+  }
+  fix = new Config.CommandSpec {
+    command = "smt --in-place {{files}}"
+    effect = "write"
+  }
+  types = List("markdown")
+  tests {
+    local const testMaker = new helpers.TestMaker { filename = "file.md" }
+    local const bad =
+      """
+      <!-- smt -->
+
+      | B | A |
+      | --- | --- |
+      | 2 | 1 |
+      | 1 | 2 |
+
+      """
+    // smt writes no trailing newline.
+    local const good =
+      """
+      <!-- smt -->
+
+      | B | A |
+      | --- | --- |
+      | 1 | 2 |
+      | 2 | 1 |
+      """
+    ["check bad file"] = testMaker.checkFail(bad, 1)
+    ["check good file"] = testMaker.checkPass(good)
+    ["fix bad file"] = testMaker.fixPass(bad, good)
+    ["fix good file"] = testMaker.fixPass(good, good)
+  }
+}
