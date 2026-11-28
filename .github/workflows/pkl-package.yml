@@ -1,0 +1,38 @@
+---
+concurrency:
+  cancel-in-progress: false
+  group: ${{ github.ref }}-${{ github.workflow }}
+jobs:
+  pkl-package:
+    name: Build and attach mr-hk-hooks package
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          cache: true
+      - env:
+          VERSION: ${{ github.ref_name }}
+        name: Build package
+        run: mise run pkl:dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        name: Attach package to release
+        run: |
+          ver="${TAG#v}"
+          zip=".out/mr-hk-hooks@${ver}/mr-hk-hooks@${ver}.zip"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload --clobber "$TAG" "$zip"
+          else
+            gh release create "$TAG" "$zip" --title "$TAG" --generate-notes
+          fi
+name: pkl-package
+on: # ryl disable-line rule:truthy
+  push:
+    tags:
+      - "v*"
