@@ -10,7 +10,7 @@ import "./test/helpers.pkl"
 }
 jscpd_sort = new Config.Step {
   exclude = List("**/*.pkl")
-  glob = List("**/.jscpd*", "**/jscpd*", ".jscpd*", "jscpd*")
+  glob = List("**/{.,}jscpd*", "{.,}jscpd*")
   fix = new Config.CommandSpec {
     command =
       """

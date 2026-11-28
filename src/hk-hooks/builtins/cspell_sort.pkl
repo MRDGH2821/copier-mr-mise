@@ -10,17 +10,8 @@ import "./test/helpers.pkl"
 }
 cspell_sort = new Config.Step {
   exclude = List("**/*.pkl")
-  glob =
-    List(
-      "**/.cSpell*",
-      "**/.cspell*",
-      "**/cSpell*",
-      "**/cspell*",
-      ".cSpell*",
-      ".cspell*",
-      "cSpell*",
-      "cspell*",
-    )
+  // {.,} needs hk's empty_alternates(true) glob option.
+  glob = List("**/{.,}c{S,s}pell*", "{.,}c{S,s}pell*")
   fix = new Config.CommandSpec {
     command =
       """
