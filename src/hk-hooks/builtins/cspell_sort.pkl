@@ -9,9 +9,22 @@ import "./test/helpers.pkl"
   mise_tools = List("yq")
 }
 cspell_sort = new Config.Step {
-  exclude = List("**/*.pkl")
-  // {.,} needs hk's empty_alternates(true) glob option.
-  glob = List("**/{.,}c{S,s}pell*", "{.,}c{S,s}pell*")
+  // {.,} needs hk's empty_alternates(true) glob option. Covers cspell's
+  // supported data-format configs at the project root, in .config/, and in
+  // .vscode/ (via **/). JS/TS config files (cspell.config.js|mjs|cjs|ts|mts|cts)
+  // and commented .jsonc are matched by cspell but not sortable by yq, so they
+  // are deliberately excluded rather than failing the step.
+  glob =
+    List(
+      // keep-sorted start
+      "**/{.,}cspell.config.{json,jsonc,toml,yaml,yml}",
+      "**/{.,}cspell.{json,jsonc,yaml,yml}",
+      "**/{.,}c{S,s}pell.json",
+      "{.,}cspell.config.{json,jsonc,toml,yaml,yml}",
+      "{.,}cspell.{json,jsonc,yaml,yml}",
+      "{.,}c{S,s}pell.json"
+      // keep-sorted end
+    )
   fix = new Config.CommandSpec {
     command =
       """
@@ -46,5 +59,18 @@ cspell_sort = new Config.Step {
       """
     ["fix bad file"] = testMaker.fixPass(bad, good)
     ["fix good file"] = testMaker.fixPass(good, good)
+    ["fix bad toml config"] =
+      (testMaker.withFilename("cspell.config.toml")).fixPass(
+        """
+        words = ["b", "A"]
+        ignorePaths = ["Z", "a"]
+
+        """,
+        """
+        words = ["A", "b"]
+        ignorePaths = ["a", "Z"]
+
+        """,
+      )
   }
 }
