@@ -211,7 +211,7 @@ Generated projects use the paths as written.
 ### Template repository layout
 
 | Path                                | Purpose                                       |
-| ----------------------------------- | --------------------------------------------- |
+|-------------------------------------|-----------------------------------------------|
 | `copier.yml`                        | Copier questions, exclusions, post-copy tasks |
 | `template/`                         | Files copied into generated projects          |
 | `.github/workflows/mega-linter.yml` | MegaLinter CI configuration                   |
