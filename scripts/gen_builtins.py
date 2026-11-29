@@ -16,6 +16,10 @@ COMMAND_FIELDS = ("check", "check_list_files", "check_diff", "fix")
 PKG_DIR = "src/hk-hooks"
 OUTPUT = f"{PKG_DIR}/MrHkHooks.pkl"
 
+HK_IMPORT_URL = (
+    "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+)
+
 HEADER = """\
 // THIS FILE IS GENERATED: Run 'mise run pkl:gen' to generate.
 
