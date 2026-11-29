@@ -25,11 +25,14 @@ jobs:
         name: Attach package to release
         run: |
           ver="${TAG#v}"
-          zip=".out/mr-hk-hooks@${ver}/mr-hk-hooks@${ver}.zip"
+          # pkl resolves package://github.com/... imports by fetching the
+          # `<name>@<ver>` metadata asset first, then the zip it points to, so
+          # all four `pkl project package` outputs must be attached.
+          files=(.out/mr-hk-hooks@${ver}/mr-hk-hooks@${ver}*)
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload --clobber "$TAG" "$zip"
+            gh release upload --clobber "$TAG" "${files[@]}"
           else
-            gh release create "$TAG" "$zip" --title "$TAG" --generate-notes
+            gh release create "$TAG" "${files[@]}" --title "$TAG" --generate-notes
           fi
 name: pkl-package
 on: # ryl disable-line rule:truthy
