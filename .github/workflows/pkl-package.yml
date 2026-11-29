@@ -14,7 +14,9 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
-          cache: true
+          # No shared cache on a publishing workflow: zizmor flags cached
+          # runtime state here as cache-poisonable into the release assets.
+          cache: false
       - env:
           VERSION: ${{ github.ref_name }}
         name: Build package
@@ -28,7 +30,7 @@ jobs:
           # pkl resolves package://github.com/... imports by fetching the
           # `<name>@<ver>` metadata asset first, then the zip it points to, so
           # all four `pkl project package` outputs must be attached.
-          files=(.out/mr-hk-hooks@${ver}/mr-hk-hooks@${ver}*)
+          files=(".out/mr-hk-hooks@${ver}/mr-hk-hooks@${ver}"*)
           # Release notes: the CHANGELOG.md section for this version, written
           # by the cog bump before tagging. Fall back to generated notes if
           # the section is missing.
