@@ -40,8 +40,9 @@ POST_COMMANDS:
     tag: default
 PYTHON_DEFAULT_STYLE: ruff
 REPOSITORY_KINGFISHER_ARGUMENTS: --exclude node_modules --exclude apm_modules
-# PklProject.deps.json is a pkl lockfile, not a dotnet deps.json; osv-scanner treats it as one and fails on it
-REPOSITORY_OSV_SCANNER_FILTER_REGEX_EXCLUDE: (^|/)src/hk-hooks/PklProject\.deps\.json$
+# PklProject.deps.json is a pkl lockfile, not a dotnet deps.json; osv-scanner treats it as one and fails on it.
+# osv-scanner runs in project mode, so file filters never apply — exclude via CLI argument instead.
+REPOSITORY_OSV_SCANNER_ARGUMENTS: --experimental-exclude src/hk-hooks/PklProject.deps.json
 SHOW_ELAPSED_TIME: true
 TYPESCRIPT_DEFAULT_STYLE: prettier
 YAML_PRETTIER_PRE_COMMANDS:
