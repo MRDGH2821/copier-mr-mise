@@ -9,17 +9,22 @@ package does not have.
 import glob
 import json
 import os
-import subprocess
+import subprocess  # nosec B404
 import sys
 
 COMMAND_FIELDS = ("check", "check_list_files", "check_diff", "fix")
 PKG_DIR = "src/hk-hooks"
 OUTPUT = f"{PKG_DIR}/MrHkHooks.pkl"
 
+HK_IMPORT_URL = (
+    "package://github.com/jdx/hk/releases/download"
+    "/v2.14.0/hk@2.14.0#/Config.pkl"
+)
+
 HEADER = """\
 // THIS FILE IS GENERATED: Run 'mise run pkl:gen' to generate.
 
-import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl" as Config
+import "__HK_CONFIG_IMPORT__" as Config
 
 /// Indicator for detecting if a step is relevant to a project
 class ProjectIndicator {
@@ -61,8 +66,10 @@ class meta extends Annotation {
 
 
 def validate_effect_coverage():
+    # Runs the pinned hk package's own pkl CLI via mise shims; arguments are
+    # fixed, no untrusted input reaches the command line.
     result = subprocess.run(
-        ["pkl", "eval", OUTPUT, "--format", "json"],
+        ["pkl", "eval", OUTPUT, "--format", "json"],  # nosec
         capture_output=True,
         text=True,
         check=True,
@@ -81,7 +88,7 @@ def validate_effect_coverage():
                 missing.append(f"{name}.{field}")
     if missing:
         raise RuntimeError(
-            f"builtin commands missing effects:\n  " + "\n  ".join(sorted(missing))
+            "builtin commands missing effects:\n  " + "\n  ".join(sorted(missing))
         )
 
 
@@ -90,7 +97,7 @@ def main():
     # instead of one `import*` glob: evaluating a glob import evaluates every
     # module it matches, so a config using one builtin would pay for all.
     with open(OUTPUT, "w", newline="\n") as f:
-        f.write(HEADER)
+        f.write(HEADER.replace("__HK_CONFIG_IMPORT__", HK_IMPORT_URL))
         for filepath in sorted(glob.glob(f"{PKG_DIR}/builtins/*.pkl")):
             filename = os.path.splitext(os.path.basename(filepath))[0]
             identifier = filename.replace("-", "_")
@@ -105,7 +112,8 @@ def main():
         f.write("}\n")
 
     # pkl format exits 11 after formatting; that is expected.
-    subprocess.run(["pkl", "format", "--write", OUTPUT])
+    # Fixed arguments, no untrusted input.
+    subprocess.run(["pkl", "format", "--write", OUTPUT])  # nosec
     validate_effect_coverage()
 
 
