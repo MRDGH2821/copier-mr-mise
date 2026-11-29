@@ -42,12 +42,27 @@ use_git_credentials = true
 
 [tasks]
 ai-setup = "capa install --yes"
-check = ["hk check --all", "cog check"]
+check = [
+  "mise run pkl:gen && git diff --exit-code -- src/hk-hooks/MrHkHooks.pkl",
+  "mise run pkl:test",
+  "hk check --all",
+  "cog check"
+]
 prepare-ci = ["bun ci"]
 
 [tasks.format]
 alias = "fmt"
 run = ["hk fix --all"]
+
+[tasks."pkl:dist"]
+depends = ["pkl:gen"]
+run = "pkl project package src/hk-hooks"
+
+[tasks."pkl:gen"]
+run = "python3 scripts/gen_builtins.py"
+
+[tasks."pkl:test"]
+run = 'dst="$(mktemp -d)" && cp -r src/hk-hooks/. "$dst" && hk test --cd "$dst"; rc=$?; rm -rf "$dst"; exit $rc'
 
 [tasks.prepare]
 interactive = true
@@ -61,7 +76,7 @@ bun = "1.4.5"
 cocogitto = "7.0.0"
 cspell = "10.5.2"
 editorconfig-checker = "4.0.2"
-gh = "2.105.0"
+gh = "2.106.0"
 git-cliff = "2.14.2"
 "github:MRDGH2821/Sort-Markdown-Tables" = "0.6.0"
 "github:infragate/capa" = "2.4.0"
@@ -71,8 +86,8 @@ pkl = "0.33.1"
 "pypi:lorenzwalthert/gitignore-tidy" = "latest"
 "pypi:toml-sort" = "0.26.0"
 python = "latest"
-rumdl = "0.3.6"
+rumdl = "0.3.8"
 tombi = "1.11.3"
 typos = "1.52.2"
-uv = "0.13.9"
+uv = "0.13.10"
 yq = "4.54.3"

@@ -1,0 +1,58 @@
+// THIS FILE IS GENERATED: Run 'mise run pkl:gen' to generate.
+
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl" as Config
+
+/// Indicator for detecting if a step is relevant to a project
+class ProjectIndicator {
+  /// Exact file path to check for existence
+  file: String?
+
+  /// Glob pattern to match any file
+  glob: String?
+
+  /// Whether the glob should match files below the project root
+  recursive: Boolean?
+
+  /// Content pattern to grep for (requires file to be set)
+  contains: String?
+
+  /// Regular expression matched against each line of the file (requires file to be set)
+  contains_regex: String?
+}
+
+/// Internal class for annotating steps for documentation generation
+class meta extends Annotation {
+  /// Category for documentation grouping (e.g., "Sorters", "Config", "Text")
+  category: String?
+
+  /// Human-readable description of the step
+  description: String?
+
+  /// Project indicators for auto-detection
+  project_indicators: Listing<ProjectIndicator>?
+
+  /// mise tools that install the executables the step runs, as `mise use` arguments
+  mise_tools: List<String>?
+
+  /// Project or documentation URL for tools mise cannot install
+  homepage: String?
+}
+
+check_placeholders = import("builtins/check_placeholders.pkl").check_placeholders
+cspell_sort = import("builtins/cspell_sort.pkl").cspell_sort
+gitignore_tidy = import("builtins/gitignore_tidy.pkl").gitignore_tidy
+jscpd_sort = import("builtins/jscpd_sort.pkl").jscpd_sort
+key_sort = import("builtins/key_sort.pkl").key_sort
+sort_markdown_tables = import("builtins/sort_markdown_tables.pkl").sort_markdown_tables
+toml_sort = import("builtins/toml_sort.pkl").toml_sort
+
+// Inventory used by the effect check in scripts/gen_builtins.py.
+all = new Mapping<String, Config.Step> {
+  ["check_placeholders"] = check_placeholders
+  ["cspell_sort"] = cspell_sort
+  ["gitignore_tidy"] = gitignore_tidy
+  ["jscpd_sort"] = jscpd_sort
+  ["key_sort"] = key_sort
+  ["sort_markdown_tables"] = sort_markdown_tables
+  ["toml_sort"] = toml_sort
+}

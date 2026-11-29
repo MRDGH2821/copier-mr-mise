@@ -1,0 +1,43 @@
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+
+import "../MrHkHooks.pkl"
+import "./test/helpers.pkl"
+
+@MrHkHooks.meta {
+  category = "Config"
+  description = "Deduplicates and sorts ignore files"
+  mise_tools = List("pypi:lorenzwalthert/gitignore-tidy")
+}
+gitignore_tidy = new Config.Step {
+  glob = List("**/.*ignore", ".*ignore")
+  // gitignore-tidy has no check mode: both commands rewrite the file, so
+  // `check` declares a write effect and there are no check tests.
+  check = new Config.CommandSpec {
+    command = "gitignore-tidy {{files}}"
+    effect = "write"
+  }
+  fix = new Config.CommandSpec {
+    command = "gitignore-tidy {{files}}"
+    effect = "write"
+  }
+  tests {
+    local const testMaker = new helpers.TestMaker { filename = ".gitignore" }
+    local const bad =
+      """
+      # comment
+      /build/
+      *.log
+      /build/
+
+      """
+    local const good =
+      """
+      # comment
+      *.log
+      /build/
+
+      """
+    ["fix bad file"] = testMaker.fixPass(bad, good)
+    ["fix good file"] = testMaker.fixPass(good, good)
+  }
+}

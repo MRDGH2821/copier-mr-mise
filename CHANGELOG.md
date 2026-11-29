@@ -4,6 +4,41 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.30.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.29.0..v0.30.0) - 2026-11-29
+
+### Bug Fixes
+
+- **(hk)** match cspell supported config files in cspell-sort - ([57afd68](https://github.com/MRDGH2821/copier-mr-mise/commit/57afd68c7bc8d8c7a3c964e740efeb9b894634eb)) - MRDGH2821
+
+### Features
+
+- **(hk)** use builtins - ([c9c58a2](https://github.com/MRDGH2821/copier-mr-mise/commit/c9c58a2dc53f71f651d10985036e1fbad4ea8d45)) - MRDGH2821
+- **(hk)** add mr-hk-hooks pkl package with step tests - ([ef6be8d](https://github.com/MRDGH2821/copier-mr-mise/commit/ef6be8d637e0e30453abe245fb2c9d65c97cb476)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #32 from MRDGH2821/MRDGH2821/feat/template-tooling-attribution - ([1232b16](https://github.com/MRDGH2821/copier-mr-mise/commit/1232b16d6b1f5e309c12304c0888ec722d0dc2ca)) - Mihir Rabade
+- merge pull request #33 from MRDGH2821/automation/mise-tool-updates - ([2a9d0bd](https://github.com/MRDGH2821/copier-mr-mise/commit/2a9d0bd9993afb232bbde2ded59dc983506f0c18)) - Mihir Rabade
+- add cspell schema url - ([55aa354](https://github.com/MRDGH2821/copier-mr-mise/commit/55aa35432da8683c0c78dc10b783d727277854ca)) - MRDGH2821
+
+### Refactoring
+
+- **(hk)** consume mr-hk-hooks package in configs - ([7eafd51](https://github.com/MRDGH2821/copier-mr-mise/commit/7eafd513d1f06a3af1190a2b95283b73b3d1239f)) - MRDGH2821
+- **(hk)** compress sort step globs with alternates - ([0cb5054](https://github.com/MRDGH2821/copier-mr-mise/commit/0cb5054164671aaa0d30e7898a30decaf721369a)) - MRDGH2821
+
+### Build
+
+- **(mise)** update tool versions - ([f2155b5](https://github.com/MRDGH2821/copier-mr-mise/commit/f2155b578c5c518cd454c42f7d576b1ade72bca5)) - github-actions[bot]
+- **(mise)** update tool versions - ([5bb36e8](https://github.com/MRDGH2821/copier-mr-mise/commit/5bb36e85e5a20c861e3718c55e5d06bd64a6ae2a)) - MRDGH2821
+- **(mise)** update versions - ([f05db46](https://github.com/MRDGH2821/copier-mr-mise/commit/f05db46ba3aaad0ad22e067af0189b2184b39016)) - MRDGH2821
+
+### Ci
+
+- **(github)** build and attach mr-hk-hooks zip on tag push - ([5572291](https://github.com/MRDGH2821/copier-mr-mise/commit/5572291c7b3f27c718f90c1875cc42fb8f3b28c6)) - MRDGH2821
+- update actions - ([5a8bfe6](https://github.com/MRDGH2821/copier-mr-mise/commit/5a8bfe607970b039c45623b32e702960242cc08b)) - MRDGH2821
+
+---
+
 ## [0.29.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.28.0..v0.29.0) - 2026-11-23
 
 ### Bug Fixes

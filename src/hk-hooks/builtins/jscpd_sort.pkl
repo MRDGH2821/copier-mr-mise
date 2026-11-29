@@ -1,0 +1,49 @@
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+
+import "../MrHkHooks.pkl"
+import "./test/helpers.pkl"
+
+@MrHkHooks.meta {
+  category = "Sorters"
+  description = "Sorts jscpd ignore and reporters case-insensitively"
+  mise_tools = List("yq")
+}
+jscpd_sort = new Config.Step {
+  exclude = List("**/*.pkl")
+  glob = List("**/{.,}jscpd*", "{.,}jscpd*")
+  fix = new Config.CommandSpec {
+    command =
+      """
+      failed=0
+      for f in {{ files }}; do
+      yq -i '.ignore|= sort_by(downcase)|.reporters|=sort_by(downcase)' "$f" || failed=1
+      done
+      exit $failed
+      """
+    effect = "write"
+  }
+  tests {
+    local const testMaker = new helpers.TestMaker { filename = ".jscpd.json" }
+    local const bad =
+      """
+      {"ignore": ["B", "a"], "reporters": ["pdfFull", "console"]}
+
+      """
+    local const good =
+      """
+      {
+        "ignore": [
+          "a",
+          "B"
+        ],
+        "reporters": [
+          "console",
+          "pdfFull"
+        ]
+      }
+
+      """
+    ["fix bad file"] = testMaker.fixPass(bad, good)
+    ["fix good file"] = testMaker.fixPass(good, good)
+  }
+}

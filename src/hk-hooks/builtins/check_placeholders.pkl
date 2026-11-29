@@ -1,0 +1,42 @@
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+
+import "../MrHkHooks.pkl"
+import "./test/helpers.pkl"
+
+@MrHkHooks.meta {
+  category = "Misc"
+  description = "Fails on leftover placeholder markers"
+}
+check_placeholders = new Config.Step {
+  check = new Config.CommandSpec {
+    command =
+      "if grep -EIn '(<placeholder>|CHANGEME|FILL_ME_IN|NOCOMMIT)' {{files}}; then false; else test $? -eq 1; fi"
+    effect = "read"
+  }
+  // The exclude list keeps this step from matching its own definition and
+  // other files that legitimately mention the markers.
+  exclude =
+    List(
+      // keep-sorted start
+      ".config/cspell.json",
+      ".config/hk.pkl",
+      "src/hk-hooks/**",
+      "template/**"
+      // keep-sorted end
+    )
+  tests {
+    local const testMaker = new helpers.TestMaker { filename = "file.txt" }
+    local const bad =
+      """
+      CHANGEME
+
+      """
+    local const good =
+      """
+      done
+
+      """
+    ["check bad file"] = testMaker.checkFail(bad, 1)
+    ["check good file"] = testMaker.checkPass(good)
+  }
+}
