@@ -26,9 +26,10 @@ Copier asks whether to include Python and Ruff. The default is Yes, which adds
 the Python runtime and Ruff to mise and runs Ruff on Python files through hk.
 Use `-d use_python=false` to opt out.
 
-Use `-d use_rust=true` to install Rust, Clippy, and rustfmt through mise and
-enable Cargo formatting, checking, linting, and tests in hk. In a new project,
-create a `Cargo.toml` before running the Cargo checks.
+Use `-d use_rust=true` to install Rust, Clippy, and rustfmt through mise, add
+`Cargo.toml` and a starter library, and enable the Cargo checks in hk.
+The Python option adds `pyproject.toml`. On release, `cog bump` updates the
+enabled language manifests alongside `package.json`.
 
 ## Contributing
 

@@ -1,3 +1,4 @@
+{% raw -%}
 branch_whitelist = []
 disable_bump_commit = false
 disable_changelog = true
@@ -12,6 +13,11 @@ pre = "alpha.*"
 pre_bump_hooks = [
   "echo 'bumping from {{latest_tag|0.0.0}} to {{version_tag|0.0.1}}'",
   "bun pm version {{version}} --no-git-tag-version",
+{% endraw %}{% if use_rust %}{% raw %}
+  "cargo set-version {{version}}",
+{% endraw %}{% endif %}{% if use_python %}{% raw %}
+  "uv version {{version}} --no-sync",
+{% endraw %}{% endif %}{% raw %}
   "bunx git-cliff -o CHANGELOG.md --tag {{version_tag}}",
   "hk fix CHANGELOG.md"
 ]
@@ -44,3 +50,4 @@ path = "CHANGELOG.md"
 remote = "__FILL_ME_IN__"
 repository = "__FILL_ME_IN__"
 template = "remote"
+{% endraw %}

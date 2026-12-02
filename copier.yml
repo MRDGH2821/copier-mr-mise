@@ -12,6 +12,9 @@ _exclude:
   - "{% if not use_ai %}AGENTS.md{% endif %}"
   - "{% if not use_ai %}CLAUDE.md{% endif %}"
   - "{% if not use_ai %}capabilities.yaml{% endif %}"
+  - "{% if not use_python %}pyproject.toml{% endif %}"
+  - "{% if not use_rust %}Cargo.toml{% endif %}"
+  - "{% if not use_rust %}src/lib.rs{% endif %}"
   - .DS_Store
   - .git
   - .svn
