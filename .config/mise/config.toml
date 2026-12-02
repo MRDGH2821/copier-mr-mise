@@ -59,7 +59,7 @@ depends = ["pkl:gen"]
 run = "pkl project package src/hk-hooks"
 
 [tasks."pkl:gen"]
-run = "python3 scripts/gen_builtins.py"
+run = "bun src/scripts/gen-builtins.ts"
 
 [tasks."pkl:test"]
 run = 'dst="$(mktemp -d)" && cp -r src/hk-hooks/. "$dst" && hk test --cd "$dst"; rc=$?; rm -rf "$dst"; exit $rc'

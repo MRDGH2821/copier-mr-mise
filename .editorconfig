@@ -14,7 +14,3 @@ indent_size = unset
 
 [*.py]
 indent_size = 4
-
-# Embeds 2-space Pkl source in string literals
-[scripts/gen_builtins.py]
-indent_size = unset

@@ -46,7 +46,7 @@ key_sort = import("builtins/key_sort.pkl").key_sort
 sort_markdown_tables = import("builtins/sort_markdown_tables.pkl").sort_markdown_tables
 toml_sort = import("builtins/toml_sort.pkl").toml_sort
 
-// Inventory used by the effect check in scripts/gen_builtins.py.
+// Inventory used by the effect check in src/scripts/gen-builtins.ts.
 all = new Mapping<String, Config.Step> {
   ["check_placeholders"] = check_placeholders
   ["cspell_sort"] = cspell_sort

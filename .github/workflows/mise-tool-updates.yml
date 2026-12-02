@@ -25,7 +25,7 @@ jobs:
       - name: Upgrade pinned tools
         run: mise upgrade --bump --yes --no-prune --exclude pipx:lorenzwalthert/gitignore-tidy
       - name: Sync Copier template pins
-        run: bun run .github/scripts/sync-mise-template.ts
+        run: bun run sync:mise
       - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           add-paths: |-
