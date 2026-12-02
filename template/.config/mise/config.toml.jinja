@@ -95,6 +95,11 @@ ruff = "0.17.6"
 ty = "1.0.0"
 {% endif %}
 rumdl = "0.3.10"
+{% if use_rust %}
+mr-boxington = "1.32.0"
+"cargo:cargo-edit" = "0.13.14"
+rust = { version = "latest", mr_boxington = true, components = ["clippy", "rustfmt"] }
+{% endif %}
 tombi = "1.11.3"
 typos = "1.53.0"
 uv = "0.13.10"

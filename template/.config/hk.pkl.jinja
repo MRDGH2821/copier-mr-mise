@@ -39,6 +39,25 @@ local python = new Group {
 }
 
 {% endraw %}{% endif %}{% raw %}
+{% endraw %}{% if use_rust %}{% raw %}
+local rust_linters = new Group {
+  steps {
+    // Serialize Cargo steps that rewrite sources or share the target directory.
+    ["cargo_fmt"] = Builtins.cargo_fmt
+    ["cargo_check"] = (Builtins.cargo_check) { depends = "cargo_fmt" }
+    ["cargo_clippy"] = (Builtins.cargo_clippy) { depends = "cargo_check" }
+    ["cargo_test"] {
+      depends = "cargo_clippy"
+      glob = List("**/*.rs", "**/Cargo.toml", "tests/fixtures/**")
+      check = new CommandSpec {
+        command = "cargo test --quiet"
+        effect = "write"
+      }
+    }
+  }
+}
+
+{% endraw %}{% endif %}{% raw %}
 local text_style = new Group {
   steps {
     ["trailing-whitespace"] = Builtins.trailing_whitespace
@@ -113,6 +132,8 @@ steps = new Mapping<String, Step | Group> {
   ["config-files"] = config_files
 {% endraw %}{% if use_python %}{% raw %}
   ["python"] = python
+{% endraw %}{% endif %}{% if use_rust %}{% raw %}
+  ["rust"] = rust_linters
 {% endraw %}{% endif %}{% raw %}
   ["text-style"] = text_style
   ["markdown"] = markdown

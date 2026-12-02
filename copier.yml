@@ -133,6 +133,10 @@ use_python:
   default: true
   help: Include Python and Ruff for this project?
   type: bool
+use_rust:
+  default: false
+  help: Include Rust and Cargo checks for this project?
+  type: bool
 use_taste_skill:
   default: false
   help: Use taste-skill?
