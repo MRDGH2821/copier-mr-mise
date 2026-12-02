@@ -1,6 +1,6 @@
-amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+amends "hk:/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
+import "hk:/Builtins.pkl"
 
 import "../src/hk-hooks/MrHkHooks.pkl"
 
@@ -24,7 +24,9 @@ local secret_linters = new Group {
 
 local config_linters = new Group {
   steps {
-    ["pkl"] = Builtins.pkl
+    ["pkl"] = (Builtins.pkl) {
+      check { command = "pkl eval --external-module-reader 'hk=hk read' {{files}} >/dev/null" }
+    }
     ["pkl_format"] = Builtins.pkl_format
     ["tombi"] = (Builtins.tombi) { depends = "tombi_format" }
     ["tombi_format"] = Builtins.tombi_format

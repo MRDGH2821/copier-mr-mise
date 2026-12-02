@@ -1,7 +1,7 @@
 /// Helper for hk step tests
 module mrhk.builtins.test.helpers
 
-import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+import "hk:/Config.pkl"
 
 class TestMaker {
   /// The name of the file to run the command on.
@@ -27,7 +27,7 @@ class TestMaker {
     expectedCode: Int,
   ): Config.StepTest = new Config.StepTest {
     run = runType
-    files = outer.files
+    files = outer.files ?? List(filename)
     before = outer.before
     env = outer.env
     tmpdir = true

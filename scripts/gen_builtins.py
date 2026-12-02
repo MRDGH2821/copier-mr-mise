@@ -16,10 +16,7 @@ COMMAND_FIELDS = ("check", "check_list_files", "check_diff", "fix")
 PKG_DIR = "src/hk-hooks"
 OUTPUT = f"{PKG_DIR}/MrHkHooks.pkl"
 
-HK_IMPORT_URL = (
-    "package://github.com/jdx/hk/releases/download"
-    "/v2.14.0/hk@2.14.0#/Config.pkl"
-)
+HK_IMPORT_URL = "hk:/Config.pkl"
 
 HEADER = """\
 // THIS FILE IS GENERATED: Run 'mise run pkl:gen' to generate.
@@ -66,10 +63,12 @@ class meta extends Annotation {
 
 
 def validate_effect_coverage():
-    # Runs the pinned hk package's own pkl CLI via mise shims; arguments are
-    # fixed, no untrusted input reaches the command line.
+    # Fixed arguments, no untrusted input reaches the command line.
     result = subprocess.run(
-        ["pkl", "eval", OUTPUT, "--format", "json"],  # nosec
+        [  # nosec
+            "pkl", "eval", OUTPUT, "--format", "json",
+            "--external-module-reader", "hk=hk read",
+        ],
         capture_output=True,
         text=True,
         check=True,

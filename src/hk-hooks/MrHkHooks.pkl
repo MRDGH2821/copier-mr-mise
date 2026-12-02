@@ -1,6 +1,6 @@
 // THIS FILE IS GENERATED: Run 'mise run pkl:gen' to generate.
 
-import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl" as Config
+import "hk:/Config.pkl" as Config
 
 /// Indicator for detecting if a step is relevant to a project
 class ProjectIndicator {

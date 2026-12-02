@@ -1,4 +1,4 @@
-import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+import "hk:/Config.pkl"
 
 import "../MrHkHooks.pkl"
 import "./test/helpers.pkl"
