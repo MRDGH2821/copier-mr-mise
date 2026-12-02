@@ -19,3 +19,6 @@
 "tabWidth" = 2
 "trailingComma" = "none"
 "useTabs" = false
+
+[test]
+root = "tests"
