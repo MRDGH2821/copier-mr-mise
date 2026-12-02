@@ -32,7 +32,6 @@ local config_files = new Group {
 local text_style = new Group {
   steps {
     ["trailing-whitespace"] = Builtins.trailing_whitespace
-    ["newlines"] = Builtins.newlines
     ["mixed-line-ending"] = Builtins.mixed_line_ending
     ["editorconfig-checker"] = Builtins.editorconfig_checker
     ["fix-smart-quotes"] = Builtins.fix_smart_quotes
@@ -108,6 +107,7 @@ steps = new Mapping<String, Step | Group> {
   ["secrets"] = secrets
   ["spelling"] = spelling
   ["formatting"] = formatting
+  ["newlines"] = (Builtins.newlines) { exclusive = true }
 }
 
 hooks {
