@@ -28,6 +28,13 @@ local config_files = new Group {
   }
 }
 
+local typescript = new Group {
+  steps {
+    ["bun-check"] = MrHkHooks.bun_check
+    ["bun-test"] = MrHkHooks.bun_test
+  }
+}
+
 local text_style = new Group {
   steps {
     ["trailing-whitespace"] = Builtins.trailing_whitespace
@@ -94,6 +101,7 @@ exclude =
 steps = new Mapping<String, Step | Group> {
   ["sorting"] = sorting
   ["config-files"] = config_files
+  ["typescript"] = typescript
   ["text-style"] = text_style
   ["markdown"] = markdown
   ["repository-checks"] = repository_checks

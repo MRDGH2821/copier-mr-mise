@@ -58,6 +58,26 @@ local rust_linters = new Group {
 }
 
 {% endraw %}{% endif %}{% raw %}
+// These steps are inline until a compatible mr-hk-hooks release includes them.
+local typescript = new Group {
+  steps {
+    ["bun-check"] {
+      glob = "**/*.{ts,tsx,mts,cts}"
+      check = new CommandSpec {
+        command = new Command { argv = List("bun", "check", "--no-script") }
+        effect = "read"
+      }
+    }
+    ["bun-test"] {
+      glob = List("**/*.{ts,tsx,mts,cts}", "bunfig.toml", "package.json")
+      check = new CommandSpec {
+        command = new Command { argv = List("bun", "test", "--pass-with-no-tests") }
+        effect = "write"
+      }
+    }
+  }
+}
+
 local text_style = new Group {
   steps {
     ["trailing-whitespace"] = Builtins.trailing_whitespace
@@ -135,6 +155,7 @@ steps = new Mapping<String, Step | Group> {
 {% endraw %}{% endif %}{% if use_rust %}{% raw %}
   ["rust"] = rust_linters
 {% endraw %}{% endif %}{% raw %}
+  ["typescript"] = typescript
   ["text-style"] = text_style
   ["markdown"] = markdown
   ["repository-checks"] = repository_checks

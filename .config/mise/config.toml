@@ -45,7 +45,6 @@ ai-setup = "capa install --yes"
 check = [
   "mise run pkl:gen && git diff --exit-code -- src/hk-hooks/MrHkHooks.pkl",
   "mise run pkl:test",
-  "mise run test",
   "hk check --all",
   "cog check"
 ]
