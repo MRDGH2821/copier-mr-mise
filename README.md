@@ -29,7 +29,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, checks, and template validat
 To compare the repository root with the template, run:
 
 ```sh
-bun src/scripts/diff-template.ts
+mise run diff:template
 ```
 
 The command lists files unique to either directory and matching files that differ, without showing their contents. It excludes the template directory itself, Git metadata, dependencies, worktrees, and local tool caches. Like `diff`, it exits with status 1 when differences are found.

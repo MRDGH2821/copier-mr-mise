@@ -45,10 +45,14 @@ ai-setup = "capa install --yes"
 check = [
   "mise run pkl:gen && git diff --exit-code -- src/hk-hooks/MrHkHooks.pkl",
   "mise run pkl:test",
+  "mise run test",
   "hk check --all",
   "cog check"
 ]
+"diff:template" = "bun run diff:template"
 prepare-ci = ["bun ci"]
+"sync:mise" = "bun run sync:mise"
+test = "bun run test"
 
 [tasks.format]
 alias = "fmt"
@@ -59,7 +63,7 @@ depends = ["pkl:gen"]
 run = "pkl project package src/hk-hooks"
 
 [tasks."pkl:gen"]
-run = "bun src/scripts/gen-builtins.ts"
+run = "bun run pkl:gen"
 
 [tasks."pkl:test"]
 run = 'dst="$(mktemp -d)" && cp -r src/hk-hooks/. "$dst" && hk test --cd "$dst"; rc=$?; rm -rf "$dst"; exit $rc'

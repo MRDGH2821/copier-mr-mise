@@ -130,7 +130,9 @@ mise run check
 ```
 
 The `fmt` task formats the repository. Review its diff before committing.
-The `check` task runs hk checks and validates commit history with cocogitto.
+The `check` task verifies generated Pkl, runs the hk and Bun tests, runs hk
+checks, and validates commit history with cocogitto. To run just the Bun tests,
+use `mise run test`.
 These tasks are defined in `.config/mise/config.toml`.
 
 For a smaller formatting change, pass the affected files to
