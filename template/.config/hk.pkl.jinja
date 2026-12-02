@@ -24,7 +24,8 @@ local config_files = new Group {
     ["pkl-format"] = Builtins.pkl_format
     ["tombi-format"] = Builtins.tombi_format
     ["tombi"] = (Builtins.tombi) { depends = "tombi-format" }
-    ["ryl"] = Builtins.ryl
+    ["ryl"] = (Builtins.ryl) { depends = "ryl-format" }
+    ["ryl-format"] = Builtins.ryl_format
   }
 }
 
