@@ -32,7 +32,9 @@ local config_files = new Group {
 {% endraw %}{% if use_python %}{% raw %}
 local python = new Group {
   steps {
-    ["ruff"] = Builtins.ruff
+    ["ruff"] = (Builtins.ruff) { depends = "ruff-format" }
+    ["ruff-format"] = Builtins.ruff_format
+    ["ty"] = Builtins.ty
   }
 }
 
