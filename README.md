@@ -22,6 +22,10 @@ mise exec copier -- copier update
 
 Copier will warn you about scripts. Review them in [copier.yml](./copier.yml)
 
+Copier asks whether to include Python and Ruff. The default is Yes, which adds
+the Python runtime and Ruff to mise and runs Ruff on Python files through hk.
+Use `-d use_python=false` to opt out.
+
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, checks, and template validation.

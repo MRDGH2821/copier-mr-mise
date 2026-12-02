@@ -29,6 +29,14 @@ local config_files = new Group {
   }
 }
 
+{% endraw %}{% if use_python %}{% raw %}
+local python = new Group {
+  steps {
+    ["ruff"] = Builtins.ruff
+  }
+}
+
+{% endraw %}{% endif %}{% raw %}
 local text_style = new Group {
   steps {
     ["trailing-whitespace"] = Builtins.trailing_whitespace
@@ -101,6 +109,9 @@ exclude =
 steps = new Mapping<String, Step | Group> {
   ["sorting"] = sorting
   ["config-files"] = config_files
+{% endraw %}{% if use_python %}{% raw %}
+  ["python"] = python
+{% endraw %}{% endif %}{% raw %}
   ["text-style"] = text_style
   ["markdown"] = markdown
   ["repository-checks"] = repository_checks
