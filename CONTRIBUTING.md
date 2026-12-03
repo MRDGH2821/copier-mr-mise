@@ -133,6 +133,8 @@ The `fmt` task formats the repository. Review its diff before committing.
 The `check` task verifies generated Pkl, runs the hook tests and hk checks,
 and validates commit history with cocogitto. The hk checks include Bun type
 checking and tests. To run just the Bun tests, use `mise run test`.
+The Copier update test uses Git and `uvx` to run Copier; the first run may need
+network access to install Copier. The test uses a temporary template and projects.
 These tasks are defined in `.config/mise/config.toml`.
 
 For a smaller formatting change, pass the affected files to
