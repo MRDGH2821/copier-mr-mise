@@ -1,10 +1,12 @@
 ---
 concurrency:
   cancel-in-progress: false
-  group: ${{ github.ref }}-${{ github.workflow }}
+  group: ${{ github.run_id }}-${{ github.workflow }}
 jobs:
   pkl-package:
+    if: ${{ needs.release-tags.outputs.tags != '[]' }}
     name: Build and attach mr-hk-hooks package
+    needs: release-tags
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -12,18 +14,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ matrix.tag }}
       - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           # No shared cache on a publishing workflow: zizmor flags cached
           # runtime state here as cache-poisonable into the release assets.
           cache: false
       - env:
-          VERSION: ${{ github.ref_name }}
+          VERSION: ${{ matrix.tag }}
         name: Build package
         run: mise run pkl:dist
       - env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ matrix.tag }}
         name: Attach package to release
         run: |
           ver="${TAG#v}"
@@ -50,8 +53,33 @@ jobs:
           else
             gh release create "$TAG" "${files[@]}" --title "$TAG" "${notes[@]}"
           fi
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ${{ fromJSON(needs.release-tags.outputs.tags) }}
+  release-tags:
+    name: Find newly merged release tags
+    outputs:
+      tags: ${{ steps.tags.outputs.tags }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - env:
+          AFTER: ${{ github.sha }}
+          BEFORE: ${{ github.event.before }}
+        id: tags
+        run: |
+          set -euo pipefail
+          git cat-file -e "${BEFORE}^{commit}"
+          tags=$(git tag --list 'v*' --merged "$AFTER" --no-merged "$BEFORE" | jq -R -s -c 'split("\n") | map(select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+([+-][0-9A-Za-z.-]+)?$")))')
+          printf 'tags=%s\n' "$tags" >> "$GITHUB_OUTPUT"
 name: pkl-package
 on: # ryl disable-line rule:truthy
   push:
-    tags:
-      - "v*"
+    branches:
+      - main
