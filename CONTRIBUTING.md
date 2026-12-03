@@ -152,6 +152,13 @@ Fix hook failures and retry without bypassing the hooks.
 Correct spelling errors. Add legitimate project terms to `.config/cspell.json`.
 CI also runs MegaLinter. Read its reports and `.mega-linter.yml` when a check fails.
 
+## Releases
+
+Push the release tag before merging the release pull request into `main` using a
+merge commit. The package workflow publishes tags newly reachable from `main`
+after that merge. A tag pushed after its commit is already on `main` does not
+trigger publication.
+
 ## Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
