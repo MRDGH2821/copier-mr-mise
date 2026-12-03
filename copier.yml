@@ -1,4 +1,8 @@
 ---
+_envops:
+  keep_trailing_newline: true
+  lstrip_blocks: true
+  trim_blocks: true
 _exclude:
   # keep-sorted start
   - "*.py[co]"
