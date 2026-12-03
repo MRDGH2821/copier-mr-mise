@@ -4,6 +4,43 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.32.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.31.1..v0.32.0) - 2026-12-03
+
+### Bug Fixes
+
+- **(copier)** avoid project hooks in update preview - ([9c80830](https://github.com/MRDGH2821/copier-mr-mise/commit/9c8083082526f967ddf43a262325f929aa83c585)) - MRDGH2821
+- **(copier)** avoid project hooks in update preview - ([44b67e4](https://github.com/MRDGH2821/copier-mr-mise/commit/44b67e49c492570317b2116963bf25ab72048d4a)) - MRDGH2821
+- **(github)** fetch full history for commit checks - ([3b03368](https://github.com/MRDGH2821/copier-mr-mise/commit/3b03368ed4e713367c2625740f311baf3d0eaf12)) - MRDGH2821
+- **(github)** publish releases after merge - ([2053309](https://github.com/MRDGH2821/copier-mr-mise/commit/2053309426cf43ddfd6a19ad8a4c0b4649592598)) - MRDGH2821
+- **(mise)** add uv deps - ([643c296](https://github.com/MRDGH2821/copier-mr-mise/commit/643c2968560bdec996a50870dbda8f707d5b7c91)) - MRDGH2821
+
+### Documentation
+
+- add release workflow research - ([2244976](https://github.com/MRDGH2821/copier-mr-mise/commit/2244976f365c4a11aca6a8445a16d0027e6e44ab)) - MRDGH2821
+
+### Features
+
+- **(mise)** synchronize template-only tool pins - ([35091a9](https://github.com/MRDGH2821/copier-mr-mise/commit/35091a9135d3adfbe6c5760a1ade87addca2ed10)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #46 from MRDGH2821/MRDGH2821/fix/jinja-whitespace - ([97f23bd](https://github.com/MRDGH2821/copier-mr-mise/commit/97f23bda5b566dc4055f43ba9b647435e7721e5d)) - Mihir Rabade
+- merge pull request #49 from MRDGH2821/MRDGH2821/copier-workflow-investigation - ([4389318](https://github.com/MRDGH2821/copier-mr-mise/commit/4389318430c4967bc76f371590200fc83a620843)) - Mihir Rabade
+- merge pull request #48 from MRDGH2821/MRDGH2821/fix/mise-uv-deps - ([ee40263](https://github.com/MRDGH2821/copier-mr-mise/commit/ee402635304f18d6bc00e89bd5c7e5c1e079a06f)) - Mihir Rabade
+- merge pull request #50 from MRDGH2821/MRDGH2821/feat/sync-template-tool-pins - ([3531437](https://github.com/MRDGH2821/copier-mr-mise/commit/3531437087b83b78f05b916d517ee19866d32f30)) - Mihir Rabade
+- merge pull request #53 from MRDGH2821/MRDGH2821/docs/release-workflows-research - ([3dae16f](https://github.com/MRDGH2821/copier-mr-mise/commit/3dae16fc151ee89b7bd67619ee0e11c833709835)) - Mihir Rabade
+
+### Tests
+
+- **(copier)** verify uv dependency updates - ([f6104b3](https://github.com/MRDGH2821/copier-mr-mise/commit/f6104b3538d31fc734724ffa0dccdf0b3a7ea21f)) - MRDGH2821
+
+### Build
+
+- **(mise)** pin tools - ([c98e70c](https://github.com/MRDGH2821/copier-mr-mise/commit/c98e70c7dd2f15a631867f0eb3db2c70d1708140)) - MRDGH2821
+- **(mise)** update pins - ([5cdb070](https://github.com/MRDGH2821/copier-mr-mise/commit/5cdb070114a9eec8350be28fb7d201cf9c9f4ab8)) - MRDGH2821
+
+---
+
 ## [0.31.1](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.31.0..v0.31.1) - 2026-12-03
 
 ### Bug Fixes
