@@ -892,7 +892,7 @@ uv = { path = "locks/pypi-toml-sort/0.26.0", digest = "sha256:5a8dd78e2436abec27
 [[tools.python]]
 version = "3.15.2"
 backend = "core:python"
-specifiers = ["latest"]
+specifiers = ["3.15.2"]
 
 [tools.python."platforms.linux-arm64"]
 checksum = "sha256:0f23351c03b39beb880de668976074fcc3c082d9c3b03d0b43185632b2b270a0"
