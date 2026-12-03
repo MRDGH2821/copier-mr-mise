@@ -133,7 +133,7 @@ use_ai:
   help: Include Capa-managed agent instructions and skills?
   type: bool
 use_python:
-  default: true
+  default: false
   help: Include Python and Ruff for this project?
   type: bool
 use_rust:
