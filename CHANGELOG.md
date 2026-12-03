@@ -4,6 +4,81 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.31.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.30.0..v0.31.0) - 2026-12-03
+
+### Bug Fixes
+
+- **(copier)** preserve GitLab workflow shell indentation - ([967ac9f](https://github.com/MRDGH2821/copier-mr-mise/commit/967ac9f49abb29481a01e71dc511ab7286f348f9)) - MRDGH2821
+- **(github)** attach all pkl package assets to releases - ([5d06ccc](https://github.com/MRDGH2821/copier-mr-mise/commit/5d06cccbbc15cf87f9f0a7e80665d004b1d9e230)) - MRDGH2821
+- **(github)** satisfy shellcheck and zizmor in release workflow - ([322a4bc](https://github.com/MRDGH2821/copier-mr-mise/commit/322a4bc453ed9f6c8eccd03e3113d308b3cf4bef)) - MRDGH2821
+- **(hk)** run the newline fixer last - ([41c4b7d](https://github.com/MRDGH2821/copier-mr-mise/commit/41c4b7d60e6cab0354245e136006c5a130748a38)) - MRDGH2821
+- **(hk)** check agent instruction files - ([365b0d5](https://github.com/MRDGH2821/copier-mr-mise/commit/365b0d5b29bf0e7c8dc716d6aaeaa78809e1186d)) - MRDGH2821
+- **(hk)** bump the template hook package version - ([86ddbdd](https://github.com/MRDGH2821/copier-mr-mise/commit/86ddbdd3d42f6fcbdeebe0c27dbcb9f7b5ed1153)) - MRDGH2821
+- **(megalinter)** skip osv-scanner false positive on pkl deps.json - ([008d6a6](https://github.com/MRDGH2821/copier-mr-mise/commit/008d6a6bdf0196497152779022894a809aa74441)) - MRDGH2821
+- **(megalinter)** exclude pkl deps.json via osv-scanner argument - ([3d313af](https://github.com/MRDGH2821/copier-mr-mise/commit/3d313af57cb27c49b9e292ceb95031378e55e5e9)) - MRDGH2821
+- **(megalinter)** exclude package dir from osv-scanner - ([8a35855](https://github.com/MRDGH2821/copier-mr-mise/commit/8a35855ae616ab5e7809eb81511d430012f38fa0)) - MRDGH2821
+- **(megalinter)** name the fix-PR base branch on PR events - ([31079e3](https://github.com/MRDGH2821/copier-mr-mise/commit/31079e3023c8e75f4b7b402330929af6cb5a4547)) - MRDGH2821
+- **(zed)** use the template diff package script - ([95c6bdb](https://github.com/MRDGH2821/copier-mr-mise/commit/95c6bdb12630b4ec8e421d568fa0c483c4a5171c)) - MRDGH2821
+
+### Documentation
+
+- fix AGENTS.md table separator widths - ([1686899](https://github.com/MRDGH2821/copier-mr-mise/commit/168689970a9855cd06bea34920a0ae1d737f6b30)) - MRDGH2821
+
+### Features
+
+- **(copier)** make Python and Ruff optional - ([3235ac1](https://github.com/MRDGH2821/copier-mr-mise/commit/3235ac1a9b303193f0d3057c44b74a2ba6651187)) - MRDGH2821
+- **(copier)** add optional Rust tooling and Cargo checks - ([5f61d0d](https://github.com/MRDGH2821/copier-mr-mise/commit/5f61d0d4b7dbc3b38b21a7bdb32692b3b5c6e8ef)) - MRDGH2821
+- **(copier)** scaffold language manifests and bump their versions - ([ab329f5](https://github.com/MRDGH2821/copier-mr-mise/commit/ab329f5d49f143103bd51d65eae8a47a52eee896)) - MRDGH2821
+- **(hk)** use embedded hk modules in custom hooks - ([7ffe3eb](https://github.com/MRDGH2821/copier-mr-mise/commit/7ffe3eb95c66fef6cf85f1c3a0a2dad7d31f1932)) - MRDGH2821
+- **(hk)** add ryl format - ([29c164b](https://github.com/MRDGH2821/copier-mr-mise/commit/29c164bf66d4cfdc43c6c40541d1f0c157f51cba)) - MRDGH2821
+- **(hk)** add Bun type checking and test hooks - ([dbb5f3b](https://github.com/MRDGH2821/copier-mr-mise/commit/dbb5f3b2daabf4400e96e4f7b91b393083434f27)) - MRDGH2821
+- **(zed)** compare the active file with its template - ([ec28054](https://github.com/MRDGH2821/copier-mr-mise/commit/ec280547bd7e616753dc303932659fff6acc662a)) - MRDGH2821
+- replace repo name with project name - ([99e8098](https://github.com/MRDGH2821/copier-mr-mise/commit/99e8098ae09bdc7441bf8c76cdf90f619464cb44)) - MRDGH2821
+- add bunfig schema - ([4e953d7](https://github.com/MRDGH2821/copier-mr-mise/commit/4e953d76de9b89182074100bf538eef18934f158)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- **(cspell)** add nosec to dictionary - ([0aab244](https://github.com/MRDGH2821/copier-mr-mise/commit/0aab2440d4d08176c407ab4e6178957fc924b1da)) - MRDGH2821
+- **(cspell)** update words - ([7bff3a8](https://github.com/MRDGH2821/copier-mr-mise/commit/7bff3a819cff5b1b5e2322c2d2ba74a2d96ddd6f)) - MRDGH2821
+- **(cspell)** update words - ([9913d0c](https://github.com/MRDGH2821/copier-mr-mise/commit/9913d0c106e4d079ee70205948d8b5b815d2fdec)) - MRDGH2821
+- **(hk)** add more linters - ([a96f27e](https://github.com/MRDGH2821/copier-mr-mise/commit/a96f27e2d9a69319ead4a98ba7bb3b69fb611a13)) - MRDGH2821
+- merge pull request #35 from MRDGH2821/MRDGH2821/feat/mr-hk-hooks-package - ([7ee4bcf](https://github.com/MRDGH2821/copier-mr-mise/commit/7ee4bcf06216a84e429793f4a944b2fea97b285f)) - Mihir Rabade
+- merge pull request #38 from MRDGH2821/megalinter/fix-pkl-release-stack - ([b6ac9f9](https://github.com/MRDGH2821/copier-mr-mise/commit/b6ac9f91a44054ff6a1e1584e29d46d8e04e4615)) - Mihir Rabade
+- merge pull request #41 from MRDGH2821/automation/mise-tool-updates - ([e3f22b1](https://github.com/MRDGH2821/copier-mr-mise/commit/e3f22b13f4136a38f863860e9ce57d296f3e90ea)) - Mihir Rabade
+- install instructions - ([9eb2ec5](https://github.com/MRDGH2821/copier-mr-mise/commit/9eb2ec56be6ea1664c0b39583a26b6d84af3c86e)) - MRDGH2821
+- sync with root - ([436d69f](https://github.com/MRDGH2821/copier-mr-mise/commit/436d69f3ffb2a31a8c25c5565185f688f98598ab)) - MRDGH2821
+- remove dependencies field - ([6adc3dc](https://github.com/MRDGH2821/copier-mr-mise/commit/6adc3dcb85ef45e8b2516d3a1a77de743a246766)) - MRDGH2821
+- remove rust code - ([f7bbff2](https://github.com/MRDGH2821/copier-mr-mise/commit/f7bbff22a293cceb62537b8760030b02512a31d5)) - MRDGH2821
+- merge pull request #42 from MRDGH2821/MRDGH2821/feat/language-version-manifests - ([829312a](https://github.com/MRDGH2821/copier-mr-mise/commit/829312a0acf902057a2f14c29d97cb77e5024473)) - Mihir Rabade
+
+### Refactoring
+
+- **(copier)** consolidate repository scripts in TypeScript - ([99fb267](https://github.com/MRDGH2821/copier-mr-mise/commit/99fb267bfff5086dd4f9e29f031a52d9b2847a9a)) - MRDGH2821
+- **(hk)** group lint steps by purpose - ([ca13028](https://github.com/MRDGH2821/copier-mr-mise/commit/ca13028204f903376c8229c8673b0536f5ae3292)) - MRDGH2821
+
+### Style
+
+- **(hk)** satisfy bandit and flake8 in gen_builtins - ([f189a89](https://github.com/MRDGH2821/copier-mr-mise/commit/f189a89fb2df7e7bc760957223c9b4e6a5fc8af4)) - MRDGH2821
+
+### Tests
+
+- **(mise)** set the Bun test directory - ([0f588f6](https://github.com/MRDGH2821/copier-mr-mise/commit/0f588f65e0a5f4f8ca28a7c14368ef4d91a47ae3)) - MRDGH2821
+
+### Build
+
+- **(mise)** update tool versions - ([1aa9a7a](https://github.com/MRDGH2821/copier-mr-mise/commit/1aa9a7a6016d2e05527d20470e987757f34d95db)) - github-actions[bot]
+- **(mise)** expose repository Bun scripts as tasks - ([5b6c5fb](https://github.com/MRDGH2821/copier-mr-mise/commit/5b6c5fbc0f9a4fa1c13a30fa898093321499f43b)) - MRDGH2821
+- **(mise)** pin ruff - ([78219ca](https://github.com/MRDGH2821/copier-mr-mise/commit/78219ca438b9b0460d96198e991e973dd5ed0320)) - MRDGH2821
+- **(mise)** update versions & locks - ([96b4efa](https://github.com/MRDGH2821/copier-mr-mise/commit/96b4efae7130a866b15a31b8b5a25e6ec4d74918)) - MRDGH2821
+- update lockfiles - ([3ecef83](https://github.com/MRDGH2821/copier-mr-mise/commit/3ecef83579ee003227aff5730e4b69856208da9a)) - MRDGH2821
+
+### Ci
+
+- **(github)** use changelog section as release note - ([29d0ca7](https://github.com/MRDGH2821/copier-mr-mise/commit/29d0ca786a79e7a9e84ddfb1109d704a353322e4)) - MRDGH2821
+- **(github)** use the mise task to sync template pins - ([ec3a4a4](https://github.com/MRDGH2821/copier-mr-mise/commit/ec3a4a4aa6c9a28c200be36edc20ab5f851ef2c5)) - MRDGH2821
+
+---
+
 ## [0.30.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.29.0..v0.30.0) - 2026-11-29
 
 ### Bug Fixes
