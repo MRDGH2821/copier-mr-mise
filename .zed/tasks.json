@@ -69,7 +69,7 @@
   },
   {
     "allow_concurrent_runs": false,
-    "args": ["src/scripts/diff-template-file.ts", "$ZED_FILE"],
+    "args": ["run", "diff:template-file", "$ZED_FILE"],
     "command": "bun",
     "cwd": "$ZED_WORKTREE_ROOT",
     "hide": "on_success",
