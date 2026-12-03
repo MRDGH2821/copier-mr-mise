@@ -1,6 +1,11 @@
 [deps.bun]
 auto = true
 
+{% if use_python %}
+[deps.uv]
+auto = true
+{% endif %}
+
 {% if use_ai %}
 [deps.capabilities]
 auto = true
