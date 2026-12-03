@@ -120,6 +120,13 @@ If it affects update behavior or migrations, test `copier update` from the relev
 previous template version and inspect the resulting changes.
 Include the tested answers and starting version in your pull request.
 
+To update template tool pins, run `mise upgrade --bump` for the root tools, then
+`mise run sync:mise`. The sync uses root pins for shared tools and resolves the
+latest versions of template-only pinned tools. It leaves `latest` requests
+unchanged unless the root config pins that tool. Run `mise run sync:mise --pin`
+to resolve and pin remaining `latest` requests in the template. If a version
+cannot be resolved, the command warns and keeps that `latest` request.
+
 ## Format and check your changes
 
 Run the configured tasks from the repository root:
