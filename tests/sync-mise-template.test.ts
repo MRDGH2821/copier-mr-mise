@@ -14,7 +14,7 @@ test("syncs CI-specific CLI versions into the template pins", async () => {
     await mkdir(join(root, "template/.config/mise"), { recursive: true });
     await mkdir(join(root, ".config/mise"), { recursive: true });
     await cp(
-      resolve(import.meta.dir, "../.github/scripts/sync-mise-template.ts"),
+      resolve(import.meta.dir, "../src/scripts/sync-mise-template.ts"),
       script
     );
     await writeFile(join(root, ".config/mise/config.toml"), "[tools]\n");

@@ -5,12 +5,13 @@ detect-arch:
       dotenv: arch.env
   image: jdxcode/mise:latest
   script:
+    # prettier-ignore
     - |
-      case "$(uname -m)" in
-        x86_64) echo "MISE_ARCH=amd64" ;;
-        aarch64 | arm64) echo "MISE_ARCH=arm64" ;;
-        *) echo "MISE_ARCH=$(uname -m)" ;;
-      esac > arch.env
+        case "$(uname -m)" in
+          x86_64) echo "MISE_ARCH=amd64" ;;
+          aarch64 | arm64) echo "MISE_ARCH=arm64" ;;
+          *) echo "MISE_ARCH=$(uname -m)" ;;
+        esac > arch.env
 mise-check:
   before_script:
     - apt-get update && apt-get install -y --no-install-recommends curl ca-certificates tar libatomic1 git

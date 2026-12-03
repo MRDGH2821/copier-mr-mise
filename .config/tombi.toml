@@ -41,3 +41,7 @@ include = [
   ".mise.toml",
   "mise.toml"
 ]
+
+[[schemas]]
+path = "https://www.schemastore.org/bunfig.json"
+include = ["bunfig.toml"]

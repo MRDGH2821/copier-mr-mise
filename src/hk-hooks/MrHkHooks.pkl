@@ -1,6 +1,6 @@
 // THIS FILE IS GENERATED: Run 'mise run pkl:gen' to generate.
 
-import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl" as Config
+import "hk:/Config.pkl" as Config
 
 /// Indicator for detecting if a step is relevant to a project
 class ProjectIndicator {
@@ -38,6 +38,8 @@ class meta extends Annotation {
   homepage: String?
 }
 
+bun_check = import("builtins/bun_check.pkl").bun_check
+bun_test = import("builtins/bun_test.pkl").bun_test
 check_placeholders = import("builtins/check_placeholders.pkl").check_placeholders
 cspell_sort = import("builtins/cspell_sort.pkl").cspell_sort
 gitignore_tidy = import("builtins/gitignore_tidy.pkl").gitignore_tidy
@@ -46,8 +48,10 @@ key_sort = import("builtins/key_sort.pkl").key_sort
 sort_markdown_tables = import("builtins/sort_markdown_tables.pkl").sort_markdown_tables
 toml_sort = import("builtins/toml_sort.pkl").toml_sort
 
-// Inventory used by the effect check in scripts/gen_builtins.py.
+// Inventory used by the effect check in src/scripts/gen-builtins.ts.
 all = new Mapping<String, Config.Step> {
+  ["bun_check"] = bun_check
+  ["bun_test"] = bun_test
   ["check_placeholders"] = check_placeholders
   ["cspell_sort"] = cspell_sort
   ["gitignore_tidy"] = gitignore_tidy

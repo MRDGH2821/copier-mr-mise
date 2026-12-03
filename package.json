@@ -3,14 +3,18 @@
   "version": "0.30.0",
   "license": "MIT",
   "scripts": {
+    "bump:hk-template": "bun src/scripts/bump-hk-template.ts",
+    "diff:template": "bun src/scripts/diff-template.ts",
     "fmt": "bun fmt",
-    "sync:mise": "bun .github/scripts/sync-mise-template.ts"
+    "pkl:gen": "bun src/scripts/gen-builtins.ts",
+    "sync:mise": "bun src/scripts/sync-mise-template.ts",
+    "test": "bun test"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4"
+    "@types/bun": "^1.4.5"
   },
   "engines": {
-    "bun": "^1.4.4"
+    "bun": "^1.4.5"
   },
   "engineStrict": true
 }

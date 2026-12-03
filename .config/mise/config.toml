@@ -48,7 +48,10 @@ check = [
   "hk check --all",
   "cog check"
 ]
+"diff:template" = "bun run diff:template"
 prepare-ci = ["bun ci"]
+"sync:mise" = "bun run sync:mise"
+test = "bun run test"
 
 [tasks.format]
 alias = "fmt"
@@ -59,7 +62,7 @@ depends = ["pkl:gen"]
 run = "pkl project package src/hk-hooks"
 
 [tasks."pkl:gen"]
-run = "python3 scripts/gen_builtins.py"
+run = "bun run pkl:gen"
 
 [tasks."pkl:test"]
 run = 'dst="$(mktemp -d)" && cp -r src/hk-hooks/. "$dst" && hk test --cd "$dst"; rc=$?; rm -rf "$dst"; exit $rc'
@@ -89,5 +92,5 @@ python = "latest"
 rumdl = "0.3.10"
 tombi = "1.11.3"
 typos = "1.53.0"
-uv = "0.13.10"
+uv = "0.13.11"
 yq = "4.54.3"
