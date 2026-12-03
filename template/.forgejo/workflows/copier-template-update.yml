@@ -86,8 +86,8 @@ jobs:
           preview_dir="${RUNNER_TEMP}/copier-preview"
           git worktree add --detach "${preview_dir}" "${FORGEJO_SHA}"
           cd "${preview_dir}"
-          mise install uv
-          mise exec uv -- uvx --from copier copier update --defaults --skip-tasks --trust
+          # Installing copier inside the project runs its hooks and can dirty the tree.
+          mise --cd "${RUNNER_TEMP}" --no-config exec copier -- copier update --defaults --skip-tasks --trust
           git add -N -A
           if git diff --quiet "${FORGEJO_SHA}" --; then
             echo "update_available=false" >> "${FORGEJO_OUTPUT}"
