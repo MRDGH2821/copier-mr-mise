@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.31.1](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.31.0..v0.31.1) - 2026-12-03
+
+### Bug Fixes
+
+- **(copier)** trim template block whitespace - ([b2537ad](https://github.com/MRDGH2821/copier-mr-mise/commit/b2537ade29cf228af91778d9a05a6bcf7e8bcb60)) - MRDGH2821
+- ensure jinja template is rendered - ([5f50e3e](https://github.com/MRDGH2821/copier-mr-mise/commit/5f50e3e0b92301328406db3be218a4e2aed20f13)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #45 from MRDGH2821/MRDGH2821/release/v0.31.0 - ([0b473eb](https://github.com/MRDGH2821/copier-mr-mise/commit/0b473ebb512c9bb7dc0cc1f6570a119d90685e7d)) - Mihir Rabade
+- don't use python by default - ([33fbf6b](https://github.com/MRDGH2821/copier-mr-mise/commit/33fbf6bc14612b96b3db5ca9951d80fe855b652c)) - MRDGH2821
+
+---
+
 ## [0.31.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.30.0..v0.31.0) - 2026-12-03
 
 ### Bug Fixes

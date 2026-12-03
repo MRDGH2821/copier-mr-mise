@@ -1,4 +1,8 @@
 ---
+_envops:
+  keep_trailing_newline: true
+  lstrip_blocks: true
+  trim_blocks: true
 _exclude:
   # keep-sorted start
   - "*.py[co]"
@@ -133,7 +137,7 @@ use_ai:
   help: Include Capa-managed agent instructions and skills?
   type: bool
 use_python:
-  default: true
+  default: false
   help: Include Python and Ruff for this project?
   type: bool
 use_rust:
