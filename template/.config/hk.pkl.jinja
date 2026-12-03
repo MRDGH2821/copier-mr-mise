@@ -1,6 +1,6 @@
-amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+amends "hk:/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
+import "hk:/Builtins.pkl"
 
 // Keep this version pinned to the latest copier-mr-mise release; the zip is
 // attached to each `v*` release by .github/workflows/pkl-package.yml.
@@ -20,7 +20,9 @@ local sorting = new Group {
 
 local config_files = new Group {
   steps {
-    ["pkl"] = Builtins.pkl
+    ["pkl"] = (Builtins.pkl) {
+      check { command = "pkl eval --external-module-reader 'hk=hk read' {{files}} >/dev/null" }
+    }
     ["pkl-format"] = Builtins.pkl_format
     ["tombi-format"] = Builtins.tombi_format
     ["tombi"] = (Builtins.tombi) { depends = "tombi-format" }
@@ -61,20 +63,8 @@ local rust_linters = new Group {
 // These steps are inline until a compatible mr-hk-hooks release includes them.
 local typescript = new Group {
   steps {
-    ["bun-check"] {
-      glob = "**/*.{ts,tsx,mts,cts}"
-      check = new CommandSpec {
-        command = new Command { argv = List("bun", "check", "--no-script") }
-        effect = "read"
-      }
-    }
-    ["bun-test"] {
-      glob = List("**/*.{ts,tsx,mts,cts}", "bunfig.toml", "package.json")
-      check = new CommandSpec {
-        command = new Command { argv = List("bun", "test", "--pass-with-no-tests") }
-        effect = "write"
-      }
-    }
+    ["bun-check"] = MrHkHooks.bun_check
+    ["bun-test"] = MrHkHooks.bun_test
   }
 }
 
@@ -141,7 +131,7 @@ exclude =
     "**/mise/locks/**",
     "**/npm-shrinkwrap.json",
     "**/package-lock.json",
-    "**/pnpm-lock.yaml",
+    "**/pnpm-lock.yaml"
     // "AGENTS.md",
     // "CLAUDE.md"
     // keep-sorted end

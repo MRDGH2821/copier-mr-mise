@@ -126,9 +126,7 @@ servers:
     id: mise
     type: mcp
 skills:
-  - id: tag-message
-    type: inline
-    def:
+  - def:
       content: |
         ---
         name: tag-message
@@ -150,6 +148,8 @@ skills:
         commits, report that and stop. Otherwise, output only a clear one- or
         two-line annotation summarizing the most meaningful changes. Do not
         create, modify, or push tags.
+    id: tag-message
+    type: inline
   - def:
       description: Guide for managing capabilities with capa CLI
       repo: infragate/capa@capabilities-manager
