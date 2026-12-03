@@ -3,6 +3,7 @@
   "version": "0.30.0",
   "license": "MIT",
   "scripts": {
+    "bump:hk-template": "bun src/scripts/bump-hk-template.ts",
     "diff:template": "bun src/scripts/diff-template.ts",
     "fmt": "bun fmt",
     "pkl:gen": "bun src/scripts/gen-builtins.ts",
