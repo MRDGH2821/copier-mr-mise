@@ -40,10 +40,6 @@ POST_COMMANDS:
     tag: default
 PYTHON_DEFAULT_STYLE: ruff
 REPOSITORY_KINGFISHER_ARGUMENTS: --exclude node_modules --exclude apm_modules
-# PklProject.deps.json is a pkl lockfile, not a dotnet deps.json; osv-scanner treats it as one and
-# fails on it. osv-scanner runs in project mode (file filters never apply) and its excludes match
-# directories only (v2.3.8), so exclude the whole package dir — pkl sources, no package manifests.
-REPOSITORY_OSV_SCANNER_ARGUMENTS: --experimental-exclude src/hk-hooks
 SHOW_ELAPSED_TIME: true
 SPELL_LYCHEE_UNSECURED_ENV_VARIABLES:
   - GITHUB_TOKEN
