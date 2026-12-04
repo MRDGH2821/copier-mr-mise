@@ -4,6 +4,45 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.33.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.32.0..v0.33.0) - 2026-12-04
+
+### Bug Fixes
+
+- **(copier)** remove starter Typst file from template - ([0f025d6](https://github.com/MRDGH2821/copier-mr-mise/commit/0f025d677896e7cabcdc0eadb1294da678a1e95c)) - MRDGH2821
+- **(copier)** remove starter Typst file from template - ([22b7a19](https://github.com/MRDGH2821/copier-mr-mise/commit/22b7a195952d43879b748500ca11db45814f411a)) - MRDGH2821
+- **(hk)** exclude tombi.toml from sorting - ([527fc4f](https://github.com/MRDGH2821/copier-mr-mise/commit/527fc4f68354cc95ac3d826b30b2b316ba4e61fe)) - MRDGH2821
+- **(hk)** exclude manifests from sorting - ([22afc5d](https://github.com/MRDGH2821/copier-mr-mise/commit/22afc5d47f9c361f374344b84467c04e9a0fe72a)) - MRDGH2821
+- **(megalinter)** allow lychee to access github env var in ci - ([c909513](https://github.com/MRDGH2821/copier-mr-mise/commit/c9095130a04da59399c3e22a3349fb9f655d05fc)) - MRDGH2821
+- **(megalinter)** remove redundant config from template - ([79d8175](https://github.com/MRDGH2821/copier-mr-mise/commit/79d8175a3339113df375f0d347c8d795f06f413d)) - MRDGH2821
+- add template file diff script - ([f166ba2](https://github.com/MRDGH2821/copier-mr-mise/commit/f166ba2b36617d0bb49b99e9ccd0e582cff67f79)) - MRDGH2821
+
+### Features
+
+- **(copier)** add Typst template option - ([95bf52b](https://github.com/MRDGH2821/copier-mr-mise/commit/95bf52b3fb5d29344bcc20e2a686fc7be7daccf0)) - MRDGH2821
+- **(copier)** add Typst template option - ([ec94c8a](https://github.com/MRDGH2821/copier-mr-mise/commit/ec94c8a59c598357d1466a27a2ad6dc63ed9d0e2)) - MRDGH2821
+- **(mise)** sync Bun engine versions - ([4306d54](https://github.com/MRDGH2821/copier-mr-mise/commit/4306d54751538425a3a53432e9d2a330986ceeb4)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #55 from MRDGH2821/MRDGH2821/release/v0.32.0 - ([8b32d26](https://github.com/MRDGH2821/copier-mr-mise/commit/8b32d26407b766b741795a05175fdb74befc62c6)) - Mihir Rabade
+- merge pull request #56 from MRDGH2821/automation/mise-tool-updates - ([35fd9ad](https://github.com/MRDGH2821/copier-mr-mise/commit/35fd9adf941120691d7d437785e9a03e146cf683)) - Mihir Rabade
+- remove unwanted deps & scripts - ([4d513c1](https://github.com/MRDGH2821/copier-mr-mise/commit/4d513c18aec7fd27c40a387e0f1e8b3b577bc960)) - MRDGH2821
+- merge pull request #57 from MRDGH2821/MRDGH2821/feat/sync-bun-version - ([c67e174](https://github.com/MRDGH2821/copier-mr-mise/commit/c67e17480a80840c24bf25833cb32197c5a7517d)) - Mihir Rabade
+- disable markdown table formatter - ([0a14112](https://github.com/MRDGH2821/copier-mr-mise/commit/0a1411250939c8174006a919f2a9511ee5ec09a6)) - MRDGH2821
+- merge pull request #58 from MRDGH2821/MRDGH2821/feat/add-typst-option - ([e5af455](https://github.com/MRDGH2821/copier-mr-mise/commit/e5af4558bf80c59433b4314578e14666e876ead4)) - Mihir Rabade
+- disable markdown table formatter - ([35538f1](https://github.com/MRDGH2821/copier-mr-mise/commit/35538f167f9b883c22b2c61e6efd2aea15b20524)) - MRDGH2821
+- merge pull request #60 from MRDGH2821/MRDGH2821/feat/add-typst-option - ([3c13aa3](https://github.com/MRDGH2821/copier-mr-mise/commit/3c13aa32c56eb88c38648545e10326b0030d03d4)) - Mihir Rabade
+
+### Build
+
+- **(mise)** update tool versions - ([7fd76ed](https://github.com/MRDGH2821/copier-mr-mise/commit/7fd76ed44ed4412fe25cc269a30f4ee7078fcc89)) - github-actions[bot]
+- **(mise)** add Bun type definitions - ([eb5167c](https://github.com/MRDGH2821/copier-mr-mise/commit/eb5167ce7014aadd5b8f85cccac2917d15307889)) - MRDGH2821
+- **(mise)** update version & locks - ([9ee54c2](https://github.com/MRDGH2821/copier-mr-mise/commit/9ee54c282462d705d10cefbde798b5b911b37b87)) - MRDGH2821
+- **(mise)** update version & locks - ([04052fa](https://github.com/MRDGH2821/copier-mr-mise/commit/04052fa0ce610dd547bcb03692d3735817a1b0c4)) - MRDGH2821
+- remove lock file - ([da8a14e](https://github.com/MRDGH2821/copier-mr-mise/commit/da8a14e424ba25200a873631863dbfa118cfbbd8)) - MRDGH2821
+
+---
+
 ## [0.32.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.31.1..v0.32.0) - 2026-12-03
 
 ### Bug Fixes
