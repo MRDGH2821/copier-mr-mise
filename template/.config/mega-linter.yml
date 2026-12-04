@@ -45,6 +45,8 @@ REPOSITORY_KINGFISHER_ARGUMENTS: --exclude node_modules --exclude apm_modules
 # directories only (v2.3.8), so exclude the whole package dir — pkl sources, no package manifests.
 REPOSITORY_OSV_SCANNER_ARGUMENTS: --experimental-exclude src/hk-hooks
 SHOW_ELAPSED_TIME: true
+SPELL_LYCHEE_UNSECURED_ENV_VARIABLES:
+  - GITHUB_TOKEN
 TYPESCRIPT_DEFAULT_STYLE: prettier
 YAML_PRETTIER_PRE_COMMANDS:
   - command: npm i -g bun
