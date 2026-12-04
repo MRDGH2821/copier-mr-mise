@@ -6,13 +6,9 @@
     "bump:hk-template": "bun src/scripts/bump-hk-template.ts",
     "diff:template": "bun src/scripts/diff-template.ts",
     "diff:template-file": "bun src/scripts/diff-template-file.ts",
-    "fmt": "bun fmt",
     "pkl:gen": "bun src/scripts/gen-builtins.ts",
     "sync:mise": "bun src/scripts/sync-mise-template.ts",
     "test": "bun test"
-  },
-  "devDependencies": {
-    "@types/bun": "^1.4.5"
   },
   "engines": {
     "bun": "^1.4.5"
