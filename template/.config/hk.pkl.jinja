@@ -13,7 +13,15 @@ local sorting = new Group {
     ["cspell-sort"] = MrHkHooks.cspell_sort
     ["jscpd-sort"] = MrHkHooks.jscpd_sort
     ["key-sort"] = MrHkHooks.key_sort
-    ["toml-sort"] = MrHkHooks.toml_sort
+    ["toml-sort"] = (MrHkHooks.toml_sort) { exclude = List(
+      "**/.config/tombi.toml",
+      {% endraw %}{% if use_python %}{% raw %}
+      "**/pyproject.toml",
+      {% endraw %}{% endif %}{% raw %}
+      {% endraw %}{% if use_rust %}{% raw %}
+      "**/Cargo.toml",
+      {% endraw %}{% endif %}{% raw %}
+    ) }
     ["gitignore-tidy"] = MrHkHooks.gitignore_tidy
   }
 }
