@@ -105,6 +105,11 @@ mr-boxington = "1.32.0"
 "cargo:cargo-edit" = "0.13.14"
 rust = { version = "1.100.1", mr_boxington = true, components = ["clippy", "rustfmt"] }
 {% endif %}
+{% if use_typst %}
+tinymist = "0.15.12"
+typst = "0.15.1"
+typstyle = "0.15.3"
+{% endif %}
 tombi = "1.11.3"
 typos = "1.53.0"
 uv = "0.13.12"

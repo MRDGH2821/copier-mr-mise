@@ -68,6 +68,15 @@ local rust_linters = new Group {
 }
 
 {% endraw %}{% endif %}{% raw %}
+{% endraw %}{% if use_typst %}{% raw %}
+local typst = new Group {
+  steps {
+    ["tinymist"] = (Builtins.tinymist) { depends = "typstyle" }
+    ["typstyle"] = Builtins.typstyle
+  }
+}
+
+{% endraw %}{% endif %}{% raw %}
 // These steps are inline until a compatible mr-hk-hooks release includes them.
 local typescript = new Group {
   steps {
@@ -152,6 +161,8 @@ steps = new Mapping<String, Step | Group> {
   ["python"] = python
 {% endraw %}{% endif %}{% if use_rust %}{% raw %}
   ["rust"] = rust_linters
+{% endraw %}{% endif %}{% if use_typst %}{% raw %}
+  ["typst"] = typst
 {% endraw %}{% endif %}{% raw %}
   ["typescript"] = typescript
   ["text-style"] = text_style

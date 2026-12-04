@@ -19,6 +19,7 @@ _exclude:
   - "{% if not use_python %}pyproject.toml{% endif %}"
   - "{% if not use_rust %}Cargo.toml{% endif %}"
   - "{% if not use_rust %}src/lib.rs{% endif %}"
+  - "{% if not use_typst %}main.typ{% endif %}"
   - .DS_Store
   - .git
   - .svn
@@ -149,3 +150,7 @@ use_taste_skill:
   help: Use taste-skill?
   type: bool
   when: "{{ use_ai }}"
+use_typst:
+  default: false
+  help: Include Typst, Tinymist, and Typstyle for this project?
+  type: bool

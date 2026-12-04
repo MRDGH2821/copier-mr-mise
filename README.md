@@ -31,6 +31,9 @@ Use `-d use_rust=true` to install Rust, Clippy, and rustfmt through mise, add
 The Python option adds `pyproject.toml`. On release, `cog bump` updates the
 enabled language manifests alongside `package.json`.
 
+Use `-d use_typst=true` to install Typst, Tinymist, and Typstyle, add a starter
+document, and enable Typst linting and formatting through hk.
+
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, checks, and template validation.
