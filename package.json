@@ -7,6 +7,7 @@
     "diff:template": "bun src/scripts/diff-template.ts",
     "diff:template-file": "bun src/scripts/diff-template-file.ts",
     "pkl:gen": "bun src/scripts/gen-builtins.ts",
+    "sync:bun": "bun src/scripts/sync-bun-version.ts",
     "sync:mise": "bun src/scripts/sync-mise-template.ts",
     "test": "bun test"
   },

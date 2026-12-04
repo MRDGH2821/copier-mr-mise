@@ -22,12 +22,16 @@ jobs:
         run: mise upgrade --bump --yes --no-prune --exclude pipx:lorenzwalthert/gitignore-tidy
       - name: Sync Copier template pins
         run: mise run sync:mise
+      - name: Sync Bun engine versions
+        run: bun run sync:bun
       - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           add-paths: |-
             .config/mise/config.toml
             .config/mise/mise.lock
+            package.json
             template/.config/mise/config.toml.jinja
+            template/package.json.jinja
           body: Scheduled update of the mise tool pins and lockfile.
           branch: automation/mise-tool-updates
           commit-message: "build(mise): update tool versions"

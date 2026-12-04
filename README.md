@@ -35,6 +35,8 @@ enabled language manifests alongside `package.json`.
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, checks, and template validation.
 
+Run `bun run sync:bun` to update both package engine versions from the root mise Bun pin.
+
 To compare the repository root with the template, run:
 
 ```sh
