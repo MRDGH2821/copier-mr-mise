@@ -1,6 +1,6 @@
 {
   "name": "copier-mr-mise",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "license": "MIT",
   "scripts": {
     "bump:hk-template": "bun src/scripts/bump-hk-template.ts",
