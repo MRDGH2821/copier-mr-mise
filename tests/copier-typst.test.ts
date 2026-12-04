@@ -48,7 +48,6 @@ test("renders Typst tools and hooks only when enabled", async () => {
       for (const builtin of ["tinymist", "typstyle"]) {
         expect(hooks.includes(`Builtins.${builtin}`)).toBe(enabled);
       }
-      expect(await Bun.file(join(project, "main.typ")).exists()).toBe(enabled);
     }
   } finally {
     await rm(root, { recursive: true, force: true });

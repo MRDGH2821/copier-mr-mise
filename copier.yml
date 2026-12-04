@@ -19,7 +19,6 @@ _exclude:
   - "{% if not use_python %}pyproject.toml{% endif %}"
   - "{% if not use_rust %}Cargo.toml{% endif %}"
   - "{% if not use_rust %}src/lib.rs{% endif %}"
-  - "{% if not use_typst %}main.typ{% endif %}"
   - .DS_Store
   - .git
   - .svn
