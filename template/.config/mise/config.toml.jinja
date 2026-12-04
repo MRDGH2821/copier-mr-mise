@@ -80,7 +80,7 @@ gh = "2.106.0"
 {% endif %}
 git-cliff = "2.14.2"
 {% if ci == 'gitlab' %}
-glab = "1.134.0"
+glab = "1.135.0"
 {% endif %}
 "github:MRDGH2821/Sort-Markdown-Tables" = "0.6.0"
 {% if use_taste_skill %}
@@ -105,7 +105,12 @@ mr-boxington = "1.32.0"
 "cargo:cargo-edit" = "0.13.14"
 rust = { version = "1.100.1", mr_boxington = true, components = ["clippy", "rustfmt"] }
 {% endif %}
-tombi = "1.11.3"
+{% if use_typst %}
+tinymist = "0.15.12"
+typst = "0.15.1"
+typstyle = "0.15.3"
+{% endif %}
+tombi = "1.11.4"
 typos = "1.53.0"
 uv = "0.13.12"
 yq = "4.54.3"

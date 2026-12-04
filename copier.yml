@@ -149,3 +149,7 @@ use_taste_skill:
   help: Use taste-skill?
   type: bool
   when: "{{ use_ai }}"
+use_typst:
+  default: false
+  help: Include Typst, Tinymist, and Typstyle for this project?
+  type: bool
