@@ -327,10 +327,10 @@ url = "https://github.com/cocogitto/cocogitto/releases/download/7.0.0/cocogitto-
 url_api = "https://api.github.com/repos/cocogitto/cocogitto/releases/assets/366659399"
 
 [[tools.cspell]]
-version = "10.6.0"
-aube = { path = "locks/cspell/10.6.0", digest = "sha256:1b15090f9b4b6c0be5b2018ea7f0511eadb34d4f4e37923cd8ce75e82124653b" }
+version = "10.7.0"
+aube = { path = "locks/cspell/10.7.0", digest = "sha256:372bc003ddffc6824f4cf227d3b738006a4328ed3fd55baaf9f6b1c8f208c2cd" }
 backend = "npm:cspell"
-specifiers = ["10.6.0"]
+specifiers = ["10.7.0"]
 
 [tools.cspell.provenance]
 repository = "github.com/streetsidesoftware/cspell"
@@ -905,8 +905,8 @@ url = "https://github.com/astral-sh/python-build-standalone/releases/download/20
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64"]
-checksum = "blake3:9662b09ce8fe04f5ad4111ad0f4d741936f6c45c353c7ac6085207cf5de2497c"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2+20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "blake3:ebeb398ee9addc5c7640e0b5e6a19febb201364e91bb1e28c15af6dd83754be6"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64-baseline"]
