@@ -41,9 +41,17 @@ test("renders Typst tools and hooks only when enabled", async () => {
       const config = Bun.TOML.parse(
         await readFile(join(project, ".config/mise/config.toml"), "utf8")
       ) as { tools: Record<string, string> };
+      const typstConfigPath = join(project, ".config/mise/conf.d/typst.toml");
+      expect(await Bun.file(typstConfigPath).exists()).toBe(enabled);
+      const typstConfig = enabled
+        ? (Bun.TOML.parse(await readFile(typstConfigPath, "utf8")) as {
+            tools: Record<string, string>;
+          })
+        : { tools: {} };
       const hooks = await readFile(join(project, ".config/hk.pkl"), "utf8");
       for (const tool of ["typst", "tinymist", "typstyle"]) {
-        expect(tool in config.tools).toBe(enabled);
+        expect(tool in config.tools).toBe(false);
+        expect(tool in typstConfig.tools).toBe(enabled);
       }
       for (const builtin of ["tinymist", "typstyle"]) {
         expect(hooks.includes(`Builtins.${builtin}`)).toBe(enabled);
