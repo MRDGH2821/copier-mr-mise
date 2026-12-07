@@ -27,10 +27,12 @@ jobs:
       - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           add-paths: |-
+            .config/mise/conf.d
             .config/mise/config.toml
             .config/mise/mise.lock
             package.json
-            template/.config/mise/config.toml.jinja
+            template/.config/mise/conf.d
+            template/.config/mise/config.toml
             template/package.json.jinja
           body: Scheduled update of the mise tool pins and lockfile.
           branch: automation/mise-tool-updates
