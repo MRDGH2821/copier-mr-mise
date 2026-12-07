@@ -29,7 +29,7 @@
     "artipacked",
     "Brussee",
     "bunx",
-    "Capa",
+    "capa",
     "Capify",
     "clippy",
     "cocogitto",
@@ -37,7 +37,6 @@
     "devenv",
     "direnv",
     "dotenv",
-    "envops",
     "esac",
     "forgejo",
     "gitea",
@@ -48,7 +47,6 @@
     "kiro",
     "Leonxlnx",
     "lorenzwalthert",
-    "lstrip",
     "mattpocock",
     "MRDGH",
     "multica",
@@ -65,6 +63,7 @@
     "tombi",
     "topo",
     "treefmt",
+    "typst",
     "venv",
     "ZIZMOR"
   ]
