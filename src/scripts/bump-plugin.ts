@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
 
+/* jscpd:ignore-start */
 const version = Bun.argv[2];
 if (
   !version ||
@@ -7,6 +8,7 @@ if (
 ) {
   throw new Error("Pass the release version without the v prefix.");
 }
+/* jscpd:ignore-end */
 
 const path = resolve(
   import.meta.dir,
