@@ -1,6 +1,6 @@
 version: 1
 generator: capa@2.4.0
-generatedAt: '2026-11-11T20:50:13.925Z'
+generatedAt: '2026-12-07T00:48:42.791Z'
 skills:
   - id: atomic-commits
     source: github
@@ -16,31 +16,31 @@ skills:
     skillName: bootstrap
     requestedVersion: null
     requestedRef: null
-    resolvedRef: d7af1197d4214599b8143794212b6094c9096d99
-    resolvedVersion: v2.4.0
+    resolvedRef: 1e9baa45d78db4f7f6755ee651fb8abcadeece95
+    resolvedVersion: v2.5.0
   - id: capabilities-manager
     source: github
     repo: infragate/capa
     skillName: capabilities-manager
     requestedVersion: null
     requestedRef: null
-    resolvedRef: d7af1197d4214599b8143794212b6094c9096d99
-    resolvedVersion: v2.4.0
+    resolvedRef: 1e9baa45d78db4f7f6755ee651fb8abcadeece95
+    resolvedVersion: v2.5.0
   - id: gh
     source: github
     repo: cli/cli
     skillName: gh
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 63837fb778d6a39f02be0ce76ff89f2bc8d74bdc
-    resolvedVersion: v2.103.3
+    resolvedRef: 9171e63e7e6028db976bd064d9f65ce62c93d2ff
+    resolvedVersion: v2.106.1
   - id: git-commit
     source: github
     repo: github/awesome-copilot
     skillName: git-commit
     requestedVersion: null
     requestedRef: null
-    resolvedRef: eaaffd5d020b756a2777a4b1b161d2bdc126d9a0
+    resolvedRef: 43a11657b19afaa96568f4736a14f80583b8f583
     resolvedVersion: null
 plugins:
   - id: caveman
@@ -50,10 +50,10 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 1e91f1306d602d4ca23618701b1185575ae1869b
-    resolvedVersion: v4.1.0
+    resolvedRef: 35c0b3066f039a5e49f07faec2585270da15e37f
+    resolvedVersion: v5.1.0
     manifestName: caveman
-    manifestVersion: 4.1.0
+    manifestVersion: 5.1.0
   - id: mattpocock-skills
     source: github
     repo: mattpocock/skills
@@ -83,7 +83,7 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: f17abc015e99d519a2e5d88b11e5b29b7b6cb05b
+    resolvedRef: 84f515dc061f9159f04f64254910f48ce55c4b8e
     resolvedVersion: null
     manifestName: paad
     manifestVersion: 2.1.0
