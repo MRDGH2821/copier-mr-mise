@@ -1,0 +1,2 @@
+[tools]
+"forgejo:forgejo-contrib/forgejo-cli" = "0.7.0"

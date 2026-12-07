@@ -20,5 +20,9 @@ postinstall = [{ task = "ai-setup" }]
 [tasks]
 ai-setup = "capa install --yes"
 
+[tasks.prepare]
+interactive = true
+run = [{ task = "ai-setup" }]
+
 [tools]
 "github:infragate/capa" = "2.5.0"

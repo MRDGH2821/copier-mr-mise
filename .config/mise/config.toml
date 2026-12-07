@@ -6,8 +6,6 @@ HK_MISE = 1
 
 [hooks]
 # Automatically install/update git hooks when tools are installed.
-# Then reconcile agent capabilities — capa is installed as a mise tool, so it
-# is guaranteed present by the time postinstall runs.
 postinstall = ["hk install --mise"]
 
 [settings]
@@ -46,7 +44,7 @@ run = 'dst="$(mktemp -d)" && cp -r src/hk-hooks/. "$dst" && hk test --cd "$dst";
 
 [tasks.prepare]
 interactive = true
-run = ["bun install", { task = "ai-setup" }]
+run = ["bun install"]
 
 [tools]
 "aqua:google/keep-sorted" = "0.11.0"
@@ -56,7 +54,6 @@ bun = "1.4.5"
 cocogitto = "7.0.0"
 cspell = "10.7.0"
 editorconfig-checker = "4.0.2"
-gh = "2.106.1"
 git-cliff = "2.14.2"
 "github:MRDGH2821/Sort-Markdown-Tables" = "0.6.0"
 hk = { version = "2.15.0", workflow = "release.yml" }

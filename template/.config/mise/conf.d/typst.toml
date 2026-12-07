@@ -1,0 +1,4 @@
+[tools]
+tinymist = "0.15.12"
+typst = "0.15.1"
+typstyle = "0.15.3"
