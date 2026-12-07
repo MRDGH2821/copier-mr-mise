@@ -618,75 +618,75 @@ url = "https://github.com/MRDGH2821/Sort-Markdown-Tables/releases/download/v0.6.
 url_api = "https://api.github.com/repos/MRDGH2821/Sort-Markdown-Tables/releases/assets/638572241"
 
 [[tools."github:infragate/capa"]]
-version = "2.4.0"
+version = "2.5.0"
 backend = "github:infragate/capa"
-specifiers = ["2.4.0"]
+specifiers = ["2.5.0"]
 
 [tools."github:infragate/capa"."platforms.linux-arm64"]
-checksum = "sha256:1f7cfcd552379a980af682e4db6ca4ea3c5ac5f06b21565f1d466b2e7068c4e9"
+checksum = "sha256:b29d1782ecf576707b3b26d86ec920f96bfbb294246e4f2e7ee10ca232b1ee8b"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-aarch64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700433"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-aarch64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794496"
 
 [tools."github:infragate/capa"."platforms.linux-arm64-musl"]
-checksum = "sha256:1f7cfcd552379a980af682e4db6ca4ea3c5ac5f06b21565f1d466b2e7068c4e9"
+checksum = "sha256:b29d1782ecf576707b3b26d86ec920f96bfbb294246e4f2e7ee10ca232b1ee8b"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-aarch64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700433"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-aarch64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794496"
 
 [tools."github:infragate/capa"."platforms.linux-x64"]
-checksum = "sha256:759c5b7a63aff3d67e6a0014a2529f2090e8ed140c5d27c573a2fc013591b54e"
+checksum = "sha256:8dbf2db1b39505f42e71dc87ec4fa645dbb597ece152a86f8ca163cdd6c780a2"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700420"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794508"
 
 [tools."github:infragate/capa"."platforms.linux-x64-baseline"]
-checksum = "sha256:759c5b7a63aff3d67e6a0014a2529f2090e8ed140c5d27c573a2fc013591b54e"
+checksum = "sha256:8dbf2db1b39505f42e71dc87ec4fa645dbb597ece152a86f8ca163cdd6c780a2"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700420"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794508"
 
 [tools."github:infragate/capa"."platforms.linux-x64-musl"]
-checksum = "sha256:759c5b7a63aff3d67e6a0014a2529f2090e8ed140c5d27c573a2fc013591b54e"
+checksum = "sha256:8dbf2db1b39505f42e71dc87ec4fa645dbb597ece152a86f8ca163cdd6c780a2"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700420"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794508"
 
 [tools."github:infragate/capa"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:759c5b7a63aff3d67e6a0014a2529f2090e8ed140c5d27c573a2fc013591b54e"
+checksum = "sha256:8dbf2db1b39505f42e71dc87ec4fa645dbb597ece152a86f8ca163cdd6c780a2"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700420"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794508"
 
 [tools."github:infragate/capa"."platforms.macos-arm64"]
-checksum = "sha256:8e6df8c147b1cf9dfc3aafabbacc6d35c6b6f9038ec97da9f59ced3d114d70c3"
+checksum = "sha256:8d2dcc98462ca86a5dc238c896532835baf6b75c5805246e3b2599ef6f92b6bf"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-aarch64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700430"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-aarch64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794510"
 
 [tools."github:infragate/capa"."platforms.macos-x64"]
-checksum = "sha256:2a7859984c2a5a824d0575cc4900bd80775f24125cc5608dc5c6b062389dcfdf"
+checksum = "sha256:7a6f04c02227f64d981edddbf5b77d0b05cb35916150cf6f34921d9e8d864cda"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-x86_64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700421"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794500"
 
 [tools."github:infragate/capa"."platforms.macos-x64-baseline"]
-checksum = "sha256:2a7859984c2a5a824d0575cc4900bd80775f24125cc5608dc5c6b062389dcfdf"
+checksum = "sha256:7a6f04c02227f64d981edddbf5b77d0b05cb35916150cf6f34921d9e8d864cda"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-x86_64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700421"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794500"
 
 [tools."github:infragate/capa"."platforms.windows-x64"]
-checksum = "sha256:cb91e1ff1175f2128c71bb228f6d0d3cdbd2edae2bec24901a914cc3c3461669"
+checksum = "sha256:90513d1c7991e613d4051b60d34a7927c87e8f39babf02201878dd6745baccff"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-x86_64-pc-windows-msvc.exe"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700428"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-pc-windows-msvc.exe"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794502"
 
 [tools."github:infragate/capa"."platforms.windows-x64-baseline"]
-checksum = "sha256:cb91e1ff1175f2128c71bb228f6d0d3cdbd2edae2bec24901a914cc3c3461669"
+checksum = "sha256:90513d1c7991e613d4051b60d34a7927c87e8f39babf02201878dd6745baccff"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.4.0/capa-x86_64-pc-windows-msvc.exe"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/669700428"
+url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-pc-windows-msvc.exe"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794502"
 
 [[tools.hk]]
 version = "2.15.0"
