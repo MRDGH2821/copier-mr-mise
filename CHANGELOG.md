@@ -4,6 +4,70 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.34.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.33.0..v0.34.0) - 2026-12-07
+
+### Bug Fixes
+
+- **(copier)** update exclusions and tests for split configs - ([42301e7](https://github.com/MRDGH2821/copier-mr-mise/commit/42301e79fcda707ac8f666f2022d7f7557adc399)) - MRDGH2821
+- **(mise)** drop template-only source path from ai config - ([d459ad7](https://github.com/MRDGH2821/copier-mr-mise/commit/d459ad73ee25d45459b9e8078f1499fd86f135a1)) - MRDGH2821
+- correct TOML syntax in template capa config - ([1c16334](https://github.com/MRDGH2821/copier-mr-mise/commit/1c163340313075a55f209ace39ab068e5e5e7e91)) - MRDGH2821
+
+### Documentation
+
+- update capa and mise config paths - ([a54e2bd](https://github.com/MRDGH2821/copier-mr-mise/commit/a54e2bd1e2d7447fd2dd7a92d306a28e96fcb0e0)) - MRDGH2821
+
+### Features
+
+- **(cocogitto)** sync plugin manifest version on bump - ([14a66b4](https://github.com/MRDGH2821/copier-mr-mise/commit/14a66b496b7f5bcbb792c3210d0369a4f8092c15)) - MRDGH2821
+- extract tag-message into copier-mr-mise agent plugin - ([ce91ddf](https://github.com/MRDGH2821/copier-mr-mise/commit/ce91ddf04c0b70f334500112f1401a443da7acf8)) - MRDGH2821
+- add prepare-release skill to copier-mr-mise plugin - ([ad6dbbb](https://github.com/MRDGH2821/copier-mr-mise/commit/ad6dbbb7c09b67bf59049739f56fc566bdd931f0)) - MRDGH2821
+- add prepare-pre-release skill to copier-mr-mise plugin - ([d3ec2ca](https://github.com/MRDGH2821/copier-mr-mise/commit/d3ec2caeb9cbb48b72be33f0cd0f76f449b5f762)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- **(cspell)** update word lists - ([909ee6e](https://github.com/MRDGH2821/copier-mr-mise/commit/909ee6ecf69e756a3f26e76a82d1dc24188989e4)) - MRDGH2821
+- **(hk)** ignore manifest toml files - ([31c5025](https://github.com/MRDGH2821/copier-mr-mise/commit/31c50256ee2ec556a2853b4ce2b1734c039d462e)) - MRDGH2821
+- **(jscpd)** ignore duplicated SemVer check in bump-plugin - ([d2113a3](https://github.com/MRDGH2821/copier-mr-mise/commit/d2113a38f306682cf2794571f99488cfe0fa09be)) - MRDGH2821
+- **(zed)** update diff task config paths - ([17dbe84](https://github.com/MRDGH2821/copier-mr-mise/commit/17dbe843773ba172c13896f0bd4f583937085ee8)) - MRDGH2821
+- merge pull request #61 from MRDGH2821/chore/release - ([0a69a66](https://github.com/MRDGH2821/copier-mr-mise/commit/0a69a661e6aa15e513a96fe258956516353161da)) - Mihir Rabade
+- merge pull request #62 from MRDGH2821/automation/mise-tool-updates - ([d1bc60c](https://github.com/MRDGH2821/copier-mr-mise/commit/d1bc60c9094fefbc3ccedbffe85b51bfdad70133)) - Mihir Rabade
+- update lock file - ([5d4a6b2](https://github.com/MRDGH2821/copier-mr-mise/commit/5d4a6b29b4fec3fdf58190bbbbdecb124b205035)) - MRDGH2821
+- rename folder - ([926fc5b](https://github.com/MRDGH2821/copier-mr-mise/commit/926fc5bb3e67fbbe2367884a8443893e841f56bc)) - MRDGH2821
+- disable strict checking - ([fcfc387](https://github.com/MRDGH2821/copier-mr-mise/commit/fcfc3875ccda785524d8f106e24f10fd708cd6ea)) - MRDGH2821
+- add mise conf.d and capa schemas to tombi - ([39d1df6](https://github.com/MRDGH2821/copier-mr-mise/commit/39d1df6af4543ff9893beed30055310cd0f8f9e3)) - MRDGH2821
+- register local prepare-release skill in capa config - ([bc72489](https://github.com/MRDGH2821/copier-mr-mise/commit/bc724894a58a7322a4f003815060fc1c82973b63)) - MRDGH2821
+- register local prepare-pre-release skill in capa config - ([d88a300](https://github.com/MRDGH2821/copier-mr-mise/commit/d88a300bbac268e59631e0a426c5095fe89fcf70)) - MRDGH2821
+- merge MRDGH2821/feat/agent-plugin into MRDGH2821/feat/prepare-release - ([04d39d5](https://github.com/MRDGH2821/copier-mr-mise/commit/04d39d5e053fe0c02630062b7360ae6835108aa1)) - MRDGH2821
+- remove prepare-pre-release from local capa config - ([6b9346c](https://github.com/MRDGH2821/copier-mr-mise/commit/6b9346cdbef7668cecb8c73c1b634233cb51492b)) - MRDGH2821
+- merge pull request #66 from MRDGH2821/MRDGH2821/feat/prepare-release - ([4869b04](https://github.com/MRDGH2821/copier-mr-mise/commit/4869b041a323a94ee106dc44a4869195ada409d0)) - Mihir Rabade
+
+### Refactoring
+
+- **(mise)** split capabilities config into dedicated file - ([2538174](https://github.com/MRDGH2821/copier-mr-mise/commit/2538174775fea98dee86cd122496ed8af5254326)) - MRDGH2821
+- **(mise)** split config - ([18f9cbc](https://github.com/MRDGH2821/copier-mr-mise/commit/18f9cbc46bc45bf60969323722641570eff1d610)) - MRDGH2821
+- **(mise)** support split conf.d files in template sync - ([7e8206c](https://github.com/MRDGH2821/copier-mr-mise/commit/7e8206ce7881ffb4ac276e666b5c81e61e22f8b0)) - MRDGH2821
+- migrate to .config/capa/config.toml - ([8f79165](https://github.com/MRDGH2821/copier-mr-mise/commit/8f79165410098f0968262c68357421d7363e3c82)) - MRDGH2821
+- migrate to .config/capa/config.toml.jinja - ([75c286e](https://github.com/MRDGH2821/copier-mr-mise/commit/75c286e2a50f88a3ee98cae4ccc54f06bcc50ec8)) - MRDGH2821
+- use copier-mr-mise agent plugin for tag-message - ([119f94b](https://github.com/MRDGH2821/copier-mr-mise/commit/119f94b547468795209461e7d22072d20f99affb)) - MRDGH2821
+- consolidate prepare-pre-release into prepare-release - ([1c4c673](https://github.com/MRDGH2821/copier-mr-mise/commit/1c4c67339d6dd39ec10acb9a67913b419b3db021)) - MRDGH2821
+
+### Style
+
+- **(hk)** rearrange spaces - ([9a658be](https://github.com/MRDGH2821/copier-mr-mise/commit/9a658be6331825294028c964909d7804eb1c1000)) - MRDGH2821
+
+### Build
+
+- **(mise)** update tool versions - ([f0c5d4f](https://github.com/MRDGH2821/copier-mr-mise/commit/f0c5d4fb22874acefc0948c79521912a75caadbf)) - github-actions[bot]
+- **(mise)** update tools - ([f8b1727](https://github.com/MRDGH2821/copier-mr-mise/commit/f8b172703c3f80528edf98651f1dd77fdbc846a2)) - MRDGH2821
+- **(mise)** sync template conf.d tool pins - ([87b7fa4](https://github.com/MRDGH2821/copier-mr-mise/commit/87b7fa4d76c4522c29bfe5a44b2ef6b7fa893490)) - MRDGH2821
+- **(mise)** update tool versions - ([4e20e66](https://github.com/MRDGH2821/copier-mr-mise/commit/4e20e664d7209465b5ff5b04f4530518a6f2af3b)) - MRDGH2821
+
+### Ci
+
+- **(github)** include split mise configs in tool updates - ([dbc69a1](https://github.com/MRDGH2821/copier-mr-mise/commit/dbc69a18731ec70f686d7f6e0eafca49762819f0)) - MRDGH2821
+
+---
+
 ## [0.33.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.32.0..v0.33.0) - 2026-12-04
 
 ### Bug Fixes
