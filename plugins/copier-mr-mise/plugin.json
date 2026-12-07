@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "MRDGH2821"
+  },
+  "description": "Agent skills for copier-mr-mise projects.",
+  "license": "MIT",
+  "name": "copier-mr-mise",
+  "repository": "https://github.com/MRDGH2821/copier-mr-mise",
+  "version": "0.33.0"
+}
