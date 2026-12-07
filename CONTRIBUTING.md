@@ -38,13 +38,13 @@ mise install
 mise run prepare
 ```
 
-Read `.config/mise/config.toml` before trusting it. Installation runs the
-configured tool hooks.
+Read `.config/mise/config.toml` and `.config/mise/conf.d/` before trusting
+them. Installation runs the configured tool hooks.
 The `prepare` task installs the package dependencies with Bun.
 The tool installation also configures Git hooks with hk.
 
-If `capabilities.yaml` exists and you need the project skills or MCP tools, run
-`mise run ai-setup`. Restart the agent session after installation.
+If `.config/capa/config.toml` exists and you need the project skills or MCP
+tools, run `mise run ai-setup`. Restart the agent session after installation.
 If `AGENTS.md` exists, read it before using an AI agent on this project.
 
 ## Branch naming strategy
@@ -112,7 +112,8 @@ These commands check rendering. They do not test post-copy commands or migration
 
 Inspect the generated content and selected CI files.
 When `use_ai` is false, verify AI files are omitted. When it is true, check that
-`AGENTS.md`, `capabilities.yaml`, and the optional taste skill render as selected.
+`AGENTS.md`, `.config/capa/config.toml`, and the optional taste skill render as
+selected.
 Repeat with other affected combinations of `ci`, `use_ai`, and `use_taste_skill`.
 
 If a change affects post-copy commands, test them in a disposable project.
