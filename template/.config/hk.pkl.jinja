@@ -43,8 +43,8 @@ local python = new Group {
     ["ty"] = Builtins.ty
   }
 }
-
 {% endraw %}{% endif %}{% raw %}
+
 {% endraw %}{% if use_rust %}{% raw %}
 local rust_linters = new Group {
   steps {
@@ -62,8 +62,8 @@ local rust_linters = new Group {
     }
   }
 }
-
 {% endraw %}{% endif %}{% raw %}
+
 {% endraw %}{% if use_typst %}{% raw %}
 local typst = new Group {
   steps {
@@ -71,8 +71,8 @@ local typst = new Group {
     ["typstyle"] = Builtins.typstyle
   }
 }
-
 {% endraw %}{% endif %}{% raw %}
+
 // These steps are inline until a compatible mr-hk-hooks release includes them.
 local typescript = new Group {
   steps {
