@@ -49,3 +49,4 @@ include = ["bunfig.toml"]
 [[schemas]]
 path = "https://raw.githubusercontent.com/infragate/capa/main/schema/capabilities.schema.json"
 include = ["**/.config/capa/config.toml"]
+strict = false

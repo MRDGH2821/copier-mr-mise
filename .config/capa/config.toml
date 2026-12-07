@@ -1,4 +1,3 @@
-# :tombi schema.strict = false
 # tombi: format.rules.array-values-order = "ascending"
 providers = ["antigravity", "claude-code", "codex"]
 tools = []
