@@ -127,6 +127,13 @@ type = "local"
 path = "plugins/copier-mr-mise/skills/prepare-release"
 
 [[skills]]
+id = "prepare-pre-release"
+type = "local"
+
+[skills.def]
+path = "plugins/copier-mr-mise/skills/prepare-pre-release"
+
+[[skills]]
 id = "capabilities-manager"
 type = "github"
 
