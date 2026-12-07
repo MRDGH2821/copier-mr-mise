@@ -120,6 +120,13 @@ type = "local"
 path = "plugins/copier-mr-mise/skills/tag-message"
 
 [[skills]]
+id = "prepare-release"
+type = "local"
+
+[skills.def]
+path = "plugins/copier-mr-mise/skills/prepare-release"
+
+[[skills]]
 id = "capabilities-manager"
 type = "github"
 
