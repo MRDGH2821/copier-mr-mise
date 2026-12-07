@@ -30,6 +30,11 @@ cli = "hk"
 description = "Git hooks for linters and formatters"
 
 [[plugins]]
+def = { description = "Agent skills for copier-mr-mise projects.", repo = "MRDGH2821/copier-mr-mise::plugins/copier-mr-mise" }
+id = "copier-mr-mise"
+type = "github"
+
+[[plugins]]
 def = { description = "Matt Pocock's agent skills for real engineering (grilling, spec/ticket flows, TDD, code review, domain modelling and more.)", repo = "mattpocock/skills" }
 id = "mattpocock-skills"
 type = "github"
@@ -116,13 +121,6 @@ cmd = "mise"
 
 [servers.def.env]
 MISE_EXPERIMENTAL = "1"
-
-[[skills]]
-id = "tag-message"
-type = "inline"
-
-[skills.def]
-content = "---\nname: tag-message\ndescription: Draft a brief annotated SemVer tag message from commits since the previous release tag. Use when asked for a tag message; do not create a tag.\n---\n\n# Tag message\n\nFind the nearest SemVer tag reachable from HEAD, including lightweight and\nannotated tags. Accept an optional `v` prefix and valid SemVer prerelease\nand build suffixes; exclude non-SemVer tags. A tag at HEAD is the previous\ntag and means there are no new commits. If several SemVer tags point to\nthe nearest commit, use the highest SemVer precedence; if still ambiguous,\nask which tag to use. Do not rely on tag creation dates or Git glob\npatterns as SemVer validation. If history or tags are incomplete, say so.\n\nRead commits in `<previous-tag>..HEAD` and inspect changes when commit\nmessages are unclear. If no SemVer tag is reachable or the range has no\ncommits, report that and stop. Otherwise, output only a clear one- or\ntwo-line annotation summarizing the most meaningful changes. Do not\ncreate, modify, or push tags.\n"
 
 [[skills]]
 def = { description = "Guide for managing capabilities with capa CLI", repo = "infragate/capa@capabilities-manager" }

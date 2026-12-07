@@ -11,7 +11,12 @@ outputs = [
 ]
 run = "capa install --yes"
 # tombi: format.rules.array-values-order = "ascending"
-sources = [".config/capa/", ".config/capa/config.toml", "template/.config/capa"]
+sources = [
+  ".config/capa/",
+  ".config/capa/config.toml",
+  "plugins/copier-mr-mise",
+  "template/.config/capa"
+]
 
 [hooks]
 enter = ["capa start"]
