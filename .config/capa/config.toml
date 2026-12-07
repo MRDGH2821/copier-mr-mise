@@ -1,0 +1,164 @@
+# tombi: format.rules.array-values-order = "ascending"
+providers = ["antigravity", "claude-code", "codex"]
+tools = []
+
+[[agents.additional]]
+id = "repository-context"
+path = "./instructions/repository.md"
+type = "local"
+
+[[agents.additional]]
+id = "agent-skills"
+path = "./instructions/agent-skills.md"
+type = "local"
+
+[agents.base]
+path = "../../template/.config/capa/instructions/project.md"
+type = "local"
+
+[options]
+agentActivity = true
+toolExposure = "search"
+
+[[options.requiresCommands]]
+cli = "mise"
+description = "Dev tools, env vars, and tasks in one CLI"
+
+[[options.requiresCommands]]
+cli = "hk"
+description = "Git hooks for linters and formatters"
+
+[[plugins]]
+id = "mattpocock-skills"
+type = "github"
+
+[plugins.def]
+description = "Matt Pocock's agent skills for real engineering (grilling, spec/ticket flows, TDD, code review, domain modelling and more)."
+repo = "mattpocock/skills"
+
+[[plugins]]
+id = "ponytail"
+type = "github"
+
+[plugins.def]
+description = "Forces the laziest solution that works. YAGNI, stdlib first, one line over fifty."
+repo = "DietrichGebert/ponytail"
+
+[[plugins]]
+id = "caveman"
+type = "github"
+
+[plugins.def]
+description = "Talk like caveman. Cut filler. Keep technical details explicit."
+repo = "JuliusBrussee/caveman"
+
+[[plugins]]
+id = "paad"
+type = "github"
+
+[plugins.def]
+description = "Architecture analysis, code quality, and development workflow skills by Ovid"
+repo = "ovid/paad::plugins/paad"
+
+[[plugins]]
+def = { description = "Set up, run and fix MegaLinter on any repository: 100+ linters for 69+ languages, 23+ formats and 21+ tooling formats, from CI or locally.", repo = "oxsecurity/megalinter" }
+id = "megalinter"
+type = "github"
+
+[[rules]]
+def = { repo = "multica-ai/andrej-karpathy-skills::.cursor/rules/karpathy-guidelines.mdc" }
+description = "Andrej Karpathy's Guidelines"
+id = "karpathy-guidelines"
+type = "github"
+
+[[rules]]
+description = "Engineering workflow and change discipline"
+id = "engineering"
+path = "../../template/.config/capa/rules/engineering.md"
+type = "local"
+
+[[rules]]
+alwaysApply = true
+description = "Branch naming and atomic Conventional Commits"
+id = "commits"
+path = "../../template/.config/capa/rules/commits.md"
+type = "local"
+
+[[rules]]
+alwaysApply = true
+description = "Where to save AI-generated artifacts"
+id = "ai-artifacts"
+path = "../../template/.config/capa/rules/ai-artifacts.md"
+type = "local"
+
+[[servers]]
+description = "hk gives coding agents a narrow, inspectable way to run project checks and fixes."
+id = "hk"
+type = "mcp"
+
+[servers.def]
+args = ["mcp"]
+cmd = "hk"
+
+[[servers]]
+description = "The mise MCP server lets an AI assistant inspect a project's tools, tasks, environment, and configuration, and run mise tasks."
+id = "mise"
+type = "mcp"
+
+[servers.def]
+args = ["mcp"]
+cmd = "mise"
+
+[servers.def.env]
+MISE_EXPERIMENTAL = "1"
+
+[[skills]]
+id = "tag-message"
+type = "local"
+
+[skills.def]
+path = "plugins/copier-mr-mise/skills/tag-message"
+
+[[skills]]
+id = "prepare-release"
+type = "local"
+
+[skills.def]
+path = "plugins/copier-mr-mise/skills/prepare-release"
+
+[[skills]]
+id = "capabilities-manager"
+type = "github"
+
+[skills.def]
+description = "Guide for managing capabilities with capa CLI"
+repo = "infragate/capa@capabilities-manager"
+
+[[skills]]
+id = "bootstrap"
+type = "github"
+
+[skills.def]
+description = "Capify an existing project: discover skills/rules/hooks/MCP servers across all providers and synthesize capabilities.yaml"
+repo = "infragate/capa@bootstrap"
+
+[[skills]]
+id = "git-commit"
+type = "github"
+
+[skills.def]
+repo = "github/awesome-copilot@git-commit"
+
+[[skills]]
+id = "gh"
+type = "github"
+
+[skills.def]
+repo = "cli/cli@gh"
+
+[[skills]]
+id = "atomic-commits"
+type = "github"
+
+[skills.def]
+repo = "nullswan/atomic-commits@atomic-commits"

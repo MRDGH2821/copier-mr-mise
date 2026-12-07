@@ -26,11 +26,10 @@ test("updates Python projects without losing custom mise tasks", async () => {
     });
     const templateConfig = join(
       source,
-      "template/.config/mise/config.toml.jinja"
+      "template/.config/mise/conf.d/python.toml"
     );
     const currentConfig = await readFile(templateConfig, "utf8");
-    const uvBlock =
-      "{% if use_python %}\n[deps.uv]\nauto = true\n{% endif %}\n";
+    const uvBlock = "[deps.uv]\nauto = true\n\n";
     expect(currentConfig).toContain(uvBlock);
     await writeFile(templateConfig, currentConfig.replace(uvBlock, ""));
     run(["git", "init", "-q"], source);
@@ -121,10 +120,18 @@ test("updates Python projects without losing custom mise tasks", async () => {
         root
       );
       const updated = Bun.TOML.parse(await readFile(config, "utf8")) as {
-        deps: { uv?: { auto: boolean } };
         tasks: { "custom-check"?: { run: string } };
       };
-      expect(updated.deps.uv?.auto === true).toBe(python);
+      const pythonConfigPath = join(project, ".config/mise/conf.d/python.toml");
+      expect(await Bun.file(pythonConfigPath).exists()).toBe(python);
+      if (python) {
+        const updatedPython = Bun.TOML.parse(
+          await readFile(pythonConfigPath, "utf8")
+        ) as {
+          deps: { uv?: { auto: boolean } };
+        };
+        expect(updatedPython.deps.uv?.auto).toBe(true);
+      }
       expect(updated.tasks["custom-check"]?.run === "custom-command").toBe(
         custom
       );

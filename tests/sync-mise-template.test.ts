@@ -6,12 +6,17 @@ import { join, resolve } from "node:path";
 test("syncs root pins and resolves every template-only pin", async () => {
   const root = await mkdtemp(join(tmpdir(), "sync-mise-template-"));
   const script = join(root, "src/scripts/sync-mise-template.ts");
-  const template = join(root, "template/.config/mise/config.toml.jinja");
+  const template = join(root, "template/.config/mise/config.toml");
+  const templateGithub = join(root, "template/.config/mise/conf.d/github.toml");
+  const templatePython = join(root, "template/.config/mise/conf.d/python.toml");
+  const templateRust = join(root, "template/.config/mise/conf.d/rust.toml");
 
   try {
     await mkdir(join(root, "src/scripts"), { recursive: true });
-    await mkdir(join(root, "template/.config/mise"), { recursive: true });
-    await mkdir(join(root, ".config/mise"), { recursive: true });
+    await mkdir(join(root, "template/.config/mise/conf.d"), {
+      recursive: true
+    });
+    await mkdir(join(root, ".config/mise/conf.d"), { recursive: true });
     await mkdir(join(root, "bin"));
     await cp(
       resolve(import.meta.dir, "../src/scripts/sync-mise-template.ts"),
@@ -22,12 +27,25 @@ test("syncs root pins and resolves every template-only pin", async () => {
       '[tools]\nbun = "2.0.0"\nhk = { version = "2.1.0", workflow = "release.yml" }\npython = "3.15.2"\n'
     );
     await writeFile(
+      join(root, ".config/mise/conf.d/github.toml"),
+      '[tools]\ngh = "2.106.1"\n'
+    );
+    await writeFile(
       template,
-      '[tools]\nbun = "1.0.0"\nhk = { version = "1.0.0", workflow = "release.yml" }\npython = "latest"\nnode = "latest"\n{% if use_python %}\nruff = "1.0.0"\n{% endif %}\n"cargo:cargo-edit" = "0.1.0"\n'
+      '[tools]\nbun = "1.0.0"\nhk = { version = "1.0.0", workflow = "release.yml" }\npython = "latest"\nnode = "latest"\n'
+    );
+    await writeFile(templateGithub, '[tools]\ngh = "2.106.0"\n');
+    await writeFile(
+      templatePython,
+      '[tools]\npython = "3.14.0"\nruff = "1.0.0"\n'
+    );
+    await writeFile(
+      templateRust,
+      '[tools]\n"cargo:cargo-edit" = "0.1.0"\nrust = { components = ["clippy", "rustfmt"], version = "1.0.0" }\n'
     );
     await writeFile(
       join(root, "bin/mise"),
-      '#!/bin/sh\ncase "$2" in\n  ruff) printf "3.0.0\\n";;\n  cargo:cargo-edit) printf "0.2.0\\n";;\n  node) printf "24.0.0\\n";;\n  *) exit 1;;\nesac\n',
+      '#!/bin/sh\ncase "$2" in\n  ruff) printf "3.0.0\\n";;\n  cargo:cargo-edit) printf "0.2.0\\n";;\n  rust) printf "1.100.1\\n";;\n  node) printf "24.0.0\\n";;\n  *) exit 1;;\nesac\n',
       { mode: 0o755 }
     );
 
@@ -43,8 +61,15 @@ test("syncs root pins and resolves every template-only pin", async () => {
     );
     expect(synced).toContain('python = "3.15.2"');
     expect(synced).toContain('node = "latest"');
-    expect(synced).toContain('ruff = "3.0.0"');
-    expect(synced).toContain('"cargo:cargo-edit" = "0.2.0"');
+    expect(await readFile(templateGithub, "utf8")).toContain('gh = "2.106.1"');
+    const syncedPython = await readFile(templatePython, "utf8");
+    expect(syncedPython).toContain('python = "3.15.2"');
+    expect(syncedPython).toContain('ruff = "3.0.0"');
+    const syncedRust = await readFile(templateRust, "utf8");
+    expect(syncedRust).toContain('"cargo:cargo-edit" = "0.2.0"');
+    expect(syncedRust).toContain(
+      'rust = { components = ["clippy", "rustfmt"], version = "1.100.1" }'
+    );
 
     const pinned = Bun.spawnSync(["bun", script, "--pin"], {
       env: { ...process.env, PATH: `${join(root, "bin")}:${process.env.PATH}` }
@@ -68,7 +93,7 @@ test("leaves unresolved latest requests while updating other pins", async () => 
       await mkdir(join(root, dir), { recursive: true });
     }
     const script = join(root, "src/scripts/sync-mise-template.ts");
-    const template = join(root, "template/.config/mise/config.toml.jinja");
+    const template = join(root, "template/.config/mise/config.toml");
     await cp(
       resolve(import.meta.dir, "../src/scripts/sync-mise-template.ts"),
       script

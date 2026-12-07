@@ -6,19 +6,27 @@ _envops:
 _exclude:
   # keep-sorted start
   - "*.py[co]"
+  - "{% if ci != 'forgejo' %}.config/mise/conf.d/forgejo.toml{% endif %}"
   - "{% if ci != 'forgejo' %}.forgejo{% endif %}"
   - "{% if ci != 'forgejo' %}.lycheeignore{% endif %}"
+  - "{% if ci != 'github' %}.config/mise/conf.d/github.toml{% endif %}"
   - "{% if ci != 'github' %}.github{% endif %}"
+  - "{% if ci != 'gitlab' %}.config/mise/conf.d/gitlab.toml{% endif %}"
   - "{% if ci != 'gitlab' %}.gitlab-ci.yml{% endif %}"
   - "{% if ci != 'gitlab' %}.gitlab{% endif %}"
   - "{% if not use_ai %}.agents/skills{% endif %}"
-  - "{% if not use_ai %}.config/capabilities{% endif %}"
+  - "{% if not use_ai %}.config/capa{% endif %}"
+  - "{% if not use_ai %}.config/mise/conf.d/ai.toml{% endif %}"
   - "{% if not use_ai %}AGENTS.md{% endif %}"
   - "{% if not use_ai %}CLAUDE.md{% endif %}"
-  - "{% if not use_ai %}capabilities.yaml{% endif %}"
+  - "{% if not use_python %}.config/mise/conf.d/python.toml{% endif %}"
   - "{% if not use_python %}pyproject.toml{% endif %}"
+  - "{% if not use_rust %}.config/mise/conf.d/rust.toml{% endif %}"
   - "{% if not use_rust %}Cargo.toml{% endif %}"
   - "{% if not use_rust %}src/lib.rs{% endif %}"
+  - "{% if not use_taste_skill %}.config/capa/instructions/ui-design.md{% endif %}"
+  - "{% if not use_taste_skill %}.config/mise/conf.d/ui-design.toml{% endif %}"
+  - "{% if not use_typst %}.config/mise/conf.d/typst.toml{% endif %}"
   - .DS_Store
   - .git
   - .svn

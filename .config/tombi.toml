@@ -21,9 +21,11 @@ include = ["cspell.config.toml"]
 path = "https://mise.jdx.dev/schema/mise.json"
 # tombi: format.rules.array-values-order = "ascending"
 include = [
+  "**/.config/mise/conf.d/*.toml",
   "**/.config/mise/config.toml",
   "**/.mise.toml",
   "**/mise.toml",
+  ".config/mise/conf.d/*.toml",
   ".config/mise/config.toml",
   ".mise.toml",
   "mise.toml"
@@ -34,9 +36,11 @@ root = "tasks"
 path = "https://mise.jdx.dev/schema/mise-task.json"
 # tombi: format.rules.array-values-order = "ascending"
 include = [
+  "**/.config/mise/conf.d/*.toml",
   "**/.config/mise/config.toml",
   "**/.mise.toml",
   "**/mise.toml",
+  ".config/mise/conf.d/*.toml",
   ".config/mise/config.toml",
   ".mise.toml",
   "mise.toml"
@@ -45,3 +49,8 @@ include = [
 [[schemas]]
 path = "https://www.schemastore.org/bunfig.json"
 include = ["bunfig.toml"]
+
+[[schemas]]
+path = "https://raw.githubusercontent.com/infragate/capa/main/schema/capabilities.schema.json"
+include = ["**/.config/capa/config.toml"]
+strict = false

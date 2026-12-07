@@ -8,7 +8,7 @@
 
 This repository is the **template**, not a generated project. Generated files live under `template/` (`_subdirectory: template` in `copier.yml`).
 
-When shared instructions refer to `.config/capabilities/rules/`, read the corresponding files under `template/.config/capabilities/rules/` in this repository.
+When shared instructions refer to `.config/capa/rules/`, read the corresponding files under `template/.config/capa/rules/` in this repository.
 Generated projects use the paths as written.
 
 ### Template repository layout
@@ -22,11 +22,11 @@ Generated projects use the paths as written.
 ### Copier maintenance
 
 Many tooling files exist at the **root** (this repo) **and** under `template/` (generated projects). When you change a shared config, update both copies.
-Keep shared policies in `template/.config/capabilities/rules/`; the root capabilities configuration uses them directly. Keep Copier maintenance instructions in `.config/capabilities/instructions/repository.md`.
+Keep shared policies in `template/.config/capa/rules/`; the root Capa configuration uses them directly. Keep Copier maintenance instructions in `.config/capa/instructions/repository.md`.
 
-**Jinja templates** (do not break Copier syntax): `template/AGENTS.md.jinja`, `template/CLAUDE.md.jinja`, `template/README.md.jinja`, `template/package.json.jinja`, `template/capabilities.yaml.jinja`, `template/.v8rignore.jinja`, `template/{{_copier_conf.answers_file}}.jinja`.
+**Jinja templates** (do not break Copier syntax): `template/.config/capa/config.toml.jinja`, `template/.config/hk.pkl.jinja`, `template/.v8rignore.jinja`, `template/Cargo.toml.jinja`, `template/README.md.jinja`, `template/cog.toml.jinja`, `template/package.json.jinja`, `template/pyproject.toml.jinja`, `template/{{_copier_conf.answers_file}}.jinja`.
 
-**Copier answers** (`copier.yml`): `project_name`, `ci` (`github`, `gitlab`, or `forgejo`), `use_ai`, and `use_taste_skill` (available only when `use_ai` is enabled). Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and skills from `capabilities.yaml`.
+**Copier answers** (`copier.yml`): `project_name`, `ci` (`github`, `gitlab`, or `forgejo`), `use_ai`, and `use_taste_skill` (available only when `use_ai` is enabled). Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and skills from `.config/capa/config.toml`.
 
 **Template syntax errors:**
 
@@ -37,7 +37,7 @@ Keep shared policies in `template/.config/capabilities/rules/`; the root capabil
 #### Before changing the template
 
 1. Consider impact on users who will generate projects from this template
-2. If the file also exists under `template/`, update both (including `template/.config/capabilities/` when changing these instructions)
+2. If the file also exists under `template/`, update both (including `template/.config/capa/` when changing these instructions)
 
 #### Dependency configuration
 

@@ -13,7 +13,7 @@ Current upstream refs:
 - Ponytail: `96608e078b2d5ea607c5c3b8b5a54d1c1fba6846`
 - PAAD: `b57ee4201f1bff94b01dbb6ca40f1ab5323f7602`
 
-Sources: [local lockfile](../../capabilities.lock),
+Sources: [local lockfile](../../.config/capa/capabilities.lock),
 [Superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7),
 [Matt skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d),
 [Caveman](https://github.com/JuliusBrussee/caveman/tree/3dc497a7f858c774d6e15b25e8c6120ef3a0eda8),

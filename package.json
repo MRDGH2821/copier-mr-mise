@@ -4,6 +4,7 @@
   "license": "MIT",
   "scripts": {
     "bump:hk-template": "bun src/scripts/bump-hk-template.ts",
+    "bump:plugin": "bun src/scripts/bump-plugin.ts",
     "diff:template": "bun src/scripts/diff-template.ts",
     "diff:template-file": "bun src/scripts/diff-template-file.ts",
     "pkl:gen": "bun src/scripts/gen-builtins.ts",
