@@ -63,12 +63,12 @@ type = "github"
 
 {% if ci == 'gitlab' %}
 [[plugins]]
-def = { repo: gitlab-org/ai/skills::.claude-plugin/plugins/glab }
+def = { repo = "gitlab-org/ai/skills::.claude-plugin/plugins/glab" }
 id = "glab"
 type = "gitlab"
 
 [[plugins]]
-def = { repo: gitlab-org/ai/skills::.claude-plugin/plugins/gitlab-pipeline-watch }
+def = { repo = "gitlab-org/ai/skills::.claude-plugin/plugins/gitlab-pipeline-watch" }
 id = "gitlab-pipeline-watch"
 type = "gitlab"
 {% endif %}
@@ -106,10 +106,13 @@ id = "hk"
 type = "mcp"
 
 [[servers]]
-def = { args = ["mcp"], cmd = "mise" }
 description = "The mise MCP server lets an AI assistant inspect a project's tools, tasks, environment, and configuration, and run mise tasks."
 id = "mise"
 type = "mcp"
+
+[servers.def]
+args = ["mcp"]
+cmd = "mise"
 
 [servers.def.env]
 MISE_EXPERIMENTAL = "1"
