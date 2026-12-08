@@ -3,74 +3,74 @@
 lockfile_version = 5
 
 [[tools."aqua:google/keep-sorted"]]
-version = "0.11.0"
+version = "0.11.1"
 backend = "aqua:google/keep-sorted"
-specifiers = ["0.11.0"]
+specifiers = ["0.11.1"]
 
 [tools."aqua:google/keep-sorted"."platforms.linux-arm64"]
-checksum = "sha256:ce56c5e0599377fb110bb67314c23b60e269e64eb9b8cd44121d9c396dccc1d9"
+checksum = "sha256:bfde11968a7558eec27d1a979313d5129f10ebb45622a58a563078aabbfd11bf"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_linux_arm64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746128876"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_arm64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846897205"
 
 [tools."aqua:google/keep-sorted"."platforms.linux-arm64-musl"]
-checksum = "sha256:ce56c5e0599377fb110bb67314c23b60e269e64eb9b8cd44121d9c396dccc1d9"
+checksum = "sha256:bfde11968a7558eec27d1a979313d5129f10ebb45622a58a563078aabbfd11bf"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_linux_arm64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746128876"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_arm64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846897205"
 
 [tools."aqua:google/keep-sorted"."platforms.linux-x64"]
-checksum = "sha256:52b9e740287770ced338de09473b8e80dabc4617f220789f01997a5f8c1dfd7e"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_linux_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746128605"
+checksum = "sha256:9ce147d9383368930a55a0cd69c0c16ddc09aac5d4f71800988da172aba7f4f1"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846893797"
 
 [tools."aqua:google/keep-sorted"."platforms.linux-x64-baseline"]
-checksum = "sha256:52b9e740287770ced338de09473b8e80dabc4617f220789f01997a5f8c1dfd7e"
+checksum = "sha256:9ce147d9383368930a55a0cd69c0c16ddc09aac5d4f71800988da172aba7f4f1"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_linux_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746128605"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846893797"
 
 [tools."aqua:google/keep-sorted"."platforms.linux-x64-musl"]
-checksum = "sha256:52b9e740287770ced338de09473b8e80dabc4617f220789f01997a5f8c1dfd7e"
+checksum = "sha256:9ce147d9383368930a55a0cd69c0c16ddc09aac5d4f71800988da172aba7f4f1"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_linux_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746128605"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846893797"
 
 [tools."aqua:google/keep-sorted"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:52b9e740287770ced338de09473b8e80dabc4617f220789f01997a5f8c1dfd7e"
+checksum = "sha256:9ce147d9383368930a55a0cd69c0c16ddc09aac5d4f71800988da172aba7f4f1"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_linux_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746128605"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846893797"
 
 [tools."aqua:google/keep-sorted"."platforms.macos-arm64"]
-checksum = "sha256:a66ff077c6e021f907484c5571a36bc8f50e60f7b5bdf3ba94e024a3bd00f3a6"
+checksum = "sha256:3c8507cb03a174fd39aa81b5a55773c960d673ebbcc66115857c25e0d743d92a"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_darwin_arm64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746129108"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_darwin_arm64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846891529"
 
 [tools."aqua:google/keep-sorted"."platforms.macos-x64"]
-checksum = "sha256:854685083202861b7636f76397b8a907214ebd531b6987ffb936139aaaf99882"
+checksum = "sha256:abd37df2f8677312afc954237fdea51dc2ec6bf14724e52be9b5e9c0b00d25fd"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_darwin_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746128959"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_darwin_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846890108"
 
 [tools."aqua:google/keep-sorted"."platforms.macos-x64-baseline"]
-checksum = "sha256:854685083202861b7636f76397b8a907214ebd531b6987ffb936139aaaf99882"
+checksum = "sha256:abd37df2f8677312afc954237fdea51dc2ec6bf14724e52be9b5e9c0b00d25fd"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_darwin_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746128959"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_darwin_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846890108"
 
 [tools."aqua:google/keep-sorted"."platforms.windows-x64"]
-checksum = "sha256:cfef285b6e25002780ec835d1c555c5fe3059c2489730d070fb89c7ef076910d"
+checksum = "sha256:d2f6123db73c1fe408e220a074dd240b0076116567fa2df31f2f2f4f4febbc40"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_windows_amd64.exe"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746130368"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_windows_amd64.exe"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846901269"
 
 [tools."aqua:google/keep-sorted"."platforms.windows-x64-baseline"]
-checksum = "sha256:cfef285b6e25002780ec835d1c555c5fe3059c2489730d070fb89c7ef076910d"
+checksum = "sha256:d2f6123db73c1fe408e220a074dd240b0076116567fa2df31f2f2f4f4febbc40"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.0/keep-sorted_windows_amd64.exe"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/746130368"
+url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_windows_amd64.exe"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846901269"
 
 [[tools."aqua:owenlamont/ryl"]]
 version = "0.30.0"
@@ -222,7 +222,6 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aar
 [tools.bun."platforms.linux-x64"]
 checksum = "sha256:94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip"
-url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766782581"
 
 [tools.bun."platforms.linux-x64-baseline"]
 checksum = "sha256:dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463"
@@ -636,7 +635,6 @@ url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794496
 
 [tools."github:infragate/capa"."platforms.linux-x64"]
 checksum = "sha256:8dbf2db1b39505f42e71dc87ec4fa645dbb597ece152a86f8ca163cdd6c780a2"
-checksum_source = "mise-versions"
 url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-unknown-linux-gnu"
 url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794508"
 
