@@ -125,3 +125,13 @@ type = "github"
 def = { repo = "nullswan/atomic-commits@atomic-commits" }
 id = "atomic-commits"
 type = "github"
+
+[[skills]]
+def = { repo = "github/awesome-copilot@documentation-writer" }
+id = "documentation-writer"
+type = "github"
+
+[[skills]]
+def = { repo = "amelnagdy/guard-skills@docs-guard" }
+id = "docs-guard"
+type = "github"

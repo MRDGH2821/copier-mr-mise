@@ -1,6 +1,6 @@
 version = 1
 generator = "capa@2.5.0"
-generatedAt = "2026-12-09T10:53:08.910Z"
+generatedAt = "2026-12-09T21:35:26.911Z"
 hooks = [ ]
 
 [[skills]]
@@ -25,6 +25,21 @@ repo = "infragate/capa"
 skillName = "capabilities-manager"
 resolvedRef = "1e9baa45d78db4f7f6755ee651fb8abcadeece95"
 resolvedVersion = "v2.5.0"
+
+[[skills]]
+id = "docs-guard"
+source = "github"
+repo = "amelnagdy/guard-skills"
+skillName = "docs-guard"
+resolvedRef = "d63607391ffd6b2763a3e62cb05a8e00b891a937"
+resolvedVersion = "v1.0.0"
+
+[[skills]]
+id = "documentation-writer"
+source = "github"
+repo = "github/awesome-copilot"
+skillName = "documentation-writer"
+resolvedRef = "43a11657b19afaa96568f4736a14f80583b8f583"
 
 [[skills]]
 id = "gh"
