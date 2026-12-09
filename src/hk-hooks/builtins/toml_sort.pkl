@@ -9,7 +9,7 @@ import "./test/helpers.pkl"
   mise_tools = List("pypi:toml-sort")
 }
 toml_sort = new Config.Step {
-  exclude = List("**/tombi.toml")
+  exclude = List("**/tombi.toml", "**/pyproject.toml", "**/Cargo.toml")
   check = new Config.CommandSpec {
     command = "toml-sort --check --sort-table-keys --sort-inline-tables {{files}}"
     effect = "read"
