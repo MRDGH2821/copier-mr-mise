@@ -1,0 +1,35 @@
+---
+docs-build:
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - site/
+  image: python:3.13
+  rules:
+    - changes:
+        - docs/**/*
+        - zensical.toml
+      if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - changes:
+        - docs/**/*
+        - zensical.toml
+      if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+  script:
+    - python -m pip install zensical
+    - zensical build --clean --strict
+  stage: build
+
+pages:
+  needs:
+    - artifacts: true
+      job: docs-build
+  pages:
+    publish: site
+  rules:
+    - changes:
+        - docs/**/*
+        - zensical.toml
+      if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+  script:
+    - test -d site
+  stage: deploy

@@ -1,0 +1,43 @@
+---
+jobs:
+  docs:
+    name: Build and publish docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: https://github.com/actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: 3.x
+      - run: python -m pip install zensical
+      - run: zensical build --clean --strict
+      - if: forgejo.event_name == 'push' && (forge.ref == 'refs/heads/main' || forge.ref == 'refs/heads/master') && forgejo.event.repository.name == 'pages'
+        uses: https://codeberg.org/git-pages/action@2b24bbb7ff943d3c8fe1df91326adec66daea6dd # v2.2.0
+        with:
+          site: https://${{ forge.repository_owner }}.codeberg.page/
+          source: site/
+          token: ${{ forge.token }}
+      - if: forgejo.event_name == 'push' && (forge.ref == 'refs/heads/main' || forge.ref == 'refs/heads/master') && forgejo.event.repository.name != 'pages'
+        uses: https://codeberg.org/git-pages/action@2b24bbb7ff943d3c8fe1df91326adec66daea6dd # v2.2.0
+        with:
+          site: https://${{ forge.repository_owner }}.codeberg.page/${{ forgejo.event.repository.name }}/
+          source: site/
+          token: ${{ forge.token }}
+name: Docs
+on: # ryl disable-line rule:truthy
+  pull_request:
+    branches:
+      - main
+      - master
+    paths:
+      - docs/**
+      - zensical.toml
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - docs/**
+      - zensical.toml
+permissions: {}
