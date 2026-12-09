@@ -38,8 +38,6 @@ class meta extends Annotation {
   homepage: String?
 }
 
-bun_check = import("builtins/bun_check.pkl").bun_check
-bun_test = import("builtins/bun_test.pkl").bun_test
 check_placeholders = import("builtins/check_placeholders.pkl").check_placeholders
 cspell_sort = import("builtins/cspell_sort.pkl").cspell_sort
 gitignore_tidy = import("builtins/gitignore_tidy.pkl").gitignore_tidy
@@ -50,8 +48,6 @@ toml_sort = import("builtins/toml_sort.pkl").toml_sort
 
 // Inventory used by the effect check in src/scripts/gen-builtins.ts.
 all = new Mapping<String, Config.Step> {
-  ["bun_check"] = bun_check
-  ["bun_test"] = bun_test
   ["check_placeholders"] = check_placeholders
   ["cspell_sort"] = cspell_sort
   ["gitignore_tidy"] = gitignore_tidy

@@ -10,7 +10,9 @@ local sorting = new Group {
     ["cspell-sort"] = MrHkHooks.cspell_sort
     ["jscpd-sort"] = MrHkHooks.jscpd_sort
     ["key-sort"] = MrHkHooks.key_sort
-    ["toml-sort"] = (MrHkHooks.toml_sort) { exclude = List("**/.config/tombi.toml") }
+    ["toml-sort"] = (MrHkHooks.toml_sort) {
+      exclude = List("**/.config/tombi.toml", "**/pyproject.toml", "**/Cargo.toml")
+    }
     ["gitignore-tidy"] = MrHkHooks.gitignore_tidy
   }
 }
@@ -30,8 +32,8 @@ local config_files = new Group {
 
 local typescript = new Group {
   steps {
-    ["bun-check"] = MrHkHooks.bun_check
-    ["bun-test"] = MrHkHooks.bun_test
+    ["bun-check"] = Builtins.bun_check
+    ["bun-test"] = Builtins.bun_test
   }
 }
 
