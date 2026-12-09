@@ -3,6 +3,7 @@ auto = true
 
 [env]
 HK_MISE = 1
+_.file = [".env"]
 
 [hooks]
 # Automatically install/update git hooks when tools are installed.
