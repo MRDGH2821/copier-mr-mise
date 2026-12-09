@@ -2,7 +2,7 @@
 copier-template-version:
   before_script:
     - apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git tar
-  image: debian:13-slim
+  image: jdxcode/mise:2026.12.5@sha256:afb28a46627138fce24ecdb91bf0747ace1f2b23285c2fa3a4d1c2d537036b50
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
     - when: never
@@ -13,9 +13,9 @@ copier-template-version:
         preview_dir="${CI_PROJECT_DIR}/../copier-template-version-check-${CI_JOB_ID}"
         git worktree add --detach "${preview_dir}" "${CI_COMMIT_SHA}"
         cd "${preview_dir}"
-        ./bin/mise install uv yq
+        ./bin/mise install uv yq python
         yq_bin="$(./bin/mise which yq)"
-        env -i HOME="${HOME}" PATH="${PATH}" bash -c './bin/mise exec uv -- uvx --from copier copier update --defaults --skip-tasks --trust'
+        env -i HOME="${HOME}" PATH="${PATH}" bash -c './bin/mise exec copier -- copier update --defaults --skip-tasks --trust'
         current_ref=$(git -C "${CI_PROJECT_DIR}" show "${CI_COMMIT_SHA}:.copier-answers.yml" | "${yq_bin}" -r '._commit' -)
         latest_ref=$("${yq_bin}" -r '._commit' .copier-answers.yml)
         if [[ -z "${current_ref}" || -z "${latest_ref}" ]]; then
