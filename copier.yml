@@ -19,6 +19,8 @@ _exclude:
   - "{% if not use_ai %}.config/mise/conf.d/ai.toml{% endif %}"
   - "{% if not use_ai %}AGENTS.md{% endif %}"
   - "{% if not use_ai %}CLAUDE.md{% endif %}"
+  - "{% if not use_orca %}.worktreeinclude{% endif %}"
+  - "{% if not use_orca %}orca.yaml{% endif %}"
   - "{% if not use_python %}.config/mise/conf.d/python.toml{% endif %}"
   - "{% if not use_python %}pyproject.toml{% endif %}"
   - "{% if not use_rust %}.config/mise/conf.d/rust.toml{% endif %}"
@@ -143,6 +145,10 @@ project_name:
 use_ai:
   default: false
   help: Include Capa-managed agent instructions and skills?
+  type: bool
+use_orca:
+  default: false
+  help: Do you use Orca for this project?
   type: bool
 use_python:
   default: false
