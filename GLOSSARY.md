@@ -28,6 +28,10 @@ _Avoid_: org, user, namespace (when meaning this Copier answer)
 The repository's name on the forge. Shared by git-cliff remotes and derived Docs site URLs.
 _Avoid_: project_name (that is the human project title, not necessarily the forge repo slug)
 
+**Repository URL**:
+The HTTPS clone/browse URL of the git repository on the forge. Default is built from CI provider, repository owner, and repository name; the user can override it.
+_Avoid_: homepage, site_url (those are the Docs site URL, not the git remote)
+
 **CI provider**:
 Which forge CI tree Copier keeps (`github`, `gitlab`, or `forgejo`). Selects which cliff remote is filled and which Pages URL formula applies.
 _Avoid_: forge (ambiguous with Forgejo), platform
