@@ -24,17 +24,7 @@ mise exec copier -- copier update
 
 Copier will warn you about scripts. Review them in [copier.yml](./copier.yml)
 
-Copier asks whether to include Python and Ruff. The default is No (`false`); use
-`-d use_python=true` to add the Python runtime, `ruff`, `ty`, and `uv` to mise
-and run Ruff on Python files through hk.
-
-Use `-d use_rust=true` to install Rust, Clippy, and rustfmt through mise, add
-`Cargo.toml` and a starter library, and enable the Cargo checks in hk.
-The Python option adds `pyproject.toml`. On release, `cog bump` updates the
-enabled language manifests alongside `package.json`.
-
-Use `-d use_typst=true` to install Typst, Tinymist, and Typstyle and enable Typst
-linting and formatting through hk.
+The [Docs site](https://mrdgh2821.github.io/copier-mr-mise/) lists every Copier question, including the optional stacks. This page does not repeat that list.
 
 ## Contributing
 
