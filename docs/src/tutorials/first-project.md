@@ -1,41 +1,65 @@
 # Create Your First Project
 
-In this tutorial, you will scaffold a new repository from `copier-mr-mise`, initialize its `mise` tools and `hk` Git hooks, and make a verified first commit.
+This tutorial scaffolds a repository from `copier-mr-mise`, installs its mise tools, and makes a first commit that the Git hooks accept.
 
 ## Prerequisites
 
-- [mise](https://mise.jdx.dev/getting-started.html) installed and available on your `PATH`.
-- Git configured with your name and email.
+- [mise](https://mise.jdx.dev/getting-started.html) is installed and is on your `PATH`.
+- `uvx` is on your `PATH`. On copy, Copier runs `uvx --from lic-cli lic` to generate the license. That task fails when `uvx` is missing.
+- Git has your name and email.
 
 ## 1. Scaffold the repository
 
-Run Copier through `mise exec` so you do not need to install Copier globally:
+Run Copier through `mise exec` so you do not install Copier globally:
 
 ```sh
 mise exec copier -- copier copy gh:MRDGH2821/copier-mr-mise my-project
 ```
 
-Copier will prompt you for:
+Copier asks these questions, in this order:
 
-1. **`project_name`** — Your project's display name (must start with a letter and contain only letters, digits, spaces, dots, hyphens, or underscores).
-2. **`ci`** — Your CI provider (`github`, `gitlab`, or `forgejo`).
-3. **Optional stacks** — Whether to include `use_ai`, `use_docs`, `use_orca`, `use_python`, `use_rust`, and `use_typst` (and `use_taste_skill` if `use_ai` is enabled).
+1. `ci`: your CI provider (`github`, `gitlab`, or `forgejo`). The default is `github`.
+2. `project_name`: the display name. It must start with a letter. It can contain letters, digits, spaces, dots, hyphens, or underscores.
+3. `use_ai`, `use_docs`, `use_orca`, `use_python`, and `use_rust`. Each default is `false`.
+4. `use_taste_skill`, only when `use_ai` is `true`. The default is `false`.
+5. `use_typst`. The default is `false`.
 
-> **Post-copy tasks:** Copier asks for confirmation before running `_tasks` from `copier.yml`. During `copy`, it checks that `mise` is installed, generates a license with `lic`, and writes a localized `mise` install script when `ci` is not `github`.
+On a copy, Copier then runs these tasks:
 
-## 2. Replace `__FILL_ME_IN__` placeholders
+1. It prints whether `mise` is on your `PATH`.
+2. It runs `uvx --from lic-cli lic` to generate the license.
 
-Before running checks or committing, replace every `__FILL_ME_IN__` placeholder in the generated files. The `check-placeholders` step in `hk` fails if any `FILL_ME_IN` marker remains.
+When the CI provider is not GitHub, Copier runs `mise generate install-script --localize --write`. That task is not limited to the copy operation.
 
-| File                 | Fields to configure                                      |
-| :------------------- | :------------------------------------------------------- |
-| `.config/cliff.toml` | `owner`, `repo`, and the `$REPO` replacement pattern     |
-| `cog.toml`           | `remote` under `[changelog]` (for example, `github.com`) |
-| `zensical.toml`      | `site_url` (only present when `use_docs=true`)           |
+## 2. Replace placeholder markers
 
-## 3. Initialize Git and trust `mise`
+Replace every leftover marker before you run hk or commit.
 
-Enter the generated directory, initialize Git if you have not already, and inspect `.config/mise/config.toml` before trusting it:
+The `check-placeholders` step searches files for `<placeholder>`, `CHANGEME`, `FILL_ME_IN`, or `NOCOMMIT`. A match prints the file and the line. The step then fails.
+
+`.config/cliff.toml` has the marker in all three git-cliff remote blocks, and in the `$REPO` postprocessor:
+
+| Location          | Fields                            |
+| :---------------- | :-------------------------------- |
+| `[remote.gitea]`  | `owner` and `repo`                |
+| `[remote.github]` | `owner` and `repo`                |
+| `[remote.gitlab]` | `owner` and `repo`                |
+| `postprocessors`  | `replace` for the pattern `$REPO` |
+
+Set each `owner` and `repo` to the account and repository name on that Git host. Set the `$REPO` replacement to the repository URL.
+
+These files use the same marker:
+
+| File            | Field                                                    |
+| :-------------- | :------------------------------------------------------- |
+| `cog.toml`      | `remote` under `[changelog]` (for example, `github.com`) |
+| `zensical.toml` | `site_url`, only when `use_docs` is `true`               |
+
+If the step fails, replace the reported marker and run `hk check --all` again.
+
+## 3. Initialize Git and trust mise
+
+Enter the generated directory and inspect `.config/mise/config.toml` before you trust it:
 
 ```sh
 cd my-project
@@ -44,28 +68,58 @@ mise trust
 mise install
 ```
 
-Running `mise install` downloads the pinned tools and triggers the `postinstall` hook (`hk install --mise`), which wires up Git hooks for the repository.
+`mise install` downloads the pinned tools. The `postinstall` hook then runs `hk install --mise`, which installs the Git hooks.
 
-## 4. Run the initial checks
-
-Verify that your hooks and tooling are working across the scaffolded files:
+## 4. Run hk on the scaffold
 
 ```sh
 mise exec hk -- hk check --all
 ```
 
+Fix any marker or spelling failure that this command reports before you commit. The next section covers those failures, and the protected-branch failure on commit.
+
 ## 5. Make your first commit
 
-Stage your files and commit using [Conventional Commits](https://www.conventionalcommits.org/) format (enforced by the `commit-msg` hook):
+The `commit-msg` hook requires a [Conventional Commits](https://www.conventionalcommits.org/) message.
+
+`git init` often creates `main` or `master`. Do not commit on those branches. Create a feature branch first:
 
 ```sh
+git checkout -b feat/initial-setup
 git add .
 git commit -m "chore: initial scaffold from copier-mr-mise"
 ```
 
-> **Shared branch protection:** The `pre-commit` and `pre-push` hooks include `no-commit-to-branch`. If you are committing on a shared branch such as `main`, create a feature branch first (for example, `git checkout -b feat/initial-setup`).
+## When the first run fails
 
-## Next Steps
+### Placeholder markers
 
-- Learn how to [Enable or Toggle Optional Stacks](../how-to/enable-optional-stacks.md) on an existing project.
-- Browse the [Copier Options & Tasks Reference](../reference/copier-options.md) for every flag and default.
+`check-placeholders` is a repository step in `.config/hk.pkl`. `hk check --all` runs it across the scaffold.
+
+The usual match is `__FILL_ME_IN__` in `.config/cliff.toml`. Replace the marker in `[remote.gitea]`, `[remote.github]`, and `[remote.gitlab]`, and replace the `$REPO` value. Then run `hk check --all` again.
+
+### Protected branches
+
+The `pre-commit` and `pre-push` hooks run `no-commit-to-branch`. That step runs `hk util no-commit-to-branch`.
+
+`.config/hk.pkl` does not pass a branch list. The command then rejects `main` and `master`.
+
+The failed hook does not create a commit. Your staged files stay staged. Create another branch and commit there:
+
+```sh
+git checkout -b feat/initial-setup
+git commit -m "chore: initial scaffold from copier-mr-mise"
+```
+
+### Unknown project terms
+
+The spelling step runs `cspell`. It uses the `words` array in `.config/cspell.json`.
+
+When cspell reports a project term it does not know, add that term to `words`. The `cspell-sort` step orders the array on a later fix. Run `hk check --all` again.
+
+The `commit-msg` hook also runs cspell on the commit message. Add the term to the same `words` array when the message is the text that failed.
+
+## Next steps
+
+- Learn how to [enable or toggle optional stacks](../how-to/enable-optional-stacks.md) on an existing project.
+- Read the [Copier options reference](../reference/copier-options.md) for every question and default.
