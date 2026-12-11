@@ -1,7 +1,7 @@
 ---
 concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-  group: docs-${{ github.ref }}
+  group: ${{ github.event_name == 'pull_request' && format('{0}-{1}', github.ref, github.workflow) || 'pages' }}
 jobs:
   build:
     name: Build docs
@@ -12,12 +12,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          python-version: 3.x
-      - run: python -m pip install zensical
-      - run: zensical build --clean --strict
-      - if: github.event_name == 'push'
+          cache: true
+      - run: mise exec pypi:zensical -- zensical build --clean --strict
+      - if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
@@ -25,11 +24,10 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     name: Deploy docs
     needs: build
     permissions:
-      contents: read
       id-token: write
       pages: write
     runs-on: ubuntu-latest
@@ -45,13 +43,18 @@ on: # ryl disable-line rule:truthy
       - master
       - dev
     paths:
-      - docs/**
+      - .config/mise/conf.d/zensical-docs.toml
+      - .github/workflows/docs.yml
+      - docs/src/**
       - zensical.toml
   push:
     branches:
       - main
       - master
     paths:
-      - docs/**
+      - .config/mise/conf.d/zensical-docs.toml
+      - .github/workflows/docs.yml
+      - docs/src/**
       - zensical.toml
+  workflow_dispatch: {}
 permissions: {}

@@ -1,4 +1,7 @@
 ---
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.ref }}-${{ github.workflow }}
 jobs:
   docs:
     name: Build and publish docs
@@ -7,11 +10,10 @@ jobs:
       - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: https://github.com/actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: https://github.com/jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0, 2026-11-15
         with:
-          python-version: 3.x
-      - run: python -m pip install zensical
-      - run: zensical build --clean --strict
+          cache: true
+      - run: mise exec pypi:zensical -- zensical build --clean --strict
       - if: forgejo.event_name == 'push' && (forge.ref == 'refs/heads/main' || forge.ref == 'refs/heads/master') && forgejo.event.repository.name == 'pages'
         uses: https://codeberg.org/git-pages/action@2b24bbb7ff943d3c8fe1df91326adec66daea6dd # v2.2.0
         with:
@@ -30,14 +32,19 @@ on: # ryl disable-line rule:truthy
     branches:
       - main
       - master
+      - dev
     paths:
-      - docs/**
+      - .config/mise/conf.d/zensical-docs.toml
+      - .forgejo/workflows/docs.yml
+      - docs/src/**
       - zensical.toml
   push:
     branches:
       - main
       - master
     paths:
-      - docs/**
+      - .config/mise/conf.d/zensical-docs.toml
+      - .forgejo/workflows/docs.yml
+      - docs/src/**
       - zensical.toml
 permissions: {}
