@@ -1,6 +1,6 @@
 version: 1
 generator: capa@2.5.0
-generatedAt: '2026-12-11T02:00:11.893Z'
+generatedAt: '2026-12-11T07:07:35.022Z'
 skills:
   - id: atomic-commits
     source: github
@@ -34,6 +34,30 @@ skills:
     requestedRef: null
     resolvedRef: d63607391ffd6b2763a3e62cb05a8e00b891a937
     resolvedVersion: v1.0.0
+  - id: documentation-writer
+    source: github
+    repo: github/awesome-copilot
+    skillName: documentation-writer
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 661f6a79af554bc8dde726805b757a35b3a6224a
+    resolvedVersion: null
+  - id: gh
+    source: github
+    repo: cli/cli
+    skillName: gh
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 402901daf95f1035868ff9b3ca73ed4e5a9c9e5c
+    resolvedVersion: v2.107.0
+  - id: git-commit
+    source: github
+    repo: github/awesome-copilot
+    skillName: git-commit
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 661f6a79af554bc8dde726805b757a35b3a6224a
+    resolvedVersion: null
 plugins:
   - id: caveman
     source: github
