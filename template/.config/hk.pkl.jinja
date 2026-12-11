@@ -13,11 +13,7 @@ local sorting = new Group {
     ["cspell-sort"] = MrHkHooks.cspell_sort
     ["jscpd-sort"] = MrHkHooks.jscpd_sort
     ["key-sort"] = MrHkHooks.key_sort
-    ["toml-sort"] = (MrHkHooks.toml_sort) { exclude = List(
-      "**/.config/tombi.toml",
-      "**/pyproject.toml",
-      "**/Cargo.toml",
-    ) }
+    ["toml-sort"] = MrHkHooks.toml_sort
     ["gitignore-tidy"] = MrHkHooks.gitignore_tidy
   }
 }
@@ -52,14 +48,7 @@ local rust_linters = new Group {
     ["cargo_fmt"] = Builtins.cargo_fmt
     ["cargo_check"] = (Builtins.cargo_check) { depends = "cargo_fmt" }
     ["cargo_clippy"] = (Builtins.cargo_clippy) { depends = "cargo_check" }
-    ["cargo_test"] {
-      depends = "cargo_clippy"
-      glob = List("**/*.rs", "**/Cargo.toml", "tests/fixtures/**")
-      check = new CommandSpec {
-        command = "cargo test --quiet"
-        effect = "write"
-      }
-    }
+    ["cargo_test"] = Builtins.cargo_test
   }
 }
 {% endraw %}{% endif %}{% raw %}
@@ -73,11 +62,10 @@ local typst = new Group {
 }
 {% endraw %}{% endif %}{% raw %}
 
-// These steps are inline until a compatible mr-hk-hooks release includes them.
 local typescript = new Group {
   steps {
-    ["bun-check"] = MrHkHooks.bun_check
-    ["bun-test"] = MrHkHooks.bun_test
+    ["bun-check"] = Builtins.bun_check
+    ["bun-test"] = Builtins.bun_test
   }
 }
 

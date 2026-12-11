@@ -1,0 +1,55 @@
+---
+docs-build:
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - site/
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends curl ca-certificates tar libatomic1 git
+  cache:
+    key:
+      files:
+        - bin/mise
+        - .config/mise/config.toml
+      prefix: mise-debian13-${MISE_ARCH}
+    paths:
+      - .mise/installs/
+      - .mise/cache/
+  image: jdxcode/mise:2026.12.5@sha256:afb28a46627138fce24ecdb91bf0747ace1f2b23285c2fa3a4d1c2d537036b50
+  needs:
+    - artifacts: true
+      job: detect-arch
+  rules:
+    - changes:
+        - .config/mise/conf.d/zensical-docs.toml
+        - .gitlab/workflows/docs.yml
+        - docs/src/**/*
+        - zensical.toml
+      if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - changes:
+        - .config/mise/conf.d/zensical-docs.toml
+        - .gitlab/workflows/docs.yml
+        - docs/src/**/*
+        - zensical.toml
+      if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+  script:
+    - ./bin/mise install
+    - ./bin/mise exec pypi:zensical -- zensical build --clean --strict
+  stage: build
+
+pages:
+  needs:
+    - artifacts: true
+      job: docs-build
+  pages:
+    publish: site
+  rules:
+    - changes:
+        - .config/mise/conf.d/zensical-docs.toml
+        - .gitlab/workflows/docs.yml
+        - docs/src/**/*
+        - zensical.toml
+      if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+  script:
+    - test -d site
+  stage: deploy

@@ -1,87 +1,117 @@
-version = 1
-generator = "capa@2.5.0"
-generatedAt = "2026-12-07T01:23:53.386Z"
-hooks = [ ]
-
-[[skills]]
-id = "atomic-commits"
-source = "github"
-repo = "nullswan/atomic-commits"
-skillName = "atomic-commits"
-resolvedRef = "b1428499726d0efd3b2c914e58a7279c707538e0"
-
-[[skills]]
-id = "bootstrap"
-source = "github"
-repo = "infragate/capa"
-skillName = "bootstrap"
-resolvedRef = "1e9baa45d78db4f7f6755ee651fb8abcadeece95"
-resolvedVersion = "v2.5.0"
-
-[[skills]]
-id = "capabilities-manager"
-source = "github"
-repo = "infragate/capa"
-skillName = "capabilities-manager"
-resolvedRef = "1e9baa45d78db4f7f6755ee651fb8abcadeece95"
-resolvedVersion = "v2.5.0"
-
-[[skills]]
-id = "gh"
-source = "github"
-repo = "cli/cli"
-skillName = "gh"
-resolvedRef = "9171e63e7e6028db976bd064d9f65ce62c93d2ff"
-resolvedVersion = "v2.106.1"
-
-[[skills]]
-id = "git-commit"
-source = "github"
-repo = "github/awesome-copilot"
-skillName = "git-commit"
-resolvedRef = "43a11657b19afaa96568f4736a14f80583b8f583"
-
-[[plugins]]
-id = "caveman"
-source = "github"
-repo = "JuliusBrussee/caveman"
-resolvedRef = "35c0b3066f039a5e49f07faec2585270da15e37f"
-resolvedVersion = "v5.1.0"
-manifestName = "caveman"
-manifestVersion = "5.1.0"
-
-[[plugins]]
-id = "mattpocock-skills"
-source = "github"
-repo = "mattpocock/skills"
-resolvedRef = "d1478fcb140db0b93c0c8df17bcfd311844749d0"
-resolvedVersion = "v1.3.2"
-manifestName = "mattpocock-skills"
-manifestVersion = "1.3.2"
-
-[[plugins]]
-id = "megalinter"
-source = "github"
-repo = "oxsecurity/megalinter"
-resolvedRef = "f2fe8c1cba37091848df3e524066c8c23ef353ed"
-resolvedVersion = "v10.2.0"
-manifestName = "megalinter"
-manifestVersion = "1.0.27"
-
-[[plugins]]
-id = "paad"
-source = "github"
-repo = "ovid/paad"
-subpath = "plugins/paad"
-resolvedRef = "84f515dc061f9159f04f64254910f48ce55c4b8e"
-manifestName = "paad"
-manifestVersion = "2.1.0"
-
-[[plugins]]
-id = "ponytail"
-source = "github"
-repo = "DietrichGebert/ponytail"
-resolvedRef = "7801d061243d7b753bad0e0b3c057cd250b11755"
-resolvedVersion = "v5.3.3"
-manifestName = "ponytail"
-manifestVersion = "5.3.3"
+version: 1
+generator: capa@2.5.0
+generatedAt: '2026-12-11T07:07:35.022Z'
+skills:
+  - id: atomic-commits
+    source: github
+    repo: nullswan/atomic-commits
+    skillName: atomic-commits
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: b1428499726d0efd3b2c914e58a7279c707538e0
+    resolvedVersion: null
+  - id: bootstrap
+    source: github
+    repo: infragate/capa
+    skillName: bootstrap
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 1e9baa45d78db4f7f6755ee651fb8abcadeece95
+    resolvedVersion: v2.5.0
+  - id: capabilities-manager
+    source: github
+    repo: infragate/capa
+    skillName: capabilities-manager
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 1e9baa45d78db4f7f6755ee651fb8abcadeece95
+    resolvedVersion: v2.5.0
+  - id: docs-guard
+    source: github
+    repo: amelnagdy/guard-skills
+    skillName: docs-guard
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: d63607391ffd6b2763a3e62cb05a8e00b891a937
+    resolvedVersion: v1.0.0
+  - id: documentation-writer
+    source: github
+    repo: github/awesome-copilot
+    skillName: documentation-writer
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 661f6a79af554bc8dde726805b757a35b3a6224a
+    resolvedVersion: null
+  - id: gh
+    source: github
+    repo: cli/cli
+    skillName: gh
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 402901daf95f1035868ff9b3ca73ed4e5a9c9e5c
+    resolvedVersion: v2.107.0
+  - id: git-commit
+    source: github
+    repo: github/awesome-copilot
+    skillName: git-commit
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 661f6a79af554bc8dde726805b757a35b3a6224a
+    resolvedVersion: null
+plugins:
+  - id: caveman
+    source: github
+    repo: JuliusBrussee/caveman
+    subpath: null
+    requestedSearchName: null
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 35c0b3066f039a5e49f07faec2585270da15e37f
+    resolvedVersion: v5.1.0
+    manifestName: caveman
+    manifestVersion: 5.1.0
+  - id: mattpocock-skills
+    source: github
+    repo: mattpocock/skills
+    subpath: null
+    requestedSearchName: null
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: d1478fcb140db0b93c0c8df17bcfd311844749d0
+    resolvedVersion: v1.3.2
+    manifestName: mattpocock-skills
+    manifestVersion: 1.3.2
+  - id: megalinter
+    source: github
+    repo: oxsecurity/megalinter
+    subpath: null
+    requestedSearchName: null
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: f2fe8c1cba37091848df3e524066c8c23ef353ed
+    resolvedVersion: v10.2.0
+    manifestName: megalinter
+    manifestVersion: 1.0.27
+  - id: paad
+    source: github
+    repo: ovid/paad
+    subpath: plugins/paad
+    requestedSearchName: null
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 7373269f6038186f4b18629b355c21b2083854b7
+    resolvedVersion: null
+    manifestName: paad
+    manifestVersion: 2.1.0
+  - id: ponytail
+    source: github
+    repo: DietrichGebert/ponytail
+    subpath: null
+    requestedSearchName: null
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 7801d061243d7b753bad0e0b3c057cd250b11755
+    resolvedVersion: v5.3.3
+    manifestName: ponytail
+    manifestVersion: 5.3.3
+hooks: []

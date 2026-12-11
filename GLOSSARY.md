@@ -1,0 +1,29 @@
+# Copier mr-mise
+
+Language for this Copier template and the repository that owns it: optional project stacks, mise-managed tools, and the Zensical documentation site.
+
+## Language
+
+**Docs site**:
+The Zensical-built static documentation site published to Pages. Distinct from other files that happen to live under `docs/`.
+_Avoid_: Project docs (when meaning agent notes)
+
+**Docs source**:
+Markdown and assets that feed the Docs site. Their directory is the Zensical `docs_dir`.
+_Avoid_: docs folder (ambiguous with non-site content under `docs/`)
+
+**Docs stack**:
+The optional Copier bundle for a Docs site: mise Zensical pin, `zensical.toml`, Docs source, and platform docs workflows.
+_Avoid_: Documentation feature, zensical option
+
+**use_docs**:
+Copier boolean that includes or excludes the Docs stack in a generated project.
+_Avoid_: enable_docs, with_docs
+
+**CI provider**:
+Which forge CI tree Copier keeps (`github`, `gitlab`, or `forgejo`).
+_Avoid_: forge (ambiguous with Forgejo), platform
+
+**refpinner**:
+The CLI used to pin and update CI action/workflow SHAs in this repository's workflows.
+_Avoid_: manual SHA bump, pinact

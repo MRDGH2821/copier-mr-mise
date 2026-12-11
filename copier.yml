@@ -14,16 +14,22 @@ _exclude:
   - "{% if ci != 'gitlab' %}.config/mise/conf.d/gitlab.toml{% endif %}"
   - "{% if ci != 'gitlab' %}.gitlab-ci.yml{% endif %}"
   - "{% if ci != 'gitlab' %}.gitlab{% endif %}"
-  - "{% if not use_ai %}.agents/skills{% endif %}"
   - "{% if not use_ai %}.config/capa{% endif %}"
   - "{% if not use_ai %}.config/mise/conf.d/ai.toml{% endif %}"
   - "{% if not use_ai %}AGENTS.md{% endif %}"
   - "{% if not use_ai %}CLAUDE.md{% endif %}"
+  - "{% if not use_docs %}.config/mise/conf.d/zensical-docs.toml{% endif %}"
+  - "{% if not use_docs %}.forgejo/workflows/docs.yml{% endif %}"
+  - "{% if not use_docs %}.github/workflows/docs.yml{% endif %}"
+  - "{% if not use_docs %}.gitlab/workflows/docs.yml{% endif %}"
+  - "{% if not use_docs %}docs/src{% endif %}"
+  - "{% if not use_docs %}zensical.toml{% endif %}"
+  - "{% if not use_orca %}.worktreeinclude{% endif %}"
+  - "{% if not use_orca %}orca.yaml{% endif %}"
   - "{% if not use_python %}.config/mise/conf.d/python.toml{% endif %}"
   - "{% if not use_python %}pyproject.toml{% endif %}"
   - "{% if not use_rust %}.config/mise/conf.d/rust.toml{% endif %}"
   - "{% if not use_rust %}Cargo.toml{% endif %}"
-  - "{% if not use_rust %}src/lib.rs{% endif %}"
   - "{% if not use_taste_skill %}.config/capa/instructions/ui-design.md{% endif %}"
   - "{% if not use_taste_skill %}.config/mise/conf.d/ui-design.toml{% endif %}"
   - "{% if not use_typst %}.config/mise/conf.d/typst.toml{% endif %}"
@@ -143,6 +149,14 @@ project_name:
 use_ai:
   default: false
   help: Include Capa-managed agent instructions and skills?
+  type: bool
+use_docs:
+  default: false
+  help: Include a Zensical Docs site (mise pin, scaffold, and Pages workflows)?
+  type: bool
+use_orca:
+  default: false
+  help: Do you use Orca for this project?
   type: bool
 use_python:
   default: false

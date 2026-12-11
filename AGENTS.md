@@ -169,7 +169,7 @@ Edit this file for shared guidance. Use other files in
 `.config/capa/instructions/` for project-specific context and
 `.config/capa/rules/` for shared policies.
 
-After editing these sources, run `mise run ai-setup` when `.config/capa/config.toml`
+After editing these sources, run `mise run ai-setup` when `.config/capa/config.yaml`
 exists. Otherwise, keep corresponding `AGENTS.md` sections in sync. Keep
 editable sources outside `.agents/rules/`; Capa prunes that generated directory.
 

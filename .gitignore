@@ -41,4 +41,5 @@ dist/
 megalinter-reports/
 node_modules/
 report/
+site/
 target/

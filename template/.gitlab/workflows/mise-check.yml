@@ -3,7 +3,7 @@ detect-arch:
   artifacts:
     reports:
       dotenv: arch.env
-  image: jdxcode/mise:latest
+  image: jdxcode/mise:2026.12.5@sha256:afb28a46627138fce24ecdb91bf0747ace1f2b23285c2fa3a4d1c2d537036b50
   script:
     # prettier-ignore
     - |
@@ -24,7 +24,7 @@ mise-check:
     paths:
       - .mise/installs/
       - .mise/cache/
-  image: jdxcode/mise:latest
+  image: jdxcode/mise:2026.12.5@sha256:afb28a46627138fce24ecdb91bf0747ace1f2b23285c2fa3a4d1c2d537036b50
   needs:
     - artifacts: true
       job: detect-arch

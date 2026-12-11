@@ -10,7 +10,7 @@ local sorting = new Group {
     ["cspell-sort"] = MrHkHooks.cspell_sort
     ["jscpd-sort"] = MrHkHooks.jscpd_sort
     ["key-sort"] = MrHkHooks.key_sort
-    ["toml-sort"] = (MrHkHooks.toml_sort) { exclude = List("**/.config/tombi.toml") }
+    ["toml-sort"] = MrHkHooks.toml_sort
     ["gitignore-tidy"] = MrHkHooks.gitignore_tidy
   }
 }
@@ -30,8 +30,8 @@ local config_files = new Group {
 
 local typescript = new Group {
   steps {
-    ["bun-check"] = MrHkHooks.bun_check
-    ["bun-test"] = MrHkHooks.bun_test
+    ["bun-check"] = Builtins.bun_check
+    ["bun-test"] = Builtins.bun_test
   }
 }
 
@@ -57,7 +57,18 @@ local repository_checks = new Group {
   steps {
     ["check-merge-conflict"] = Builtins.check_merge_conflict
     ["check-shebang-scripts-are-executable"] = Builtins.check_shebang_scripts_are_executable
-    ["check-placeholders"] = MrHkHooks.check_placeholders
+    ["check-placeholders"] = (MrHkHooks.check_placeholders) {
+      exclude =
+        MrHkHooks.check_placeholders.exclude
+          + List(
+            // keep-sorted start
+            "docs/src/how-to/enable-optional-stacks.md",
+            "docs/src/how-to/hk-and-megalinter.md",
+            "docs/src/reference/tooling-and-tasks.md",
+            "docs/src/tutorials/first-project.md"
+            // keep-sorted end
+          )
+    }
     ["ls-lint"] = Builtins.ls_lint
   }
 }

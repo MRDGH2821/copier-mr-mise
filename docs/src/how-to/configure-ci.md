@@ -1,0 +1,276 @@
+# Configure CI
+
+`copier-mr-mise` keeps one CI tree for the CI provider you choose. The CI provider is the Copier answer `ci`: `github`, `gitlab`, or `forgejo`.
+
+Pass `-d ci=<provider>` when you copy or update the template. Pass `-d use_docs=true` when you want the Docs stack. The Docs stack is the Zensical pin, `zensical.toml`, the Docs source, and the Pages workflow for that CI provider. The Docs source is the Markdown and assets under `docs/src`. `use_docs` includes or excludes that bundle. `use_ai` does not add or remove CI workflow files.
+
+To change `use_docs` on a project you already copied, follow [Enable or Toggle Optional Stacks](enable-optional-stacks.md).
+
+## Choose a CI Provider
+
+=== "GitHub (`github`)"
+
+    - Keeps `.github/` and `.config/mise/conf.d/github.toml`.
+    - Excludes `.gitlab/`, `.gitlab-ci.yml`, `.forgejo/`, and `.lycheeignore`.
+    - Copies these workflows:
+        - `.github/workflows/mise-check.yml`
+        - `.github/workflows/mega-linter.yml`
+        - `.github/workflows/copier-template-update.yml`
+        - `.github/workflows/docs.yml` only when `use_docs` is true
+
+=== "GitLab (`gitlab`)"
+
+    - Keeps `.gitlab/`, `.gitlab-ci.yml`, and `.config/mise/conf.d/gitlab.toml`.
+    - Excludes `.github/`, `.forgejo/`, and `.lycheeignore`.
+    - `.gitlab-ci.yml` includes `.gitlab/workflows/*.yml`.
+    - Copies these workflows:
+        - `.gitlab/workflows/mise-check.yml`
+        - `.gitlab/workflows/megalinter.yml`
+        - `.gitlab/workflows/copier-template-update.yml`
+        - `.gitlab/workflows/docs.yml` only when `use_docs` is true
+    - On `copier copy`, runs `mise generate install-script --localize --write`. Jobs that run mise call `./bin/mise`.
+
+=== "Forgejo (`forgejo`)"
+
+    - Keeps `.forgejo/`, `.lycheeignore`, and `.config/mise/conf.d/forgejo.toml`.
+    - Excludes `.github/`, `.gitlab/`, and `.gitlab-ci.yml`.
+    - Copies these workflows:
+        - `.forgejo/workflows/mise-check.yml`
+        - `.forgejo/workflows/mega-linter.yml`
+        - `.forgejo/workflows/copier-template-update.yml`
+        - `.forgejo/workflows/docs.yml` only when `use_docs` is true
+    - On `copier copy`, runs `mise generate install-script --localize --write`.
+
+## Scaffolded Workflows
+
+=== "GitHub (`github`)"
+
+    **Mise Check** (`.github/workflows/mise-check.yml`)
+
+    - Job `mise-check`, display name `Mise Check`.
+    - Runs on a pull request to `main`, `master`, or `dev`, and on every push.
+    - Checks out the repository, runs `jdx/mise-action`, then runs `mise run prepare-ci` and `mise run check`.
+    - The job sets `contents: read`.
+
+    **MegaLinter** (`.github/workflows/mega-linter.yml`)
+
+    - Job `megalinter`, display name `MegaLinter`.
+    - Runs on a pull request to `main` or `master`, and on every push.
+    - `APPLY_FIXES` is `all`, `APPLY_FIXES_EVENT` is `pull_request`, and `APPLY_FIXES_MODE` is `pull_request`.
+    - On a pull request from the same repository, the job can open a pull request titled `chore(megalinter): apply linters automatic fixes`.
+    - The checkout step uses `secrets.PAT` when that secret exists, and `secrets.GITHUB_TOKEN` when it does not. The workflow comments say not to define `secrets.PAT` unless you accept the trade-off they describe.
+    - The job sets `contents: write`, `issues: write`, and `pull-requests: write`.
+
+    **Docs** (`.github/workflows/docs.yml`)
+
+    - Present only when `use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+
+    **Copier Template Update** (`.github/workflows/copier-template-update.yml`)
+
+    - Jobs `preview` (`Preview Copier update`) and `issue` (`Open or refresh update issue`).
+    - Setup is in [Check for Copier Template Updates](#check-for-copier-template-updates).
+
+=== "GitLab (`gitlab`)"
+
+    `.gitlab-ci.yml` includes every file in `.gitlab/workflows/`. Jobs with no `rules` use GitLab's default: branch pipelines and tag pipelines, including a scheduled pipeline whose target is a branch. Those jobs do not run in merge request pipelines.
+
+    **`detect-arch`** (`.gitlab/workflows/mise-check.yml`)
+
+    - Writes `MISE_ARCH` to `arch.env` and publishes that file as a dotenv report.
+    - Uses the `jdxcode/mise` image pinned in the job.
+    - `mise-check` needs this artifact. `docs-build` needs it when `use_docs` is true.
+
+    **`mise-check`** (`.gitlab/workflows/mise-check.yml`)
+
+    - No `rules` key, so it follows the default above.
+    - Installs packages used by the job, then runs `./bin/mise install`, `./bin/mise run prepare`, and `./bin/mise run check`.
+
+    **`mega-linter`** (`.gitlab/workflows/megalinter.yml`)
+
+    - No `rules` key, so it follows the default above.
+    - Runs the `ghcr.io/oxsecurity/megalinter:v10.2.0` image pinned in the job.
+    - Stores `megalinter-reports` as artifacts for one week.
+
+    **`docs-build` and `pages`** (`.gitlab/workflows/docs.yml`)
+
+    - Present only when `use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+
+    **`copier-template-version`** (`.gitlab/workflows/copier-template-update.yml`)
+
+    - Stage `.pre`.
+    - Runs only when `CI_PIPELINE_SOURCE` is `schedule`. Every other pipeline skips it with `when: never`.
+    - Setup is in [Check for Copier Template Updates](#check-for-copier-template-updates).
+
+=== "Forgejo (`forgejo`)"
+
+    **Mise Check** (`.forgejo/workflows/mise-check.yml`)
+
+    - Job `mise-check`, display name `Mise Check`.
+    - Runs on a pull request to `main`, `master`, or `dev`, and on every push.
+    - Checks out the repository, runs `jdx/mise-action`, then runs `mise run prepare-ci` and `mise run check`.
+    - The job sets `contents: read`.
+
+    **MegaLinter** (`.forgejo/workflows/mega-linter.yml`)
+
+    - Job `megalinter`, display name `MegaLinter`.
+    - Runs on a pull request to `main` or `master`, and on every push.
+    - `APPLY_FIXES` is `all`, `APPLY_FIXES_EVENT` is `pull_request`, and `APPLY_FIXES_MODE` is `pull_request`.
+    - On a pull request from the same repository, the job can push a branch named `megalinter/fixes/` plus the pull request number, and open or refresh a pull request titled `chore(megalinter): apply linters automatic fixes`.
+    - That step uses `forgejo.token`. The workflow does not read a personal access token secret for this.
+
+    **Docs** (`.forgejo/workflows/docs.yml`)
+
+    - Present only when `use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+
+    **Copier Template Update** (`.forgejo/workflows/copier-template-update.yml`)
+
+    - Jobs `preview` (`Preview Copier update`) and `issue` (`Open or refresh update issue`).
+    - Setup is in [Check for Copier Template Updates](#check-for-copier-template-updates).
+
+## Publish the Docs Site
+
+Copier copies the Docs workflow only when `use_docs` is true. Each workflow writes the Docs site to `site`.
+
+=== "GitHub (`github`)"
+
+    Workflow name `Docs`, file `.github/workflows/docs.yml`.
+
+    1. In the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+    2. Push to `main` or `master`, or run the workflow with `workflow_dispatch` from `refs/heads/main` or `refs/heads/master`.
+
+    Path filters for `pull_request` and `push`:
+
+    - `.config/mise/conf.d/zensical-docs.toml`
+    - `.github/workflows/docs.yml`
+    - `docs/src/**`
+    - `zensical.toml`
+
+    Pull requests run when the target branch is `main`, `master`, or `dev`. Pushes run only for `main` and `master`.
+
+    Job `build` (`Build docs`) checks out the repository, runs `jdx/mise-action`, and runs:
+
+    ```sh
+    mise exec pypi:zensical -- zensical build --clean --strict
+    ```
+
+    The same job uploads `site` with `actions/upload-pages-artifact` only when the event is not `pull_request` and the ref is `refs/heads/main` or `refs/heads/master`. The job sets `contents: read`.
+
+    Job `deploy` (`Deploy docs`) needs `build`. It uses the same ref condition, environment `github-pages`, and permissions `id-token: write` and `pages: write`. It runs `actions/configure-pages` and `actions/deploy-pages`.
+
+    A pull request that touches the paths above runs the strict build and does not deploy.
+
+=== "GitLab (`gitlab`)"
+
+    File `.gitlab/workflows/docs.yml`, included by `.gitlab-ci.yml`.
+
+    Job `docs-build` (stage `build`) needs `detect-arch`. It runs when either rule matches:
+
+    - The pipeline is a merge request (`CI_PIPELINE_SOURCE` is `merge_request_event`) and one of the paths below changed.
+    - `CI_COMMIT_BRANCH` is `CI_DEFAULT_BRANCH` and one of the paths below changed.
+
+    Paths:
+
+    - `.config/mise/conf.d/zensical-docs.toml`
+    - `.gitlab/workflows/docs.yml`
+    - `docs/src/**/*`
+    - `zensical.toml`
+
+    The job runs:
+
+    ```sh
+    ./bin/mise install
+    ./bin/mise exec pypi:zensical -- zensical build --clean --strict
+    ```
+
+    It stores `site/` as an artifact for one week.
+
+    Job `pages` (stage `deploy`) needs `docs-build` and runs `test -d site`. It sets `pages.publish` to `site`. GitLab Pages publishes that directory when this job runs. The job runs only for the default-branch rule above, so a merge request builds the Docs site and does not publish it.
+
+=== "Forgejo (`forgejo`)"
+
+    Workflow name `Docs`, file `.forgejo/workflows/docs.yml`. Job `docs`, display name `Build and publish docs`.
+
+    The file does not declare `workflow_dispatch`. A push to `main` or `master`, or a pull request to `main`, `master`, or `dev`, runs the workflow when one of these paths changes:
+
+    - `.config/mise/conf.d/zensical-docs.toml`
+    - `.forgejo/workflows/docs.yml`
+    - `docs/src/**`
+    - `zensical.toml`
+
+    The job runs:
+
+    ```sh
+    mise exec pypi:zensical -- zensical build --clean --strict
+    ```
+
+    Publishing uses `https://codeberg.org/git-pages/action`. The step runs only when the event is `push` and `forge.ref` is `refs/heads/main` or `refs/heads/master`. A pull request runs the strict build and skips publish. You do not add a secret for the token. The action input `token` is `forge.token`, and `source` is `site/`.
+
+    The site URL depends on the repository name:
+
+    - When `forgejo.event.repository.name` is `pages`, `site` is `https://OWNER.codeberg.page/` with `OWNER` taken from `forge.repository_owner`. That is the root URL.
+    - When the repository name is anything else, `site` is `https://OWNER.codeberg.page/REPOSITORY/` with `REPOSITORY` taken from `forgejo.event.repository.name`. That is the subpath URL.
+
+    The workflow hard-codes the `codeberg.page` host. A Forgejo host other than Codeberg still receives these Codeberg Pages URLs.
+
+## Check for Copier Template Updates
+
+GitHub and Forgejo open or refresh an issue when a template update would change the project. GitLab does not. GitLab fails a scheduled job until you run `copier update` yourself. GitLab also cannot store the cron in `.gitlab-ci.yml`, so you create the schedule in the project.
+
+=== "GitHub (`github`)"
+
+    File `.github/workflows/copier-template-update.yml`, workflow name `Copier Template Update`.
+
+    Triggers:
+
+    - `schedule` with cron `0 9 * * 1` (Monday at 09:00 UTC).
+    - `workflow_dispatch`.
+
+    GitHub runs `schedule` only when this file is on the default branch, and the run uses that branch. The cron is UTC. See [Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+    Job `preview` runs `copier update --defaults --skip-tasks --trust` in a detached worktree. If the worktree still matches the commit, the workflow stops. If it does not, the job uploads `copier-preview.md`.
+
+    Job `issue` runs only when that preview found changes. It uses `github.token` and sets `contents: read` and `issues: write`. The workflow does not read a personal access token.
+
+    The job opens an issue, or edits the open issue, whose title is `Copier template update available`. The body includes the changed-file summary and the diff. A diff larger than 45000 bytes is truncated. The script marks that cutoff as 45 KB.
+
+=== "GitLab (`gitlab`)"
+
+    Create the schedule before the weekly check can run.
+
+    1. In the GitLab project, open **Build > Pipeline schedules**. See [Scheduled pipelines](https://docs.gitlab.com/ci/pipelines/schedules/).
+    2. Create a schedule with cron interval `0 9 * * 1` and timezone `UTC`. That is Monday at 09:00 UTC.
+    3. Set the target ref to the branch you want checked. Use the default branch unless you mean to check another ref.
+    4. Do not add a CI/CD variable. The job rule matches every scheduled pipeline.
+
+    File `.gitlab/workflows/copier-template-update.yml` defines job `copier-template-version` in stage `.pre`. Its rules are:
+
+    ```yaml
+    rules:
+      - if: $CI_PIPELINE_SOURCE == "schedule"
+      - when: never
+    ```
+
+    On a scheduled pipeline the job runs `copier update --defaults --skip-tasks --trust`, then compares `_commit` in `.copier-answers.yml` before and after that command.
+
+    - If either value is empty, the job fails with `ERROR: Could not read _commit from .copier-answers.yml.`
+    - If the values differ, the job fails with `ERROR: Copier template is outdated` and tells you to run `copier update`.
+    - If the values match, the job prints a line that starts with `Copier template is current`.
+
+    The job does not open an issue. A scheduled pipeline still runs jobs that have no `rules`, including `detect-arch`, `mise-check`, and `mega-linter`.
+
+=== "Forgejo (`forgejo`)"
+
+    File `.forgejo/workflows/copier-template-update.yml`, workflow name `Copier Template Update`.
+
+    Triggers:
+
+    - `schedule` with cron `0 9 * * 1` (Monday at 09:00 UTC).
+    - `workflow_dispatch`.
+
+    Forgejo runs `schedule` only when this file is on the default branch. Schedules on other branches are ignored. The cron is UTC.
+
+    Job `preview` runs `copier update --defaults --skip-tasks --trust` in a detached worktree. If the worktree still matches the commit, the workflow stops. If it does not, the job uploads `copier-preview.md`.
+
+    Job `issue` runs only when that preview found changes. It authenticates the Forgejo CLI with `forgejo.token`. The workflow does not read a personal access token secret.
+
+    The job opens an issue, or edits the open issue, whose title is `Copier template update available`. The body includes the changed-file summary and the diff. A diff larger than 45000 bytes is truncated. The script marks that cutoff as 45 KB.
