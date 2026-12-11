@@ -63,6 +63,7 @@ local repository_checks = new Group {
           + List(
             // keep-sorted start
             "docs/src/how-to/enable-optional-stacks.md",
+            "docs/src/how-to/hk-and-megalinter.md",
             "docs/src/reference/tooling-and-tasks.md",
             "docs/src/tutorials/first-project.md"
             // keep-sorted end
