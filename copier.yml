@@ -157,6 +157,11 @@ repository_owner:
   help: Forge account or group that owns the repository (GitHub/GitLab/Forgejo).
   type: str
   validator: "{% if not repository_owner %} repository_owner must not be empty. {% elif not (repository_owner | regex_search('^[a-zA-Z0-9][a-zA-Z0-9._-]*$')) %} repository_owner must start with a letter or digit and contain only letters, digits, dots, underscores, or hyphens. {% endif %}"
+repository_url:
+  default: "{% if ci == 'github' %}https://github.com/{{ repository_owner }}/{{ repository_name }}{% elif ci == 'gitlab' %}https://gitlab.com/{{ repository_owner }}/{{ repository_name }}{% elif ci == 'forgejo' %}https://codeberg.org/{{ repository_owner }}/{{ repository_name }}{% endif %}"
+  help: HTTPS URL of the git repository (default is built from CI provider, owner, and name).
+  type: str
+  validator: "{% if not repository_url %} repository_url must not be empty. {% elif not (repository_url | regex_search('^https?://[^\\s]+$')) %} repository_url must be an http(s) URL. {% endif %}"
 use_ai:
   default: false
   help: Include Capa-managed agent instructions and skills?

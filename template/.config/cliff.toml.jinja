@@ -49,13 +49,7 @@ All notable changes to this project will be documented in this file. See [conven
 # postprocessors
 postprocessors = [
   # Replace the placeholder `$REPO` with the repository URL.
-{% if ci == 'github' %}
-  { pattern = '\$REPO', replace = "https://github.com/{{ repository_owner }}/{{ repository_name }}" }
-{% elif ci == 'gitlab' %}
-  { pattern = '\$REPO', replace = "https://gitlab.com/{{ repository_owner }}/{{ repository_name }}" }
-{% elif ci == 'forgejo' %}
-  { pattern = '\$REPO', replace = "https://codeberg.org/{{ repository_owner }}/{{ repository_name }}" }
-{% endif %}
+  { pattern = '\$REPO', replace = "{{ repository_url }}" }
 ]
 # Remove leading and trailing whitespaces from the changelog's body.
 trim = true
