@@ -10,6 +10,7 @@ nav = [
     { "Update an Existing Project" = "how-to/update-project.md" },
     { "Enable Optional Stacks" = "how-to/enable-optional-stacks.md" },
     { "Configure CI" = "how-to/configure-ci.md" },
+    { "Work with hk Hooks and MegaLinter" = "how-to/hk-and-megalinter.md" },
     { "Bump a Release" = "how-to/bump-release.md" },
     { "Test and Sync Template Changes" = "how-to/maintain-template.md" }
   ] },
