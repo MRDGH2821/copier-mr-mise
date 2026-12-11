@@ -1,51 +1,85 @@
 # Use the Agent Plugin
 
-In this tutorial, you will install the `copier-mr-mise` agent plugin skills (`tag-message` and `prepare-release`) and use them to draft a release tag annotation and prepare a release branch.
+This tutorial installs `tag-message` and `prepare-release`, then uses them to draft a release tag note and prepare a release branch.
+
+A generated project and this template repository install those skills with the same command. The Capa configuration that names the source is different.
 
 ## Prerequisites
 
-- An AI coding assistant supported by Capa (`antigravity`, `claude-code`, or `codex`).
-- `mise` installed and a clean Git working tree (`git status --porcelain` is empty).
-- In a generated project, `use_ai=true` enabled so `.config/capa/config.yaml` and `.config/mise/conf.d/ai.toml` are present.
+- An agent that Capa supports (`antigravity`, `claude-code`, or `codex`).
+- `mise` is installed.
+- The Git working tree is clean (`git status --porcelain` is empty) before you prepare a release.
+- In a generated project, `use_ai` is `true`, so `.config/capa/config.yaml` and `.config/mise/conf.d/ai.toml` exist.
 
-## 1. Install the plugin skills
+## 1. Install the skills in a generated project
 
-Run `ai-setup` from the repository root (this runs `capa install --yes`, which installs `tag-message` and `prepare-release` from `plugins/copier-mr-mise/skills/` into `.agents/skills/`):
+For these two skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message` or `prepare-release`:
+
+```yaml
+- def:
+    description: Agent skills for copier-mr-mise projects.
+    repo: MRDGH2821/copier-mr-mise::plugins/copier-mr-mise
+  id: copier-mr-mise
+  type: github
+```
+
+Run this command from the repository root:
 
 ```sh
 mise run ai-setup
 ```
 
-Restart your agent session if it was already open so it picks up the newly installed skills.
+`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message` and `prepare-release` into `.agents/skills/`.
 
-## 2. Draft an annotated tag message (`/tag-message`)
+The generated project does not contain `plugins/copier-mr-mise/`. Copier does not copy that directory.
 
-Ask your agent to draft a release annotation, or invoke `/tag-message` directly:
+Restart the agent session after the install so it loads the new skills.
+
+## 2. Install the skills in this template repository
+
+This repository is the Copier template, not a generated project. Its `.config/capa/config.yaml` points at local directories for these two skills:
+
+```yaml
+- def:
+    path: plugins/copier-mr-mise/skills/tag-message
+  id: tag-message
+  type: local
+- def:
+    path: plugins/copier-mr-mise/skills/prepare-release
+  id: prepare-release
+  type: local
+```
+
+`mise run ai-setup` is still `capa install --yes`. Here Capa reads those local paths. Do not copy this local layout into a generated project. A generated project uses the GitHub plugin in the previous section.
+
+## 3. Draft an annotated tag message
+
+Ask the agent to draft a release note, or run the slash command:
 
 ```text
 /tag-message
 ```
 
-The `tag-message` skill locates the highest-precedence reachable SemVer tag from `HEAD`, inspects `<previous-tag>..HEAD`, and outputs a one- or two-line summary without modifying local or remote tags.
+The skill finds the highest-precedence SemVer tag that `HEAD` can reach. It reads the commits in `<previous-tag>..HEAD`. It prints a one-line or two-line summary. It does not change local or remote tags.
 
-> **When no commits or tags exist:** If there are no reachable SemVer tags or zero commits since the last tag, `tag-message` reports that and stops.
+When no reachable SemVer tag exists, or the range has no commits, the skill reports that and stops.
 
-## 3. Prepare a release (`/prepare-release`)
+## 4. Prepare a release
 
-Because `prepare-release` sets `disable-model-invocation: true`, invoke it explicitly as a slash command:
+The skill sets `disable-model-invocation: true`. Start it with the slash command:
 
 ```text
 /prepare-release
 ```
 
-The skill walks you through four steps:
+The skill uses four steps:
 
-1. **Choose mode & dry-run:** Prompts for **release** (`cog bump --auto`, branch `chore/release-<version>`) or **pre-release** (`cog bump --auto --pre [<pattern>]`, branch `chore/pre-release-<version>`), then runs `--dry-run` to derive `<version>`.
-2. **Create the branch:** Checks out the new release branch from your active base branch.
-3. **Draft the tag message:** Invokes `tag-message` and shows you the release mode, base branch, derived `<version>`, branch name, and drafted message.
-4. **Confirm bump & PR:** Asks for your confirmation before running `<bump-command> --annotated "<tag-message>"`, preserving the signed tag annotation, pushing refs, and opening a PR.
+1. Choose **release** or **pre-release**. Release uses `cog bump --auto` and the branch `chore/release-<version>`. Pre-release uses `cog bump --auto --pre` (optional pattern) and the branch `chore/pre-release-<version>`. The skill runs the bump command with `--dry-run` to get `<version>`.
+2. It creates that branch from the current branch. When `HEAD` is detached, the base branch is `main`.
+3. It runs `tag-message` and shows the mode, the base branch, `<version>`, the branch name, and the drafted message.
+4. It asks you to confirm before it runs the bump with `--annotated`, pushes the refs, and opens a pull request.
 
-## Next Steps
+## Next steps
 
-- Review [Bump a Release](../how-to/bump-release.md) for manual `cog bump` commands and `cog.toml` hook details.
-- See [Tools, Tasks, and Hooks](../reference/tooling-and-tasks.md) for the plugin inventory.
+- Read [Bump a release](../how-to/bump-release.md) for the `cog bump` commands and the `cog.toml` hooks in a generated project.
+- Read [Tools, tasks, and hooks](../reference/tooling-and-tasks.md) for the hook list.

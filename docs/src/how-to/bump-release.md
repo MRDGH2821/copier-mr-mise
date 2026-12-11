@@ -1,49 +1,57 @@
 # Bump a Release
 
-Both this template repository and generated projects use [Cocogitto](https://docs.cocogitto.io/) (`cog`) to calculate semantic versions from Conventional Commits, update manifests, regenerate `CHANGELOG.md`, and create signed release tags.
+A generated project uses [Cocogitto](https://docs.cocogitto.io/) (`cog`) to pick the next version from Conventional Commits, and git-cliff to write `CHANGELOG.md`.
 
-## Before You Bump
+`cog.toml` sets `disable_changelog = true`. Cocogitto does not write the changelog. The `pre_bump_hooks` list runs `bunx git-cliff` instead. git-cliff reads `.config/cliff.toml`.
 
-1. Inspect `cog.toml` in the repository root to review `pre_bump_hooks` and `post_bump_hooks`.
-2. Ensure your working tree is clean and your commit history passes `cog check`.
-3. Confirm GPG or SSH commit/tag signing is configured, because `post_bump_hooks` runs `git tag {{version_tag}} {{version_tag}}^{} --force --sign`.
+This page is for a generated project. It does not describe the bump hooks in the template repository.
 
-## Run `cog bump`
+## Before you bump
 
-Let Cocogitto determine the next version automatically from commits since the latest `v`-prefixed tag:
+1. Read `pre_bump_hooks` and `post_bump_hooks` in the root `cog.toml`.
+2. Make sure that the working tree is clean and that `cog check` passes.
+3. Make sure that Git can sign tags. After the bump commit, `post_bump_hooks` runs `git tag {{version_tag}} {{version_tag}}^{} --force --sign`.
+4. Set `[changelog].remote` in `cog.toml` to the Git host, for example `github.com`. Set `owner` and `repo` in each remote block of `.config/cliff.toml`. The [first-project tutorial](../tutorials/first-project.md) lists those fields.
+
+`tag_prefix` is `v`. A release tag looks like `v0.1.0`.
+
+## Run cog bump
+
+From the generated repository, let Cocogitto choose the next version from commits since the latest `v` tag:
 
 ```sh
 mise exec cocogitto -- cog bump --auto
 ```
 
-Or specify a bump level (`--major`, `--minor`, `--patch`, or `--pre` for `alpha.*` prereleases):
+Or choose the level:
 
 ```sh
 mise exec cocogitto -- cog bump --minor
 ```
 
-## What `cog.toml` Runs Automatically
+`--major` and `--patch` are the other levels. One of `--auto`, `--major`, `--minor`, `--patch`, or `--version` is required.
 
-=== "Generated Projects"
+For a pre-release, add `--pre`. With no value, Cocogitto uses `pre` from `cog.toml`, which is `alpha.*`:
 
-    `pre_bump_hooks` updates `package.json` (and enabled language manifests), regenerates `CHANGELOG.md`, and formats it:
+```sh
+mise exec cocogitto -- cog bump --auto --pre
+```
 
-    1. `bun pm version {{version}} --no-git-tag-version`
-    2. `cargo set-version {{version}}` (when `use_rust=true`)
-    3. `uv version {{version}} --no-sync` (when `use_python=true`)
-    4. `bunx git-cliff -o CHANGELOG.md --tag {{version_tag}}`
-    5. `hk fix CHANGELOG.md`
+## What cog.toml runs
 
-=== "Template Repository (`copier-mr-mise`)"
+`pre_bump_hooks` runs in this order:
 
-    `pre_bump_hooks` updates the template package, `hk` template, and plugin versions alongside `CHANGELOG.md`:
+1. `echo 'bumping from {{latest_tag|0.0.0}} to {{version_tag|0.0.1}}'`
+2. `bun pm version {{version}} --no-git-tag-version`
+3. `cargo set-version {{version}}`, only when `use_rust` is `true`
+4. `uv version {{version}} --no-sync`, only when `use_python` is `true`
+5. `bunx git-cliff -o CHANGELOG.md --tag {{version_tag}}`
+6. `hk fix CHANGELOG.md`
 
-    1. `bun pm version {{version}} --no-git-tag-version`
-    2. `bun run bump:hk-template {{version}}`
-    3. `bun run bump:plugin {{version}}`
-    4. `bunx git-cliff -o CHANGELOG.md --tag {{version_tag}}`
-    5. `hk fix CHANGELOG.md`
+`post_bump_hooks` then force-signs the `v` tag:
 
-After creating the bump commit, `post_bump_hooks` force-signs the `v`-prefixed Git tag.
+```text
+git tag {{version_tag}} {{version_tag}}^{} --force --sign
+```
 
-> **Valid commit scopes:** Consult `scopes` in `cog.toml` (or the [Tools, Tasks, and Hooks Reference](../reference/tooling-and-tasks.md)) for allowed Conventional Commit scopes.
+Allowed Conventional Commit scopes are the `scopes` list in `cog.toml`.
