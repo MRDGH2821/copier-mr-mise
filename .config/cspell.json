@@ -48,6 +48,7 @@
     "forgejo",
     "gitea",
     "glab",
+    "inlinehilite",
     "jdxcode",
     "karpathy",
     "Karpathy's",
@@ -56,6 +57,7 @@
     "Leonxlnx",
     "lorenzwalthert",
     "lstrip",
+    "lucide",
     "mattpocock",
     "Mihir",
     "MRDGH",
@@ -75,6 +77,7 @@
     "Pocock's",
     "prek",
     "pycache",
+    "pygments",
     "pypi",
     "pyproject",
     "pytest",
@@ -87,10 +90,10 @@
     "tombi",
     "topo",
     "treefmt",
+    "twemoji",
     "Typst",
     "venv",
     "yamlfix",
-    "zensical",
     "zizmor"
   ]
 }
