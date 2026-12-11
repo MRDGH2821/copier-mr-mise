@@ -24,9 +24,9 @@ mise exec copier -- copier update
 
 Copier will warn you about scripts. Review them in [copier.yml](./copier.yml)
 
-Copier asks whether to include Python and Ruff. The default is Yes, which adds
-the Python runtime and Ruff to mise and runs Ruff on Python files through hk.
-Use `-d use_python=false` to opt out.
+Copier asks whether to include Python and Ruff. The default is No (`false`); use
+`-d use_python=true` to add the Python runtime, `ruff`, `ty`, and `uv` to mise
+and run Ruff on Python files through hk.
 
 Use `-d use_rust=true` to install Rust, Clippy, and rustfmt through mise, add
 `Cargo.toml` and a starter library, and enable the Cargo checks in hk.
