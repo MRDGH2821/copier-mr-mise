@@ -1,0 +1,4 @@
+[project]
+docs_dir = "docs/src"
+site_name = "Copier mr-mise"
+site_url = "https://mrdgh2821.github.io/copier-mr-mise/"
