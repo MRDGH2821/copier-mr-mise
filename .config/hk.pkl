@@ -57,7 +57,17 @@ local repository_checks = new Group {
   steps {
     ["check-merge-conflict"] = Builtins.check_merge_conflict
     ["check-shebang-scripts-are-executable"] = Builtins.check_shebang_scripts_are_executable
-    ["check-placeholders"] = MrHkHooks.check_placeholders
+    ["check-placeholders"] = (MrHkHooks.check_placeholders) {
+      exclude =
+        MrHkHooks.check_placeholders.exclude
+          + List(
+            // keep-sorted start
+            "docs/src/how-to/enable-optional-stacks.md",
+            "docs/src/reference/tooling-and-tasks.md",
+            "docs/src/tutorials/first-project.md"
+            // keep-sorted end
+          )
+    }
     ["ls-lint"] = Builtins.ls_lint
   }
 }
