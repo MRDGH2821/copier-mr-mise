@@ -2,7 +2,7 @@
 
 A generated project runs [hk](https://hk.jdx.dev/) as Git hooks and `mise` tasks, and [MegaLinter](https://megalinter.io/) in CI. This page describes the everyday loop — run the checks, apply the fixes, and recover from the failures you are most likely to hit — without bypassing a check.
 
-Paths are the ones in a generated project (`.config/hk.pkl`, `.config/cspell.json`, and so on). The template repository keeps the same files under `template/`; if you are changing the template itself, see [Test and Sync Template Changes](maintain-template.md).
+Paths are the ones in a generated project (`.config/hk.pkl`, `.config/cspell.json`, and so on). The template definition keeps the corresponding files under `template/` (some as Jinja templates); if you are changing the template itself, see [Test and Sync Template Changes](maintain-template.md).
 
 ## The check loop
 
