@@ -4,6 +4,8 @@
 
 [Copier](https://copier.readthedocs.io/en/stable/) template for my projects.
 
+Read the full documentation on the [Docs site](https://mrdgh2821.github.io/copier-mr-mise/).
+
 This template assumes that you have [mise](https://mise.jdx.dev/) installed already.
 
 Install it before using
