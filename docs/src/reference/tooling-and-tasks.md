@@ -1,66 +1,107 @@
 # Tools, Tasks, and Hooks
 
-## `mise` Tasks (Template Repository)
+Generated projects and this template repository share some tasks but not all. This page lists the `mise` tasks a generated project receives first, then the tasks that exist only in the template repository, then the `hk` groups, Git hooks, custom builtins, agent plugin, and Cocogitto configuration.
 
-Defined in `.config/mise/config.toml` and `.config/mise/conf.d/`:
+Task definitions live in `.config/mise/config.toml` (both this repository and `template/`) and in `.config/mise/conf.d/*.toml` (optional stack overrides).
 
-| Task                      | Description                                                                      |
-| :------------------------ | :------------------------------------------------------------------------------- |
-| `mise run check`          | Regenerates `MrHkHooks.pkl`, runs `pkl:test`, `hk check --all`, and `cog check`. |
-| `mise run diff:template`  | Compares root files against `template/`.                                         |
-| `mise run docs`           | Serves the Zensical Docs site locally (`zensical serve`).                        |
-| `mise run format` (`fmt`) | Runs `hk fix --all`.                                                             |
-| `mise run pkl:dist`       | Packages `src/hk-hooks` with `pkl project package`.                              |
-| `mise run pkl:gen`        | Runs `bun run pkl:gen` to generate `MrHkHooks.pkl`.                              |
-| `mise run pkl:test`       | Runs `hk test` against `src/hk-hooks`.                                           |
-| `mise run prepare`        | Installs Bun dependencies (`bun install`).                                       |
-| `mise run prepare-ci`     | Installs dependencies in CI mode (`bun ci`).                                     |
-| `mise run sync:mise`      | Syncs mise template configuration (`bun run sync:mise`).                         |
-| `mise run test`           | Runs `bun test`.                                                                 |
+## Generated Project `mise` Tasks
 
-## `hk` Step Groups (`.config/hk.pkl`)
+These are the tasks a generated project exposes. They come from `template/.config/mise/config.toml` and the optional `template/.config/mise/conf.d/*.toml` files.
 
-- **`sorting`**: `keep-sorted`, `cspell-sort`, `jscpd-sort`, `key-sort`, `toml-sort`, `gitignore-tidy`
-- **`config-files`**: `pkl`, `pkl-format`, `tombi`, `tombi-format`, `ryl`, `ryl-format`
-- **`typescript`**: `bun-check`, `bun-test`
-- **`text-style`**: `trailing-whitespace`, `mixed-line-ending`, `editorconfig-checker`, `fix-smart-quotes`
-- **`markdown`**: `rumdl`, `rumdl-format`, `ryl-markdown`, `sort-markdown-tables`
-- **`repository-checks`**: `check-merge-conflict`, `check-shebang-scripts-are-executable`, `check-placeholders`, `ls-lint`
-- **`secrets`**: `betterleaks`, `detect-private-key`
-- **`spelling`**: `cspell`, `typos`
-- **`formatting`**: `bun-fmt`
+| Task                   | Command                            | Notes                                                                                                                                                                                                                 |
+| :--------------------- | :--------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `check`                | `hk check --all`, then `cog check` | Runs every `hk` group and validates commit messages with Cocogitto. Defined in `.config/mise/config.toml`.                                                                                                            |
+| `format` (alias `fmt`) | `hk fix --all`                     | Applies `hk` fixers across the project. `mise run fmt` is the alias.                                                                                                                                                  |
+| `prepare`              | `bun install` (interactive)        | Installs Bun dependencies. When `use_ai` is `true`, `.config/mise/conf.d/ai.toml` redefines `prepare` to run `ai-setup` instead.                                                                                      |
+| `prepare-ci`           | `bun ci`                           | Installs dependencies from the lockfile in CI mode.                                                                                                                                                                   |
+| `ai-setup`             | `capa install --yes`               | Optional: requires `use_ai`. Defined in `.config/mise/conf.d/ai.toml`; installs or refreshes agent skills and MCP configuration. It also runs from the `postinstall` hook and from `prepare` when `use_ai` is `true`. |
+| `docs`                 | `zensical serve`                   | Optional: requires `use_docs`. Defined in `.config/mise/conf.d/zensical-docs.toml`; serves the Docs site with live reload.                                                                                            |
+
+Generated projects do not define `test`, `diff:template`, `pkl:*`, or `sync:mise`; those are maintainer tasks in the next section.
+
+## Maintainer `mise` Tasks (Template Repository Only)
+
+These tasks exist only in this repository's `.config/mise/config.toml`; generated projects do not get them. `prepare`, `prepare-ci`, and `format`/`fmt` have the same definitions here and in generated projects, so they are listed under Generated Project Tasks.
+
+| Task                              | Command                                                                                                                               | Notes                                                                                                                                                                                |
+| :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `check`                           | `mise run pkl:gen && git diff --exit-code -- src/hk-hooks/MrHkHooks.pkl`, then `mise run pkl:test`, `hk check --all`, and `cog check` | Generated-project `check` plus a Pkl generation gate and builtin tests.                                                                                                              |
+| `diff:template`                   | `bun run diff:template`                                                                                                               | Lists files unique to either tree and matching files that differ; exits with status `1` when differences exist.                                                                      |
+| `pkl:dist` (depends on `pkl:gen`) | `pkl project package src/hk-hooks`                                                                                                    | Packages the `mr-hk-hooks` Pkl project.                                                                                                                                              |
+| `pkl:gen`                         | `bun run pkl:gen`                                                                                                                     | Regenerates `src/hk-hooks/MrHkHooks.pkl`.                                                                                                                                            |
+| `pkl:test`                        | Copies `src/hk-hooks/` to a temporary directory and runs `hk test --cd` there                                                         | Tests the builtin Pkl steps against fixtures and removes the temporary directory.                                                                                                    |
+| `sync:mise`                       | `bun run sync:mise`                                                                                                                   | Syncs root and template mise pins: root pins for shared tools, resolved latest versions for template-only pins. `mise run sync:mise --pin` also resolves and pins `latest` requests. |
+| `test`                            | `bun run test`                                                                                                                        | Runs Bun tests, including Copier rendering and Capa configuration tests.                                                                                                             |
+
+## `hk` Step Groups
+
+Generated projects load `.config/hk.pkl.jinja`, which renders to `.config/hk.pkl` at copy time. It imports the versioned `mr-hk-hooks` package from the GitHub release (`mr-hk-hooks@0.34.0`); this repository imports its local `src/hk-hooks/MrHkHooks.pkl` instead. The table lists the groups defined in `template/.config/hk.pkl.jinja`.
+
+| Group               | Steps                                                                                                                   | Enabled when                                    |
+| :------------------ | :---------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------- |
+| `sorting`           | `keep-sorted`, `cspell-sort`, `jscpd-sort`, `key-sort`, `toml-sort`, `gitignore-tidy`                                   | Always                                          |
+| `config-files`      | `pkl`, `pkl-format`, `tombi-format`, `tombi` (depends on `tombi-format`), `ryl` (depends on `ryl-format`), `ryl-format` | Always                                          |
+| `python`            | `ruff` (depends on `ruff-format`), `ruff-format`, `ty`                                                                  | `use_python`                                    |
+| `rust`              | `cargo_fmt`, `cargo_check` (depends on `cargo_fmt`), `cargo_clippy` (depends on `cargo_check`), `cargo_test`            | `use_rust`                                      |
+| `typst`             | `tinymist` (depends on `typstyle`), `typstyle`                                                                          | `use_typst`                                     |
+| `typescript`        | `bun-check`, `bun-test`                                                                                                 | Always                                          |
+| `text-style`        | `trailing-whitespace`, `mixed-line-ending`, `editorconfig-checker`, `fix-smart-quotes`                                  | Always                                          |
+| `markdown`          | `rumdl-format`, `rumdl` (depends on `rumdl-format`), `ryl-markdown`, `sort-markdown-tables`, `design.md`                | Always; `design.md` only with `use_taste_skill` |
+| `repository-checks` | `check-merge-conflict`, `check-shebang-scripts-are-executable`, `check-placeholders`, `ls-lint`                         | Always                                          |
+| `secrets`           | `betterleaks`, `detect-private-key`                                                                                     | Always                                          |
+| `spelling`          | `cspell`, `typos`                                                                                                       | Always                                          |
+| `formatting`        | `bun-fmt`                                                                                                               | Always                                          |
+
+Steps with a `depends` entry wait for the named step before running. The optional stack groups are omitted from the generated `hk` configuration when their option is `false`.
+
+### Top-level `newlines` step
+
+`newlines` is a top-level step, not a group:
+
+```pkl
+["newlines"] = (Builtins.newlines) { exclusive = true }
+```
+
+It enforces a single newline at the end of each file. Because it is declared with `exclusive = true`, `hk` runs it after earlier steps and blocks later steps until it finishes, so it is not bundled with any group.
 
 ## Git Hooks
 
-- **`pre-commit` / `pre-push`**: `no-commit-to-branch`
-- **`commit-msg`**: `check-conventional-commit`, `cocogitto-commit-msg`, `cspell`, `typos`
+| Hook         | Steps                                                                  | Notes                                                                                                                                                                                                                             |
+| :----------- | :--------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pre-commit` | `no-commit-to-branch`                                                  | Blocks direct commits to protected branches (`main` and `master` by default).                                                                                                                                                     |
+| `pre-push`   | `no-commit-to-branch`                                                  | Applies the same protected-branch check when pushing.                                                                                                                                                                             |
+| `commit-msg` | `check-conventional-commit`, `cocogitto-commit-msg`, `cspell`, `typos` | Validates Conventional Commits, runs Cocogitto's commit-message check, and checks spelling in the commit message. The `cspell` here is the commit-message variant, distinct from the `cspell` file check in the `spelling` group. |
 
-## `mr-hk-hooks` (`src/hk-hooks/`)
+## `mr-hk-hooks` Builtins
 
-`src/hk-hooks/` defines the `mr-hk-hooks` Pkl package (`PklProject`, `MrHkHooks.pkl`, and `builtins/*.pkl`), which provides custom `hk` steps shared between this repository and generated projects. Generated projects import the versioned package from GitHub releases in `.config/hk.pkl` (updated on release by `bun run bump:hk-template`).
+`src/hk-hooks/` defines the `mr-hk-hooks` Pkl package (`PklProject`, `MrHkHooks.pkl`, and `builtins/*.pkl`). It provides the seven custom `hk` steps below, shared between this repository and generated projects. All other steps in the groups are `hk` builtins.
 
-| Step                   | Description                                                                          |
-| :--------------------- | :----------------------------------------------------------------------------------- |
-| `check_placeholders`   | Fails if any file contains `<placeholder>`, `CHANGEME`, `FILL_ME_IN`, or `NOCOMMIT`. |
-| `cspell_sort`          | Sorts the `words` list in `.config/cspell.json`.                                     |
-| `gitignore_tidy`       | Formats and tidies `.gitignore` entries.                                             |
-| `jscpd_sort`           | Sorts `.config/jscpd.json`.                                                          |
-| `key_sort`             | Sorts JSON object keys.                                                              |
-| `sort_markdown_tables` | Formats Markdown tables (`smt`).                                                     |
-| `toml_sort`            | Sorts TOML tables and keys (`toml-sort`).                                            |
+| Step                   | What it does                                                                                                                                  | Files and notes                                                                                                                                                                                                                                                                               |
+| :--------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `check_placeholders`   | Fails when a scanned file contains leftover placeholder markers: an angle-bracket placeholder, `CHANGEME`, a fill-me-in token, or `NOCOMMIT`. | Scans text files with `grep -EIn`; excludes `.config/cspell.json`, `.config/hk.pkl`, `src/hk-hooks/**`, and `template/**` so marker examples in those files do not trip it. The exact marker list is in `src/hk-hooks/builtins/check_placeholders.pkl`. Category: Misc.                       |
+| `cspell_sort`          | Sorts the `words` and `ignorePaths` arrays case-insensitively with `yq`.                                                                      | Matches cspell JSON, JSONC, TOML, and YAML configs at the repository root, in `.config/`, and in `.vscode/` (globs such as `**/{,}cspell.config.{json,jsonc,toml,yaml,yml}`). It deliberately skips JavaScript/TypeScript configs and commented JSONC that cspell reads but `yq` cannot sort. |
+| `gitignore_tidy`       | Deduplicates and sorts ignore entries.                                                                                                        | Matches files named `.*ignore` or any path ending in `.*ignore` (for example `.gitignore` and `.dockerignore`) and runs `gitignore-tidy`. That tool has no check mode, so both `check` and `fix` rewrite the file.                                                                            |
+| `jscpd_sort`           | Sorts the `ignore` and `reporters` arrays case-insensitively with `yq`.                                                                       | Matches `.jscpd*` and `jscpd*` at the root and below; excludes `**/*.pkl`.                                                                                                                                                                                                                    |
+| `key_sort`             | Recursively sorts all object keys in JSON files with `yq -iP 'sort_keys(..)'`.                                                                | Applies to JSON files only.                                                                                                                                                                                                                                                                   |
+| `sort_markdown_tables` | Sorts rows in tables marked with an HTML `<!-- smt -->` comment.                                                                              | Check runs `smt --check`, fix runs `smt --in-place`; applies to Markdown only. `smt` writes no trailing newline.                                                                                                                                                                              |
+| `toml_sort`            | Checks and fixes TOML key and table order with `toml-sort`.                                                                                   | Uses `--check --sort-table-keys --sort-inline-tables` for checks and `--in-place` for fixes; applies to TOML only. Excludes `**/tombi.toml`, `**/pyproject.toml`, and `**/Cargo.toml`.                                                                                                        |
+
+`check_placeholders`, `cspell_sort`, `gitignore_tidy`, `jscpd_sort`, `key_sort`, `sort_markdown_tables`, and `toml_sort` are the complete set of custom builtins. The `sorting` and `repository-checks` groups combine them with `hk` builtins such as `keep-sorted` and `ls-lint`; other groups use builtins such as `pkl`, `tombi`, `ryl`, and `rumdl`.
 
 ## Agent Plugin (`plugins/copier-mr-mise/`)
 
-The repository includes an agent plugin under `plugins/copier-mr-mise/` (`plugin.json` and `skills/`) providing workflow skills for `copier-mr-mise` projects:
+The repository includes an agent plugin under `plugins/copier-mr-mise/` (`plugin.json` and `skills/`) providing workflow skills for `copier-mr-mise` projects. Capa installs it as the `copier-mr-mise` plugin from `MRDGH2821/copier-mr-mise::plugins/copier-mr-mise`.
 
 - **`prepare-release`** — Guides release preparation checks and prerequisites.
 - **`tag-message`** — Drafts annotated SemVer tag messages from commits since the previous release tag.
 
-Its version in `plugins/copier-mr-mise/plugin.json` is kept in sync by `cog bump` via `bun run bump:plugin`.
+Its version in `plugins/copier-mr-mise/plugin.json` is kept in sync by `cog bump` via `bun run bump:plugin`. The `hk` template pin is updated by `bun run bump:hk-template`.
 
 ## Cocogitto (`cog.toml`)
 
 - **Tag prefix**: `v`
 - **Valid scopes**: `cocogitto`, `copier`, `cspell`, `github`, `hk`, `jscpd`, `megalinter`, `mise`, `pre-commit`, `prettier`, `treefmt`, `version`, `vscode`, `zed`
-- **Pre-bump hooks**: Bump `package.json`, hk template, and plugin versions; regenerate `CHANGELOG.md` with `git-cliff`; format with `hk fix CHANGELOG.md`.
-- **Post-bump hooks**: Force-sign the created Git tag.
+- **Pre-bump hooks**: Update `package.json` with `bun pm version`, update the `hk` template and plugin versions with `bun run bump:hk-template` and `bun run bump:plugin`, regenerate `CHANGELOG.md` with `bunx git-cliff`, and format it with `hk fix CHANGELOG.md`.
+- **Post-bump hooks**: Force-sign the created Git tag with `git tag {{version_tag}} {{version_tag}}^{} --force --sign`.
+
+Generated projects use the same scopes and tag prefix in their `cog.toml.jinja`, but their pre-bump hooks also bump the version in `Cargo.toml` when `use_rust` is enabled and in `pyproject.toml` when `use_python` is enabled.
