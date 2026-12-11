@@ -5,6 +5,7 @@
 # A Tera template to be rendered for each release in the changelog.
 # See https://keats.github.io/tera/docs/#introduction
 body = """
+{% raw %}
 ---
 {% if version %}\
     {% if previous.version %}\
@@ -23,7 +24,7 @@ body = """
         - **({{commit.scope}})**{% if commit.breaking %} [**breaking**]{% endif %} \
             {{ commit.message }} - ([{{ commit.id | truncate(length=7, end="") }}]($REPO/commit/{{ commit.id }})) - {{ commit.author.name }}
     {%- endfor -%}
-    {% raw %}\n{% endraw %}\
+    {{ "\n" }}\
     {%- for commit in commits %}
         {%- if commit.scope -%}
         {% else -%}
@@ -32,6 +33,7 @@ body = """
         {% endif -%}
     {% endfor -%}
 {% endfor %}\n
+{% endraw %}
 """
 # A Tera template to be rendered as the changelog's footer.
 # See https://keats.github.io/tera/docs/#introduction
@@ -46,8 +48,14 @@ All notable changes to this project will be documented in this file. See [conven
 """
 # postprocessors
 postprocessors = [
-  # Replace the placeholder `<REPO>` with the repository URL.
-  { pattern = '\$REPO', replace = "__FILL_ME_IN__" }
+  # Replace the placeholder `$REPO` with the repository URL.
+{% if ci == 'github' %}
+  { pattern = '\$REPO', replace = "https://github.com/{{ repository_owner }}/{{ repository_name }}" }
+{% elif ci == 'gitlab' %}
+  { pattern = '\$REPO', replace = "https://gitlab.com/{{ repository_owner }}/{{ repository_name }}" }
+{% elif ci == 'forgejo' %}
+  { pattern = '\$REPO', replace = "https://codeberg.org/{{ repository_owner }}/{{ repository_name }}" }
+{% endif %}
 ]
 # Remove leading and trailing whitespaces from the changelog's body.
 trim = true
@@ -87,13 +95,28 @@ split_commits = false
 topo_order = false
 
 [remote.gitea]
-owner = "__FILL_ME_IN__"
-repo = "__FILL_ME_IN__"
+{% if ci == 'forgejo' %}
+owner = "{{ repository_owner }}"
+repo = "{{ repository_name }}"
+{% else %}
+owner = "__CONFIGURE_ME__"
+repo = "__CONFIGURE_ME__"
+{% endif %}
 
 [remote.github]
-owner = "__FILL_ME_IN__"
-repo = "__FILL_ME_IN__"
+{% if ci == 'github' %}
+owner = "{{ repository_owner }}"
+repo = "{{ repository_name }}"
+{% else %}
+owner = "__CONFIGURE_ME__"
+repo = "__CONFIGURE_ME__"
+{% endif %}
 
 [remote.gitlab]
-owner = "__FILL_ME_IN__"
-repo = "__FILL_ME_IN__"
+{% if ci == 'gitlab' %}
+owner = "{{ repository_owner }}"
+repo = "{{ repository_name }}"
+{% else %}
+owner = "__CONFIGURE_ME__"
+repo = "__CONFIGURE_ME__"
+{% endif %}

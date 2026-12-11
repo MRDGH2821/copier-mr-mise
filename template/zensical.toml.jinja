@@ -1,0 +1,14 @@
+[project]
+docs_dir = "docs/src"
+site_name = "{{ project_name }}"
+{% if ci == 'github' %}
+site_url = "https://{{ repository_owner }}.github.io/{{ repository_name }}/"
+{% elif ci == 'gitlab' %}
+site_url = "https://{{ repository_owner }}.gitlab.io/{{ repository_name }}/"
+{% elif ci == 'forgejo' %}
+{% if repository_name == 'pages' %}
+site_url = "https://{{ repository_owner }}.codeberg.page/"
+{% else %}
+site_url = "https://{{ repository_owner }}.codeberg.page/{{ repository_name }}/"
+{% endif %}
+{% endif %}

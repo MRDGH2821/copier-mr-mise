@@ -18,6 +18,13 @@ or stale:
 If the project omits `.config/capa/config.toml`, use the available tools and
 instructions.
 
+### Docs site (Zensical)
+
+When `.config/mise/conf.d/zensical-docs.toml` is present (`use_docs` in Copier),
+preview with `mise run docs` and build with
+`mise exec pypi:zensical -- zensical build --clean --strict`. Docs source lives
+under `docs/src/`; other trees under `docs/` are not part of the site.
+
 ### mise & hk
 
 Use configured mise and hk MCP tools when available. If their configuration is

@@ -19,6 +19,12 @@ _exclude:
   - "{% if not use_ai %}.config/mise/conf.d/ai.toml{% endif %}"
   - "{% if not use_ai %}AGENTS.md{% endif %}"
   - "{% if not use_ai %}CLAUDE.md{% endif %}"
+  - "{% if not use_docs %}.config/mise/conf.d/zensical-docs.toml{% endif %}"
+  - "{% if not use_docs %}.forgejo/workflows/docs.yml{% endif %}"
+  - "{% if not use_docs %}.github/workflows/docs.yml{% endif %}"
+  - "{% if not use_docs %}.gitlab/workflows/docs.yml{% endif %}"
+  - "{% if not use_docs %}docs/src{% endif %}"
+  - "{% if not use_docs %}zensical.toml{% endif %}"
   - "{% if not use_orca %}.worktreeinclude{% endif %}"
   - "{% if not use_orca %}orca.yaml{% endif %}"
   - "{% if not use_python %}.config/mise/conf.d/python.toml{% endif %}"
@@ -142,9 +148,22 @@ project_name:
   help: Enter the name of your project.
   type: str
   validator: "{% if not project_name %} project_name must not be empty. {% elif not (project_name | regex_search('^[a-zA-Z][a-zA-Z0-9 ._-]*$')) %} project_name must start with a letter and contain only letters, digits, spaces, dots, hyphens, or underscores. {% endif %}"
+repository_name:
+  default: "{{ project_name | lower | replace(' ', '-') }}"
+  help: Forge repository name (default is a lowercase slug of project_name; mixed case is allowed).
+  type: str
+  validator: "{% if not repository_name %} repository_name must not be empty. {% elif repository_name.endswith('.git') or repository_name.endswith('.atom') %} repository_name must not end with .git or .atom. {% elif not (repository_name | regex_search('^[a-zA-Z0-9][a-zA-Z0-9._-]*$')) %} repository_name must start with a letter or digit and contain only letters, digits, dots, underscores, or hyphens. {% endif %}"
+repository_owner:
+  help: Forge account or group that owns the repository (GitHub/GitLab/Forgejo).
+  type: str
+  validator: "{% if not repository_owner %} repository_owner must not be empty. {% elif not (repository_owner | regex_search('^[a-zA-Z0-9][a-zA-Z0-9._-]*$')) %} repository_owner must start with a letter or digit and contain only letters, digits, dots, underscores, or hyphens. {% endif %}"
 use_ai:
   default: false
   help: Include Capa-managed agent instructions and skills?
+  type: bool
+use_docs:
+  default: false
+  help: Include a Zensical Docs site (mise pin, scaffold, and Pages workflows)?
   type: bool
 use_orca:
   default: false
