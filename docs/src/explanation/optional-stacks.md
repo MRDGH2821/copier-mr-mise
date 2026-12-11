@@ -50,7 +50,7 @@ Enable with `-d use_docs=true` (default is `false`) to add a Zensical Docs site 
 
 Zensical's default `docs_dir` is `docs`, which would ingest non-site material stored under `docs/` (such as agent notes or plugin directories). Setting `docs_dir = "docs/src"` in the root `zensical.toml` and in `template/zensical.toml.jinja` keeps the **Docs source** isolated from everything else under `docs/` and lets CI workflows filter cleanly on `docs/src/**`.
 
-This is a deliberate structural choice, recorded in [ADR 0001: Docs source lives under `docs/src`](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0001-docs-source-under-docs-src.md). The same setting ships in generated projects when `use_docs` is enabled, so a project's Docs site cannot accidentally absorb its other `docs/` content.
+This is a deliberate structural choice, recorded in [ADR 0001: Docs source lives under `docs/src`](https://github.com/MRDGH2821/copier-mr-mise/blob/MRDGH2821/feat/zensical-docs/docs/adr/0001-docs-source-under-docs-src.md). The same setting ships in generated projects when `use_docs` is enabled, so a project's Docs site cannot accidentally absorb its other `docs/` content.
 
 ## Why generated projects ship without a committed `mise.lock`
 
@@ -65,10 +65,8 @@ Instead, generated projects start unlocked and build their own lock locally:
 - `mise lock --check` verifies that the lockfile is current without changing it.
 - `mise install --locked` installs exactly what the lockfile records and fails when an entry is missing, which CI can use for reproducible installs.
 
-This is recorded in [ADR 0002: No mise lockfile in the Copier template](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0002-no-template-mise-lockfile.md). Template docs CI installs with unlocked mise, the same pattern as `mise-check`. A project that wants reproducible builds can commit the lockfile it generates; the template does not impose one on generated projects.
+This is recorded in [ADR 0002: No mise lockfile in the Copier template](https://github.com/MRDGH2821/copier-mr-mise/blob/MRDGH2821/feat/zensical-docs/docs/adr/0002-no-template-mise-lockfile.md). Template docs CI installs with unlocked mise, the same pattern as `mise-check`. A project that wants reproducible builds can commit the lockfile it generates; the template does not impose one on generated projects.
 
 ## Where to go next
 
-- [GLOSSARY.md](https://github.com/MRDGH2821/copier-mr-mise/blob/main/GLOSSARY.md) — the shared vocabulary for this project, including `Docs site`, `Docs source`, and `Docs stack`.
-- [How the Template Works](architecture.md) — the layered stack a generated project uses.
-- [Enable or Toggle Optional Stacks](../how-to/enable-optional-stacks.md) — step-by-step setup for each stack.
+Start with [How the Template Works](architecture.md) for the layered stack, then [Enable or Toggle Optional Stacks](../how-to/enable-optional-stacks.md) for setup steps. The [GLOSSARY](https://github.com/MRDGH2821/copier-mr-mise/blob/MRDGH2821/feat/zensical-docs/GLOSSARY.md) defines the shared vocabulary.

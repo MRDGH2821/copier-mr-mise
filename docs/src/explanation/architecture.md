@@ -65,7 +65,7 @@ Every tool in the generated project has one obvious home there: `mise` and its f
 
 ## Where to go next
 
-- [GLOSSARY.md](https://github.com/MRDGH2821/copier-mr-mise/blob/main/GLOSSARY.md) — the shared vocabulary for this project, including `Docs site`, `Docs source`, and `Docs stack`.
+- [GLOSSARY.md](https://github.com/MRDGH2821/copier-mr-mise/blob/MRDGH2821/feat/zensical-docs/GLOSSARY.md) — the shared vocabulary for this project, including `Docs site`, `Docs source`, and `Docs stack`.
 - [Design of Optional Stacks](optional-stacks.md) — why each optional bundle is self-contained.
-- [ADR 0001: Docs source lives under `docs/src`](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0001-docs-source-under-docs-src.md)
-- [ADR 0002: No mise lockfile in the Copier template](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0002-no-template-mise-lockfile.md)
+- [ADR 0001: Docs source lives under `docs/src`](https://github.com/MRDGH2821/copier-mr-mise/blob/MRDGH2821/feat/zensical-docs/docs/adr/0001-docs-source-under-docs-src.md)
+- [ADR 0002: No mise lockfile in the Copier template](https://github.com/MRDGH2821/copier-mr-mise/blob/MRDGH2821/feat/zensical-docs/docs/adr/0002-no-template-mise-lockfile.md)
