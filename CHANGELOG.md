@@ -4,6 +4,90 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.35.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.34.0..v0.35.0) - 2026-12-11
+
+### Bug Fixes
+
+- **(copier)** restore generated Capa config paths - ([3c6d044](https://github.com/MRDGH2821/copier-mr-mise/commit/3c6d04435e84a91e74a308d0df0f0a61d05adf51)) - MRDGH2821
+- fix links - ([9267df5](https://github.com/MRDGH2821/copier-mr-mise/commit/9267df5dadac7da02c1634c7c3ae1ebf97dff024)) - MRDGH2821
+
+### Documentation
+
+- capture Zensical docs deploy research - ([db8e075](https://github.com/MRDGH2821/copier-mr-mise/commit/db8e075e7a75e6727699d0c3f5af1ae1f055d5cf)) - MRDGH2821
+- add glossary and Docs stack ADRs - ([d584054](https://github.com/MRDGH2821/copier-mr-mise/commit/d5840548de0a921f009c66cd1a620e6fbbd62c31)) - MRDGH2821
+- document Repository URL in glossary - ([c3eeb5e](https://github.com/MRDGH2821/copier-mr-mise/commit/c3eeb5e3896aab18301930e772d3d17c94b9710e)) - MRDGH2821
+- add Diátaxis documentation site and navigation - ([627451f](https://github.com/MRDGH2821/copier-mr-mise/commit/627451f6d393ff2c61c8d1b06ee932cc30439bcf)) - MRDGH2821
+- link Docs site in README - ([5a62445](https://github.com/MRDGH2821/copier-mr-mise/commit/5a624455165ac7efc730aceda54bc7dfa6206af1)) - MRDGH2821
+- add agent plugin tutorial and reference updates - ([265f056](https://github.com/MRDGH2821/copier-mr-mise/commit/265f05641b34c0572a52654b88884d08ca16218c)) - MRDGH2821
+- correct use_python default in README - ([46d5379](https://github.com/MRDGH2821/copier-mr-mise/commit/46d5379c7ddace332f0ae5ebf4274d34c8ce1fc6)) - MRDGH2821
+- explain the generated project's layered tooling stack - ([4ae854f](https://github.com/MRDGH2821/copier-mr-mise/commit/4ae854ff791e3b41a9de14fb133584d998bfd3e3)) - MRDGH2821
+- document optional stacks and the missing mise.lock - ([2e55367](https://github.com/MRDGH2821/copier-mr-mise/commit/2e553673bece426c77f75f0b7c0fbfdb077a4821)) - MRDGH2821
+- correct glossary and ADR links and reword optional-stacks next steps - ([6daff9c](https://github.com/MRDGH2821/copier-mr-mise/commit/6daff9c015eed8fa0eea39b0322aa64b7428c596)) - MRDGH2821
+- expand the CI configuration guide for each CI provider - ([2c38ff4](https://github.com/MRDGH2821/copier-mr-mise/commit/2c38ff4e1d5e5bef277e552dbbea1f6b4cb43ae2)) - MRDGH2821
+- document first-run recovery in the first-project tutorial - ([00a4410](https://github.com/MRDGH2821/copier-mr-mise/commit/00a4410b0bbc84f9ba359cfb31ae869a4ed9072c)) - MRDGH2821
+- distinguish generated and template agent plugin installs - ([4cad22e](https://github.com/MRDGH2821/copier-mr-mise/commit/4cad22efaa912416c5bf1ee11961b2920f2a2438)) - MRDGH2821
+- correct optional stack files and tasks - ([947d226](https://github.com/MRDGH2821/copier-mr-mise/commit/947d226fd8c27e3f62f9ab03aa67d99bcf795cc5)) - MRDGH2821
+- describe release bumps for generated projects - ([1e639ee](https://github.com/MRDGH2821/copier-mr-mise/commit/1e639ee5218e932059c79dad983ae590659294f3)) - MRDGH2821
+- point the README at the Docs site for Copier questions - ([7f8f306](https://github.com/MRDGH2821/copier-mr-mise/commit/7f8f306ad1359650d4c3faf0c1621ec65880d0e8)) - MRDGH2821
+- add how-to guide for hk hooks and MegaLinter - ([0471fee](https://github.com/MRDGH2821/copier-mr-mise/commit/0471fee20bf24dffe93c4a88e75b370277d6028f)) - MRDGH2821
+- clarify template config files may be Jinja templates - ([1270ced](https://github.com/MRDGH2821/copier-mr-mise/commit/1270ced639dc3977110e93ff958cdf3a66af8897)) - MRDGH2821
+- add how-to guide for configuring the Capa AI stack - ([16d6348](https://github.com/MRDGH2821/copier-mr-mise/commit/16d63484b456785d69d847b77f6ddc0081e57480)) - MRDGH2821
+- overhaul reference pages for end users - ([b068fcb](https://github.com/MRDGH2821/copier-mr-mise/commit/b068fcbd4b00f31d790766a47e98322848625765)) - MRDGH2821
+
+### Features
+
+- **(copier)** register documentation skills - ([8bae796](https://github.com/MRDGH2821/copier-mr-mise/commit/8bae7967e033084b0a71311c86e3fa2dd1a15be8)) - MRDGH2821
+- **(copier)** add optional use_docs Docs stack - ([628aa99](https://github.com/MRDGH2821/copier-mr-mise/commit/628aa994b9e022d4259e033145e497ff54612e09)) - MRDGH2821
+- **(copier)** add repository_url with forge default - ([8225698](https://github.com/MRDGH2821/copier-mr-mise/commit/8225698dc3b5363faf744747d20d4424cb779083)) - MRDGH2821
+- **(mise)** read .env files automatically - ([80175c0](https://github.com/MRDGH2821/copier-mr-mise/commit/80175c012e8b2ad4f396fcd26a22c6cc74974e6c)) - MRDGH2821
+- add orca files - ([f6ac3ec](https://github.com/MRDGH2821/copier-mr-mise/commit/f6ac3ec5f48b30cbb6767c1738c2279608fd56d3)) - MRDGH2821
+- add root Zensical docs site - ([e32775f](https://github.com/MRDGH2821/copier-mr-mise/commit/e32775fa89b8df2f8e1d7a6d893fb26984f1a0fa)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- **(copier)** remove unused repository metadata options - ([2de7390](https://github.com/MRDGH2821/copier-mr-mise/commit/2de7390a2f35ce7443be30533f4c9823a357f2cb)) - MRDGH2821
+- **(cspell)** add zensical - ([1c52855](https://github.com/MRDGH2821/copier-mr-mise/commit/1c528557f3bf416d11bb96284ae4ec75e074a8fd)) - MRDGH2821
+- **(cspell)** add Diátaxis to dictionary - ([d2e13f1](https://github.com/MRDGH2821/copier-mr-mise/commit/d2e13f191bbcd529c719060404ab8b788466801c)) - MRDGH2821
+- **(hk)** exclude placeholder docs from check-placeholders - ([8aa0fbe](https://github.com/MRDGH2821/copier-mr-mise/commit/8aa0fbe369ba6b54005a69f25b5c390d09e64c90)) - MRDGH2821
+- **(hk)** exclude the hk and MegaLinter how-to from check-placeholders - ([99881c4](https://github.com/MRDGH2821/copier-mr-mise/commit/99881c4a235558a7431d9e27c51f69d90e7e69bd)) - MRDGH2821
+- **(zed)** remove redundant tasks - ([9c1c349](https://github.com/MRDGH2821/copier-mr-mise/commit/9c1c349c5010ad7f6e7d893e0e96a989606476cb)) - MRDGH2821
+- merge pull request #68 from MRDGH2821/chore/release-v0.34.0 - ([1eb7f1d](https://github.com/MRDGH2821/copier-mr-mise/commit/1eb7f1db101af7c46a3418979afb9606f5d6ca85)) - Mihir Rabade
+- merge pull request #69 from MRDGH2821/automation/mise-tool-updates - ([3f6b879](https://github.com/MRDGH2821/copier-mr-mise/commit/3f6b879537094d4e4104c80652d3ce26a0218611)) - Mihir Rabade
+- ignore Zensical site/ build output - ([cdffba1](https://github.com/MRDGH2821/copier-mr-mise/commit/cdffba160cf783d97f0f564644ddea38641ab866)) - MRDGH2821
+- initialise zensical config - ([3a03fd5](https://github.com/MRDGH2821/copier-mr-mise/commit/3a03fd51f8ace786ede959991fc070711b39dd8f)) - MRDGH2821
+- update zensical template config - ([c70074f](https://github.com/MRDGH2821/copier-mr-mise/commit/c70074fd7c39956d025d317e4c270b1b8f50d367)) - MRDGH2821
+- update capa capabilities lockfile - ([6a5342d](https://github.com/MRDGH2821/copier-mr-mise/commit/6a5342d01fab65717990f3ec92915b38a37366cf)) - MRDGH2821
+- merge pull request #78 from MRDGH2821/MRDGH2821/docs/issue-74-explanation-pages - ([dce38b7](https://github.com/MRDGH2821/copier-mr-mise/commit/dce38b7e1edb5dd071026de1dd7a758e8a6407a2)) - Mihir Rabade
+- merge pull request #79 from MRDGH2821/MRDGH2821/docs/issue-72-ci-guide - ([f6dfef0](https://github.com/MRDGH2821/copier-mr-mise/commit/f6dfef06d4816dac84b2fdeb49619729560bb8f5)) - Mihir Rabade
+- merge pull request #80 from MRDGH2821/MRDGH2821/docs/issue-75-tutorials-and-readme - ([5f87b86](https://github.com/MRDGH2821/copier-mr-mise/commit/5f87b8681603bf2ff93e23ccbfdc8af10d2b8f1b)) - Mihir Rabade
+- merge pull request #81 from MRDGH2821/MRDGH2821/docs/issue-73-hk-megalinter-guide - ([534980d](https://github.com/MRDGH2821/copier-mr-mise/commit/534980d0f68c234765bf25378ed5e67da115e9dc)) - Mihir Rabade
+- merge pull request #82 from MRDGH2821/MRDGH2821/docs/issue-76-capa-ai-guide - ([f3cfd36](https://github.com/MRDGH2821/copier-mr-mise/commit/f3cfd3644a415e697bf00d6835e0cce59842ea99)) - Mihir Rabade
+- merge pull request #83 from MRDGH2821/MRDGH2821/docs/issue-77-reference-overhaul - ([4b2c4f4](https://github.com/MRDGH2821/copier-mr-mise/commit/4b2c4f400b5b9806881475bc740b02bce37b247d)) - Mihir Rabade
+- merge pull request #84 from MRDGH2821/MRDGH2821/feat/zensical-docs - ([0af458c](https://github.com/MRDGH2821/copier-mr-mise/commit/0af458ce191b7ff95ad3e1591bb9677f1d59b98e)) - Mihir Rabade
+
+### Refactoring
+
+- use builtins - ([8f0bf0f](https://github.com/MRDGH2821/copier-mr-mise/commit/8f0bf0f32818062bff5fd401cf34dcf1f0e8ba82)) - MRDGH2821
+- move toml-sort exclusions into dedicated hooks - ([7115d7b](https://github.com/MRDGH2821/copier-mr-mise/commit/7115d7b0c898f6a71bf8e044c2247f7641812fe2)) - MRDGH2821
+- merge def into the parent table - ([182a63e](https://github.com/MRDGH2821/copier-mr-mise/commit/182a63e27a7b17a9447b7e62915f00c2a44f98e3)) - MRDGH2821
+- use yaml capa config - ([22931c5](https://github.com/MRDGH2821/copier-mr-mise/commit/22931c51147f82aeab41c720dcc551be5b1b7ebf)) - MRDGH2821
+- de-templatify cliff.toml - ([55bf537](https://github.com/MRDGH2821/copier-mr-mise/commit/55bf537554cb8fec78c950ed4be09afff3c2eeaa)) - MRDGH2821
+
+### Build
+
+- **(mise)** update tool versions - ([bbf15d4](https://github.com/MRDGH2821/copier-mr-mise/commit/bbf15d401da48588f8b6c0ee3b8cea01c173d5e6)) - github-actions[bot]
+- **(mise)** update tools - ([57476ca](https://github.com/MRDGH2821/copier-mr-mise/commit/57476ca1a5db6d435ad86d6269d46119b7c7a337)) - MRDGH2821
+
+### Ci
+
+- **(copier)** add Zensical docs publishing workflows - ([d55334f](https://github.com/MRDGH2821/copier-mr-mise/commit/d55334f3205158183547224746e9bfe62249f861)) - MRDGH2821
+- **(copier)** build Docs with mise instead of pip - ([5d82404](https://github.com/MRDGH2821/copier-mr-mise/commit/5d824048cd7a3bac68f08809efeae2ba7d2b89db)) - MRDGH2821
+- update refs - ([4054162](https://github.com/MRDGH2821/copier-mr-mise/commit/40541625b76553bc044337f04608108644522899)) - MRDGH2821
+- pin refs - ([cf82198](https://github.com/MRDGH2821/copier-mr-mise/commit/cf8219887b11d3b908d79fb0508b0c55837f17a0)) - MRDGH2821
+- use mise directly - ([e77b8b8](https://github.com/MRDGH2821/copier-mr-mise/commit/e77b8b8dc4b93644ee03ad3fdca33a147b65b8e2)) - MRDGH2821
+
+---
+
 ## [0.34.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.33.0..v0.34.0) - 2026-12-07
 
 ### Bug Fixes
