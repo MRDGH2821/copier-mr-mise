@@ -5,7 +5,6 @@
 # A Tera template to be rendered for each release in the changelog.
 # See https://keats.github.io/tera/docs/#introduction
 body = """
-{% raw %}
 ---
 {% if version %}\
     {% if previous.version %}\
@@ -24,7 +23,7 @@ body = """
         - **({{commit.scope}})**{% if commit.breaking %} [**breaking**]{% endif %} \
             {{ commit.message }} - ([{{ commit.id | truncate(length=7, end="") }}]($REPO/commit/{{ commit.id }})) - {{ commit.author.name }}
     {%- endfor -%}
-    {{ "\n" }}\
+    {% raw %}\n{% endraw %}\
     {%- for commit in commits %}
         {%- if commit.scope -%}
         {% else -%}
@@ -33,7 +32,6 @@ body = """
         {% endif -%}
     {% endfor -%}
 {% endfor %}\n
-{% endraw %}
 """
 # A Tera template to be rendered as the changelog's footer.
 # See https://keats.github.io/tera/docs/#introduction
@@ -49,7 +47,7 @@ All notable changes to this project will be documented in this file. See [conven
 # postprocessors
 postprocessors = [
   # Replace the placeholder `$REPO` with the repository URL.
-  { pattern = '\$REPO', replace = "{{ repository_url }}" }
+  { pattern = '\$REPO', replace = "__FILL_ME_IN__" }
 ]
 # Remove leading and trailing whitespaces from the changelog's body.
 trim = true
@@ -89,28 +87,13 @@ split_commits = false
 topo_order = false
 
 [remote.gitea]
-{% if ci == 'forgejo' %}
-owner = "{{ repository_owner }}"
-repo = "{{ repository_name }}"
-{% else %}
-owner = "__CONFIGURE_ME__"
-repo = "__CONFIGURE_ME__"
-{% endif %}
+owner = "__FILL_ME_IN__"
+repo = "__FILL_ME_IN__"
 
 [remote.github]
-{% if ci == 'github' %}
-owner = "{{ repository_owner }}"
-repo = "{{ repository_name }}"
-{% else %}
-owner = "__CONFIGURE_ME__"
-repo = "__CONFIGURE_ME__"
-{% endif %}
+owner = "__FILL_ME_IN__"
+repo = "__FILL_ME_IN__"
 
 [remote.gitlab]
-{% if ci == 'gitlab' %}
-owner = "{{ repository_owner }}"
-repo = "{{ repository_name }}"
-{% else %}
-owner = "__CONFIGURE_ME__"
-repo = "__CONFIGURE_ME__"
-{% endif %}
+owner = "__FILL_ME_IN__"
+repo = "__FILL_ME_IN__"
