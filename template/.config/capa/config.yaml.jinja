@@ -5,11 +5,8 @@ providers:
 tools: []
 agents:
   additional:
-    - id: repository-context
-      path: ./instructions/repository.md
-      type: local
-    - id: agent-skills
-      path: ./instructions/agent-skills.md
+    - id: template-context
+      path: ./instructions/template.md
       type: local
       {% if use_taste_skill %}
     - id: ui-design
@@ -17,7 +14,7 @@ agents:
       type: local
       {% endif %}
   base:
-    path: ../../template/.config/capa/instructions/project.md
+    path: ./instructions/project.md
     type: local
 options:
   agentActivity: true
@@ -28,6 +25,11 @@ options:
     - cli: hk
       description: Git hooks for linters and formatters
 plugins:
+  - def:
+      description: Agent skills for copier-mr-mise projects.
+      repo: MRDGH2821/copier-mr-mise::plugins/copier-mr-mise
+    id: copier-mr-mise
+    type: github
   - def:
       description: Matt Pocock's agent skills for real engineering (grilling, spec/ticket flows, TDD, code review, domain modelling and more.)
       repo: mattpocock/skills
@@ -67,7 +69,7 @@ plugins:
     id: glab
     type: gitlab
   - def:
-      repo: gitlab-org/ai/skills::.claude-plugin/plugins/gitlab-pipeline-watch"
+      repo: gitlab-org/ai/skills::.claude-plugin/plugins/gitlab-pipeline-watch
     id: gitlab-pipeline-watch
     type: gitlab
     {% endif %}
@@ -79,17 +81,17 @@ rules:
     type: github
   - description: Engineering workflow and change discipline
     id: engineering
-    path: ../../template/.config/capa/rules/engineering.md
+    path: ./rules/engineering.md
     type: local
   - alwaysApply: true
     description: Branch naming and atomic Conventional Commits
     id: commits
-    path: ../../template/.config/capa/rules/commits.md
+    path: ./rules/commits.md
     type: local
   - alwaysApply: true
     description: Where to save AI-generated artifacts
     id: ai-artifacts
-    path: ../../template/.config/capa/rules/ai-artifacts.md
+    path: ./rules/ai-artifacts.md
     type: local
 servers:
   - def:
@@ -110,14 +112,6 @@ servers:
     type: mcp
 skills:
   - def:
-      path: plugins/copier-mr-mise/skills/tag-message
-    id: tag-message
-    type: local
-  - def:
-      path: plugins/copier-mr-mise/skills/prepare-release
-    id: prepare-release
-    type: local
-  - def:
       description: Guide for managing capabilities with capa CLI
       repo: infragate/capa@capabilities-manager
     id: capabilities-manager
@@ -131,20 +125,16 @@ skills:
       repo: github/awesome-copilot@git-commit
     id: git-commit
     type: github
-  - def:
-      repo: cli/cli@gh
-    id: gh
-    type: github
-  - def:
-      repo: nullswan/atomic-commits@atomic-commits
-    id: atomic-commits
-    type: github
     {% if ci == 'github' %}
   - def:
       repo: cli/cli@gh
     id: gh
     type: github
     {% endif %}
+  - def:
+      repo: nullswan/atomic-commits@atomic-commits
+    id: atomic-commits
+    type: github
     {% if use_docs %}
   - def:
       repo: github/awesome-copilot@documentation-writer

@@ -9,13 +9,13 @@ output before assuming a task or option exists.
 Consult tool documentation and existing config examples before asking the user
 about configuration.
 
-If `.config/capa/config.toml` exists and project skills or MCP tools are missing
+If `.config/capa/config.yaml` exists and project skills or MCP tools are missing
 or stale:
 
 1. From the repository root, run `mise run ai-setup` (or `capa install --yes`).
 2. Reload the agent session so installed skills and MCP servers are picked up.
 
-If the project omits `.config/capa/config.toml`, use the available tools and
+If the project omits `.config/capa/config.yaml`, use the available tools and
 instructions.
 
 ### Docs site (Zensical)

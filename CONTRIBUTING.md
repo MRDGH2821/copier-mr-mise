@@ -43,7 +43,7 @@ them. Installation runs the configured tool hooks.
 The `prepare` task installs the package dependencies with Bun.
 The tool installation also configures Git hooks with hk.
 
-If `.config/capa/config.toml` exists and you need the project skills or MCP
+If `.config/capa/config.yaml` exists and you need the project skills or MCP
 tools, run `mise run ai-setup`. Restart the agent session after installation.
 If `AGENTS.md` exists, read it before using an AI agent on this project.
 
@@ -112,7 +112,7 @@ These commands check rendering. They do not test post-copy commands or migration
 
 Inspect the generated content and selected CI files.
 When `use_ai` is false, verify AI files are omitted. When it is true, check that
-`AGENTS.md`, `.config/capa/config.toml`, and the optional taste skill render as
+`AGENTS.md`, `.config/capa/config.yaml`, and the optional taste skill render as
 selected.
 Repeat with other affected combinations of `ci`, `use_ai`, and `use_taste_skill`.
 
@@ -151,7 +151,7 @@ lives in `AGENTS.md`, when that file exists.
 
 Fix hook failures and retry without bypassing the hooks.
 Correct spelling errors. Add legitimate project terms to `.config/cspell.json`.
-CI also runs MegaLinter. Read its reports and `.mega-linter.yml` when a check fails.
+CI also runs MegaLinter. Read its reports and `.config/mega-linter.yml` when a check fails.
 
 ## Releases
 

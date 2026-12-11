@@ -1,0 +1,209 @@
+import { expect, test } from "bun:test";
+import { cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+type CapaAgent = { id: string; path?: string; type: string };
+type CapaPlugin = { id: string; type: string; def?: { repo?: string } };
+type CapaRule = { id: string; path?: string; type: string };
+type CapaSkill = {
+  id: string;
+  type: string;
+  def?: { path?: string; repo?: string };
+};
+type CapaConfig = {
+  agents: { additional: CapaAgent[]; base: CapaAgent };
+  plugins: CapaPlugin[];
+  rules: CapaRule[];
+  skills: CapaSkill[];
+};
+
+const providers = ["github", "gitlab", "forgejo"] as const;
+
+async function stageTemplate(root: string) {
+  const source = join(root, "source");
+  await mkdir(source);
+  await cp(
+    resolve(import.meta.dir, "../copier.yml"),
+    join(source, "copier.yml")
+  );
+  await cp(resolve(import.meta.dir, "../template"), join(source, "template"), {
+    recursive: true
+  });
+  return source;
+}
+
+function renderProject(source: string, project: string, data: string[]) {
+  const args = [
+    "uvx",
+    "--from",
+    "copier",
+    "copier",
+    "copy",
+    "--defaults",
+    "--skip-tasks",
+    "--data",
+    "project_name=CapaCheck"
+  ];
+  for (const item of data) {
+    args.push("--data", item);
+  }
+  args.push(source, project);
+  const result = Bun.spawnSync(args);
+  expect(result.exitCode, result.stderr.toString()).toBe(0);
+}
+
+function ids(entries: { id: string }[]) {
+  return entries.map((entry) => entry.id);
+}
+
+test("renders a project-local Capa config for each CI provider and AI gate", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-capa-"));
+  try {
+    const source = await stageTemplate(root);
+    for (const ci of providers) {
+      for (const useTaste of [false, true]) {
+        for (const useDocs of [false, true]) {
+          const project = join(root, `${ci}-taste-${useTaste}-docs-${useDocs}`);
+          renderProject(source, project, [
+            "use_ai=true",
+            `ci=${ci}`,
+            `use_taste_skill=${useTaste}`,
+            `use_docs=${useDocs}`
+          ]);
+
+          const configPath = join(project, ".config/capa/config.yaml");
+          const config = Bun.YAML.parse(
+            await readFile(configPath, "utf8")
+          ) as CapaConfig;
+          const capaRoot = join(project, ".config/capa");
+
+          expect(config.agents.base).toEqual({
+            path: "./instructions/project.md",
+            type: "local"
+          });
+          const additionalPaths = config.agents.additional.map(
+            (agent) => agent.path
+          );
+          const expectedAgents = ["./instructions/template.md"];
+          if (useTaste) {
+            expectedAgents.push("./instructions/ui-design.md");
+          }
+          expect(additionalPaths).toEqual(expectedAgents);
+          for (const agentPath of [
+            config.agents.base.path,
+            ...additionalPaths
+          ]) {
+            expect(agentPath?.includes("template/.config/capa")).toBe(false);
+            expect(
+              await Bun.file(join(capaRoot, agentPath ?? "")).exists()
+            ).toBe(true);
+          }
+
+          const localRules = config.rules.filter(
+            (rule) => rule.type === "local"
+          );
+          expect(localRules.map((rule) => rule.path)).toEqual([
+            "./rules/engineering.md",
+            "./rules/commits.md",
+            "./rules/ai-artifacts.md"
+          ]);
+          for (const rule of localRules) {
+            expect(
+              await Bun.file(join(capaRoot, rule.path ?? "")).exists()
+            ).toBe(true);
+          }
+
+          const plugin = config.plugins.find(
+            (entry) => entry.id === "copier-mr-mise"
+          );
+          expect(plugin?.type).toBe("github");
+          expect(plugin?.def?.repo).toBe(
+            "MRDGH2821/copier-mr-mise::plugins/copier-mr-mise"
+          );
+          expect(
+            config.skills.filter((skill) => skill.type === "local")
+          ).toEqual([]);
+          expect(ids(config.skills).filter((id) => id === "gh")).toEqual(
+            ci === "github" ? ["gh"] : []
+          );
+          expect(ids(config.plugins).includes("glab")).toBe(ci === "gitlab");
+          expect(ids(config.plugins).includes("gitlab-pipeline-watch")).toBe(
+            ci === "gitlab"
+          );
+          if (ci === "gitlab") {
+            const watch = config.plugins.find(
+              (entry) => entry.id === "gitlab-pipeline-watch"
+            );
+            expect(watch?.def?.repo).toBe(
+              "gitlab-org/ai/skills::.claude-plugin/plugins/gitlab-pipeline-watch"
+            );
+          }
+          expect(ids(config.plugins).includes("taste-skill")).toBe(useTaste);
+          expect(ids(config.skills).includes("documentation-writer")).toBe(
+            useDocs
+          );
+          expect(ids(config.skills).includes("docs-guard")).toBe(useDocs);
+
+          for (const relativePath of [
+            "CONTRIBUTING.md",
+            ".config/capa/rules/tooling.md",
+            ".config/capa/instructions/project.md",
+            ".config/mise/conf.d/ai.toml"
+          ]) {
+            const text = await readFile(join(project, relativePath), "utf8");
+            expect(text.includes(".config/capa/config.toml")).toBe(false);
+            expect(
+              text
+                .replaceAll(".config/mega-linter.yml", "")
+                .includes(".mega-linter.yml")
+            ).toBe(false);
+            expect(text.includes(".config/capa/config.yaml")).toBe(true);
+          }
+          const contributing = await readFile(
+            join(project, "CONTRIBUTING.md"),
+            "utf8"
+          );
+          expect(contributing.includes(".config/mega-linter.yml")).toBe(true);
+        }
+      }
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 600_000);
+
+test("omits the Capa stack when use_ai is disabled", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-capa-off-"));
+  try {
+    const source = await stageTemplate(root);
+    const project = join(root, "no-ai");
+    renderProject(source, project, ["use_ai=false", "ci=github"]);
+    expect(
+      await Bun.file(join(project, ".config/capa/config.yaml")).exists()
+    ).toBe(false);
+    expect(await Bun.file(join(project, ".agents/skills")).exists()).toBe(
+      false
+    );
+    expect(await Bun.file(join(project, "AGENTS.md")).exists()).toBe(false);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
+
+test("use_rust renders the Cargo manifest without a starter library", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-rust-"));
+  try {
+    const source = await stageTemplate(root);
+    for (const enabled of [false, true]) {
+      const project = join(root, `rust-${enabled}`);
+      renderProject(source, project, [`use_rust=${enabled}`, "use_ai=false"]);
+      expect(await Bun.file(join(project, "Cargo.toml")).exists()).toBe(
+        enabled
+      );
+      expect(await Bun.file(join(project, "src/lib.rs")).exists()).toBe(false);
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
