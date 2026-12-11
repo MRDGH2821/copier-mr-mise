@@ -1,6 +1,27 @@
 [project]
 docs_dir = "docs/src"
-nav = [{ "Get started" = "index.md" }, { "Markdown in 5min" = "markdown.md" }]
+nav = [
+  { "Home" = "index.md" },
+  { "Tutorials" = [
+    { "Create Your First Project" = "tutorials/first-project.md" }
+  ] },
+  { "How-to Guides" = [
+    { "Update an Existing Project" = "how-to/update-project.md" },
+    { "Enable Optional Stacks" = "how-to/enable-optional-stacks.md" },
+    { "Configure CI" = "how-to/configure-ci.md" },
+    { "Bump a Release" = "how-to/bump-release.md" },
+    { "Test and Sync Template Changes" = "how-to/maintain-template.md" }
+  ] },
+  { "Reference" = [
+    { "Copier Options and Tasks" = "reference/copier-options.md" },
+    { "Tools, Tasks, and Hooks" = "reference/tooling-and-tasks.md" },
+    { "Repository Layout" = "reference/repository-layout.md" }
+  ] },
+  { "Explanation" = [
+    { "How the Template Works" = "explanation/architecture.md" },
+    { "Design of Optional Stacks" = "explanation/optional-stacks.md" }
+  ] }
+]
 site_name = "MRDGH2821's Copier Mise Template"
 site_url = "https://mrdgh2821.github.io/copier-mr-mise/"
 
@@ -56,7 +77,7 @@ features = [
   "navigation.path",
   # "navigation.prune",
   "navigation.sections",
-  # "navigation.tabs",
+  "navigation.tabs",
   # "navigation.tabs.sticky",
   "navigation.top",
   "navigation.tracking",
