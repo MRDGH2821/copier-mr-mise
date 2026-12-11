@@ -21,7 +21,8 @@ From the project root, the stack consists of:
 | `.config/mise/conf.d/ai.toml` | Pins `capa`, defines the `ai-setup` task, and declares the capabilities dependency and the `enter` and `postinstall` hooks. |
 | `AGENTS.md`, `CLAUDE.md`      | Generated agent instructions for the supported providers.                                                                   |
 
-The supported providers are `antigravity`, `claude-code`, and `codex`, listed in the `providers` key of `.config/capa/config.yaml`. The stack requires `mise` and `hk` (`options.requiresCommands`).
+The supported providers are `antigravity`, `claude-code`, and `codex`, listed in the `providers` key of `.config/capa/config.yaml`.
+Add more [providers](https://capa.sh/resources/providers/) if needed. The stack requires `mise` and `hk` (`options.requiresCommands`).
 
 When `use_ai` is `false`, these files are absent. See [Enable or Toggle Optional Stacks](enable-optional-stacks.md) for the stack overview.
 
@@ -155,7 +156,7 @@ Without `use_taste_skill`, none of those additions are installed.
 
 ## External documentation
 
-- [Capa](https://capa.sh) and the [Capa documentation](https://capa.infragate.ai/docs/) for the capabilities file, the CLI, and the provider matrix.
+- [Capa](https://capa.sh) and the [Capa documentation](https://capa.sh/getting-started/introduction/) for the capabilities file, the CLI, and the provider matrix.
 - [mise MCP](https://mise.jdx.dev/mcp.html) for the `mise` MCP server.
 - [mise project dependencies](https://mise.jdx.dev/dev-tools/deps.html) for `auto`, `sources`, and `outputs`.
 - [hk MCP](https://hk.jdx.dev/agents.html#mcp) for the `hk` MCP server.
