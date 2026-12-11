@@ -32,7 +32,7 @@ You can enable optional stacks when scaffolding a new repository with `-d` (`--d
 Enable with `-d use_docs=true` (default is `false`) to add a Zensical Docs site to your generated repository:
 
 - Adds `.config/mise/conf.d/zensical-docs.toml` (pins `pypi:zensical` and provides `mise run docs` for `zensical serve`).
-- Adds `zensical.toml` with `docs_dir = "docs/src"` and a starter `docs/src/index.md`.
+- Adds `zensical.toml` with `docs_dir = "docs/src"` (set `site_url` to replace `__FILL_ME_IN__`) and a starter `docs/src/index.md`.
 - Adds the matching docs CI workflow for your chosen `ci` provider (`.github/workflows/docs.yml`, `.gitlab/workflows/docs.yml`, or `.forgejo/workflows/docs.yml`).
 
 ## AI & Orca Stacks

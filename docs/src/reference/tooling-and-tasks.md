@@ -35,6 +35,29 @@ Defined in `.config/mise/config.toml` and `.config/mise/conf.d/`:
 - **`pre-commit` / `pre-push`**: `no-commit-to-branch`
 - **`commit-msg`**: `check-conventional-commit`, `cocogitto-commit-msg`, `cspell`, `typos`
 
+## `mr-hk-hooks` (`src/hk-hooks/`)
+
+`src/hk-hooks/` defines the `mr-hk-hooks` Pkl package (`PklProject`, `MrHkHooks.pkl`, and `builtins/*.pkl`), which provides custom `hk` steps shared between this repository and generated projects. Generated projects import the versioned package from GitHub releases in `.config/hk.pkl` (updated on release by `bun run bump:hk-template`).
+
+| Step                   | Description                                                                          |
+| :--------------------- | :----------------------------------------------------------------------------------- |
+| `check_placeholders`   | Fails if any file contains `<placeholder>`, `CHANGEME`, `FILL_ME_IN`, or `NOCOMMIT`. |
+| `cspell_sort`          | Sorts the `words` list in `.config/cspell.json`.                                     |
+| `gitignore_tidy`       | Formats and tidies `.gitignore` entries.                                             |
+| `jscpd_sort`           | Sorts `.config/jscpd.json`.                                                          |
+| `key_sort`             | Sorts JSON object keys.                                                              |
+| `sort_markdown_tables` | Formats Markdown tables (`smt`).                                                     |
+| `toml_sort`            | Sorts TOML tables and keys (`toml-sort`).                                            |
+
+## Agent Plugin (`plugins/copier-mr-mise/`)
+
+The repository includes an agent plugin under `plugins/copier-mr-mise/` (`plugin.json` and `skills/`) providing workflow skills for `copier-mr-mise` projects:
+
+- **`prepare-release`** — Guides release preparation checks and prerequisites.
+- **`tag-message`** — Drafts annotated SemVer tag messages from commits since the previous release tag.
+
+Its version in `plugins/copier-mr-mise/plugin.json` is kept in sync by `cog bump` via `bun run bump:plugin`.
+
 ## Cocogitto (`cog.toml`)
 
 - **Tag prefix**: `v`

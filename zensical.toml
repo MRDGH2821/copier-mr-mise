@@ -3,7 +3,8 @@ docs_dir = "docs/src"
 nav = [
   { "Home" = "index.md" },
   { "Tutorials" = [
-    { "Create Your First Project" = "tutorials/first-project.md" }
+    { "Create Your First Project" = "tutorials/first-project.md" },
+    { "Use the Agent Plugin" = "tutorials/using-agent-plugin.md" }
   ] },
   { "How-to Guides" = [
     { "Update an Existing Project" = "how-to/update-project.md" },

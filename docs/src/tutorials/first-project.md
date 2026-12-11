@@ -23,7 +23,17 @@ Copier will prompt you for:
 
 > **Post-copy tasks:** Copier asks for confirmation before running `_tasks` from `copier.yml`. During `copy`, it checks that `mise` is installed, generates a license with `lic`, and writes a localized `mise` install script when `ci` is not `github`.
 
-## 2. Initialize Git and trust `mise`
+## 2. Replace `__FILL_ME_IN__` placeholders
+
+Before running checks or committing, replace every `__FILL_ME_IN__` placeholder in the generated files. The `check-placeholders` step in `hk` fails if any `FILL_ME_IN` marker remains.
+
+| File                 | Fields to configure                                      |
+| :------------------- | :------------------------------------------------------- |
+| `.config/cliff.toml` | `owner`, `repo`, and the `$REPO` replacement pattern     |
+| `cog.toml`           | `remote` under `[changelog]` (for example, `github.com`) |
+| `zensical.toml`      | `site_url` (only present when `use_docs=true`)           |
+
+## 3. Initialize Git and trust `mise`
 
 Enter the generated directory, initialize Git if you have not already, and inspect `.config/mise/config.toml` before trusting it:
 
@@ -36,7 +46,7 @@ mise install
 
 Running `mise install` downloads the pinned tools and triggers the `postinstall` hook (`hk install --mise`), which wires up Git hooks for the repository.
 
-## 3. Run the initial checks
+## 4. Run the initial checks
 
 Verify that your hooks and tooling are working across the scaffolded files:
 
@@ -44,7 +54,7 @@ Verify that your hooks and tooling are working across the scaffolded files:
 mise exec hk -- hk check --all
 ```
 
-## 4. Make your first commit
+## 5. Make your first commit
 
 Stage your files and commit using [Conventional Commits](https://www.conventionalcommits.org/) format (enforced by the `commit-msg` hook):
 
