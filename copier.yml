@@ -125,6 +125,51 @@ _migrations:
       fi
     version: v0.24.0
     when: "{{ _stage == 'after' }}"
+  - command: |
+      set -e
+      if [ -d .config/capabilities ]; then
+        mv .config/capabilities .copier-migration-capabilities
+      fi
+      if [ -e capabilities.yaml ]; then
+        mv capabilities.yaml .copier-migration-capabilities.yaml
+      fi
+      if [ -e .config/capa/config.toml ]; then
+        mv .config/capa/config.toml .copier-migration-capa-config.toml
+      fi
+    version: v0.35.1
+    when: "{{ _stage == 'before' }}"
+  - command: |
+      set -e
+      if [ -d .copier-migration-capabilities ]; then
+        mkdir -p .config/capa
+        find .copier-migration-capabilities \( -type f -o -type l \) | while IFS= read -r src; do
+          rel=${src#.copier-migration-capabilities/}
+          dst=".config/capa/$rel"
+          mkdir -p "$(dirname "$dst")"
+          if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
+            mv "$src" "$dst"
+          elif ! cmp -s "$src" "$dst"; then
+            mv "$src" "$dst.bak"
+          fi
+        done
+        rm -rf .copier-migration-capabilities
+      fi
+      if [ -e .copier-migration-capabilities.yaml ]; then
+        mkdir -p .config/capa
+        if [ ! -e .config/capa/config.yaml ]; then
+          mv .copier-migration-capabilities.yaml .config/capa/config.yaml
+        elif ! cmp -s .copier-migration-capabilities.yaml .config/capa/config.yaml; then
+          mv .copier-migration-capabilities.yaml .config/capa/config.yaml.bak
+        else
+          rm -f .copier-migration-capabilities.yaml
+        fi
+      fi
+      if [ -e .copier-migration-capa-config.toml ]; then
+        mkdir -p .config/capa
+        mv .copier-migration-capa-config.toml .config/capa/config.toml.bak
+      fi
+    version: v0.35.1
+    when: "{{ _stage == 'after' }}"
 _min_copier_version: 9.3.0
 _subdirectory: template
 _tasks:
