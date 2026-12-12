@@ -64,7 +64,13 @@ _migrations:
       fi
     version: v0.4.1
     when: "{{ _stage == 'after' }}"
-  - command: mise exec aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-write
+  - command: |
+      set -e
+      if [ -e .yamlfix.toml ]; then
+        mise exec aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamlfix --migrate-write
+      elif [ -e .yamllint.yml ] || [ -e .yamllint.yaml ] || [ -e .yamllint ]; then
+        mise exec aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamllint --migrate-write
+      fi
     version: v0.10.0
     when: "{{ _stage == 'before' }}"
   - command: |
@@ -148,7 +154,7 @@ _migrations:
     when: "{{ _stage == 'after' }}"
   - command: |
       set -e
-      if [ ! -e .oxfmtrc.json ]; then
+      if [ ! -e .oxfmtrc.json ] && [ -e .prettierrc.json ]; then
         mise exec oxfmt -- oxfmt --migrate=prettier
       fi
       if [ -e .oxfmtrc.json ]; then
