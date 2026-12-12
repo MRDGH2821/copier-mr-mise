@@ -44,83 +44,150 @@ _exclude:
   # keep-sorted end
 _migrations:
   - command: |
+      set -e
       if [ -e .github/workflows/treefmt.yml ]; then
-        mv -b .github/workflows/treefmt.yml .github/workflows/mise-check.yml
+        mv .github/workflows/treefmt.yml .copier-migration-treefmt.yml
       fi
     version: v0.4.1
     when: "{{ _stage == 'before' }}"
+  - command: |
+      set -e
+      if [ -e .copier-migration-treefmt.yml ]; then
+        mkdir -p .github/workflows
+        if [ ! -e .github/workflows/mise-check.yml ]; then
+          mv .copier-migration-treefmt.yml .github/workflows/mise-check.yml
+        elif ! cmp -s .copier-migration-treefmt.yml .github/workflows/mise-check.yml; then
+          mv .copier-migration-treefmt.yml .github/workflows/mise-check.yml.bak
+        else
+          rm -f .copier-migration-treefmt.yml
+        fi
+      fi
+    version: v0.4.1
+    when: "{{ _stage == 'after' }}"
   - command: mise exec aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-write
     version: v0.10.0
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
+      if [ -e cliff.toml ]; then mv cliff.toml .copier-migration-cliff.toml; fi
+      if [ -e .cspell.json ]; then mv .cspell.json .copier-migration-cspell.json; fi
+      if [ -e hk.pkl ]; then mv hk.pkl .copier-migration-hk.pkl; fi
+      if [ -e .rumdl.toml ]; then mv .rumdl.toml .copier-migration-rumdl.toml; fi
+      if [ -e .ryl.toml ]; then
+        mv .ryl.toml .copier-migration-ryl.toml
+      elif [ -e .config/ryl.toml ]; then
+        mv .config/ryl.toml .copier-migration-ryl.toml
+      fi
+    version: v0.10.0
+    when: "{{ _stage == 'before' }}"
+  - command: |
+      set -e
       mkdir -p .config
-      if [ -e cliff.toml ]; then mv -b cliff.toml .config/cliff.toml; fi
-      if [ -e .cspell.json ]; then mv -b .cspell.json .config/cspell.json; fi
-      if [ -e hk.pkl ]; then mv -b hk.pkl .config/hk.pkl; fi
-      if [ -e .rumdl.toml ]; then mv -b .rumdl.toml .config/rumdl.toml; fi
-      if [ -e .ryl.toml ]; then mv -b .ryl.toml .config/ryl.toml; fi
-    version: v0.10.0
-    when: "{{ _stage == 'before' }}"
-  - command: |
-      if [ -e .config/ryl.toml ]; then
-        mv -b .config/ryl.toml .copier-migration-ryl.toml
-      fi
-    version: v0.10.0
-    when: "{{ _stage == 'before' }}"
-  - command: |
-      if [ -e .copier-migration-ryl.toml ]; then
-        mv -b .copier-migration-ryl.toml .config/ryl.toml
-      fi
+      for name in cliff.toml cspell.json hk.pkl rumdl.toml ryl.toml; do
+        src=".copier-migration-$name"
+        dst=".config/$name"
+        if [ -e "$src" ]; then
+          if [ ! -e "$dst" ]; then
+            mv "$src" "$dst"
+          elif ! cmp -s "$src" "$dst"; then
+            mv "$src" "$dst.bak"
+          else
+            rm -f "$src"
+          fi
+        fi
+      done
     version: v0.10.0
     when: "{{ _stage == 'after' }}"
   - command: |
+      set -e
       if [ -e typos.toml ]; then
-        mv -b typos.toml .typos.toml
+        mv typos.toml .copier-migration-typos.toml
       fi
     version: v0.11.0
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
-      mkdir -p .config
-      if [ -e .jscpd.json ]; then mv -b .jscpd.json .config/jscpd.json; fi
-      if [ -e .treefmt.toml ]; then mv -b .treefmt.toml .config/treefmt.toml; fi
+      if [ -e .copier-migration-typos.toml ]; then
+        if [ ! -e .typos.toml ]; then
+          mv .copier-migration-typos.toml .typos.toml
+        elif ! cmp -s .copier-migration-typos.toml .typos.toml; then
+          mv .copier-migration-typos.toml .typos.toml.bak
+        else
+          rm -f .copier-migration-typos.toml
+        fi
+      fi
+    version: v0.11.0
+    when: "{{ _stage == 'after' }}"
+  - command: |
+      set -e
+      if [ -e .jscpd.json ]; then mv .jscpd.json .copier-migration-jscpd.json; fi
+      if [ -e .treefmt.toml ]; then mv .treefmt.toml .copier-migration-treefmt.toml; fi
     version: v0.12.0
     when: "{{ _stage == 'before' }}"
-  - command: rm -f .github/workflows/cocogitto.yml
+  - command: |
+      set -e
+      mkdir -p .config
+      for name in jscpd.json treefmt.toml; do
+        src=".copier-migration-$name"
+        dst=".config/$name"
+        if [ -e "$src" ]; then
+          if [ ! -e "$dst" ]; then
+            mv "$src" "$dst"
+          elif ! cmp -s "$src" "$dst"; then
+            mv "$src" "$dst.bak"
+          else
+            rm -f "$src"
+          fi
+        fi
+      done
+      rm -f .github/workflows/cocogitto.yml
     version: v0.12.0
     when: "{{ _stage == 'after' }}"
   - command: rm -f apm.yml apm.lock.yaml
     version: v0.13.0
+    when: "{{ _stage == 'after' }}"
   - command: |
+      set -e
       if [ ! -e .oxfmtrc.json ]; then
         mise exec oxfmt -- oxfmt --migrate=prettier
       fi
-    version: v0.16.0
-    when: "{{ _stage == 'before' }}"
-  - command: |
       if [ -e .oxfmtrc.json ]; then
-        mv -b .oxfmtrc.json .copier-migration-oxfmt.json
+        mv .oxfmtrc.json .copier-migration-oxfmt.json
       fi
     version: v0.16.0
     when: "{{ _stage == 'before' }}"
   - command: |
+      set -e
       if [ -e .copier-migration-oxfmt.json ]; then
-        mv -b .copier-migration-oxfmt.json .oxfmtrc.json
+        if [ ! -e .oxfmtrc.json ]; then
+          mv .copier-migration-oxfmt.json .oxfmtrc.json
+        elif ! cmp -s .copier-migration-oxfmt.json .oxfmtrc.json; then
+          mv .copier-migration-oxfmt.json .oxfmtrc.json.bak
+        else
+          rm -f .copier-migration-oxfmt.json
+        fi
       fi
     version: v0.16.0
     when: "{{ _stage == 'after' }}"
   - command: |
+      set -e
       if [ -e mise.toml ]; then
-        mv -b mise.toml .copier-migration-mise.toml
+        mv mise.toml .copier-migration-mise.toml
       fi
     version: v0.24.0
     when: "{{ _stage == 'before' }}"
   - command: |
+      set -e
       if [ -e .copier-migration-mise.toml ]; then
         mkdir -p .config/mise
-        mv -b .copier-migration-mise.toml .config/mise/config.toml
-        rm -fr .mise/locks
+        if [ ! -e .config/mise/config.toml ]; then
+          mv .copier-migration-mise.toml .config/mise/config.toml
+        elif ! cmp -s .copier-migration-mise.toml .config/mise/config.toml; then
+          mv .copier-migration-mise.toml .config/mise/config.toml.bak
+        else
+          rm -f .copier-migration-mise.toml
+        fi
+        rm -rf .mise/locks
         rm -f mise.lock
       fi
     version: v0.24.0
