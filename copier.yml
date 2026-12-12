@@ -48,7 +48,6 @@ _migrations:
       if [ -e .github/workflows/treefmt.yml ]; then
         mv .github/workflows/treefmt.yml .copier-migration-treefmt.yml
       fi
-    version: v0.4.1
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
@@ -62,7 +61,6 @@ _migrations:
           rm -f .copier-migration-treefmt.yml
         fi
       fi
-    version: v0.4.1
     when: "{{ _stage == 'after' }}"
   - command: |
       set -e
@@ -71,7 +69,6 @@ _migrations:
       elif [ -e .yamllint.yml ] || [ -e .yamllint.yaml ] || [ -e .yamllint ]; then
         mise exec aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamllint --migrate-write
       fi
-    version: v0.10.0
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
@@ -79,12 +76,7 @@ _migrations:
       if [ -e .cspell.json ]; then mv .cspell.json .copier-migration-cspell.json; fi
       if [ -e hk.pkl ]; then mv hk.pkl .copier-migration-hk.pkl; fi
       if [ -e .rumdl.toml ]; then mv .rumdl.toml .copier-migration-rumdl.toml; fi
-      if [ -e .ryl.toml ]; then
-        mv .ryl.toml .copier-migration-ryl.toml
-      elif [ -e .config/ryl.toml ]; then
-        mv .config/ryl.toml .copier-migration-ryl.toml
-      fi
-    version: v0.10.0
+      if [ -e .ryl.toml ]; then mv .ryl.toml .copier-migration-ryl.toml; fi
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
@@ -102,14 +94,12 @@ _migrations:
           fi
         fi
       done
-    version: v0.10.0
     when: "{{ _stage == 'after' }}"
   - command: |
       set -e
       if [ -e typos.toml ]; then
         mv typos.toml .copier-migration-typos.toml
       fi
-    version: v0.11.0
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
@@ -122,13 +112,11 @@ _migrations:
           rm -f .copier-migration-typos.toml
         fi
       fi
-    version: v0.11.0
     when: "{{ _stage == 'after' }}"
   - command: |
       set -e
       if [ -e .jscpd.json ]; then mv .jscpd.json .copier-migration-jscpd.json; fi
       if [ -e .treefmt.toml ]; then mv .treefmt.toml .copier-migration-treefmt.toml; fi
-    version: v0.12.0
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
@@ -147,40 +135,14 @@ _migrations:
         fi
       done
       rm -f .github/workflows/cocogitto.yml
-    version: v0.12.0
     when: "{{ _stage == 'after' }}"
   - command: rm -f apm.yml apm.lock.yaml
-    version: v0.13.0
-    when: "{{ _stage == 'after' }}"
-  - command: |
-      set -e
-      if [ ! -e .oxfmtrc.json ] && [ -e .prettierrc.json ]; then
-        mise exec oxfmt -- oxfmt --migrate=prettier
-      fi
-      if [ -e .oxfmtrc.json ]; then
-        mv .oxfmtrc.json .copier-migration-oxfmt.json
-      fi
-    version: v0.16.0
-    when: "{{ _stage == 'before' }}"
-  - command: |
-      set -e
-      if [ -e .copier-migration-oxfmt.json ]; then
-        if [ ! -e .oxfmtrc.json ]; then
-          mv .copier-migration-oxfmt.json .oxfmtrc.json
-        elif ! cmp -s .copier-migration-oxfmt.json .oxfmtrc.json; then
-          mv .copier-migration-oxfmt.json .oxfmtrc.json.bak
-        else
-          rm -f .copier-migration-oxfmt.json
-        fi
-      fi
-    version: v0.16.0
     when: "{{ _stage == 'after' }}"
   - command: |
       set -e
       if [ -e mise.toml ]; then
         mv mise.toml .copier-migration-mise.toml
       fi
-    version: v0.24.0
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
@@ -196,7 +158,6 @@ _migrations:
         rm -rf .mise/locks
         rm -f mise.lock
       fi
-    version: v0.24.0
     when: "{{ _stage == 'after' }}"
   - command: |
       set -e
@@ -209,7 +170,6 @@ _migrations:
       if [ -e .config/capa/config.toml ]; then
         mv .config/capa/config.toml .copier-migration-capa-config.toml
       fi
-    version: v0.35.1
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
@@ -241,7 +201,6 @@ _migrations:
         mkdir -p .config/capa
         mv .copier-migration-capa-config.toml .config/capa/config.toml.bak
       fi
-    version: v0.35.1
     when: "{{ _stage == 'after' }}"
 _min_copier_version: 9.3.0
 _subdirectory: template
