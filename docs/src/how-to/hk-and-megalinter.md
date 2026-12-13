@@ -59,7 +59,7 @@ If a whole path should be skipped, add it to `ignorePaths` rather than allowing 
 
 typos reports the file and the misspelling it suggests; `hk fix --step typos` (or `mise run fmt`) applies the corrections with `typos --force-exclude --write-changes`, replacing a common misspelling with the correct spelling in the files it scans.
 
-For a term that should not be flagged, configure it in `.typos.toml` or exclude the relevant path, following the [typos configuration documentation](https://github.com/crate-ci/typos/blob/main/docs/config.md). Do not add a broad exclude to silence a single typo.
+For a term that should not be flagged, configure it in `.typos.toml` or exclude the relevant path, following the [typos configuration documentation](https://github.com/crate-ci/typos/blob/main/docs/reference.md). Do not add a broad exclude to silence a single typo.
 
 ## Resolve common hook failures
 

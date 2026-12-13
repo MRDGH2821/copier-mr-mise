@@ -44,93 +44,95 @@ _exclude:
   # keep-sorted end
 _migrations:
   - command: |
-      if [ -e .github/workflows/treefmt.yml ]; then
-        mv -b .github/workflows/treefmt.yml .github/workflows/mise-check.yml
+      set -e
+      if [ -e .yamlfix.toml ]; then
+        mise exec --no-deps aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamlfix --migrate-write
+      elif [ -e .yamllint.yml ] || [ -e .yamllint.yaml ] || [ -e .yamllint ]; then
+        mise exec --no-deps aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamllint --migrate-write
       fi
-    version: v0.4.1
-    when: "{{ _stage == 'before' }}"
-  - command: mise exec aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-write
-    version: v0.10.0
+      if [ -e .config/capa/config.toml ]; then
+        mv .config/capa/config.toml .copier-migration-capa-config.yaml
+        mise exec --no-deps yq -- yq -i -p toml -o yaml .copier-migration-capa-config.yaml
+      fi
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
-      mkdir -p .config
-      if [ -e cliff.toml ]; then mv -b cliff.toml .config/cliff.toml; fi
-      if [ -e .cspell.json ]; then mv -b .cspell.json .config/cspell.json; fi
-      if [ -e hk.pkl ]; then mv -b hk.pkl .config/hk.pkl; fi
-      if [ -e .rumdl.toml ]; then mv -b .rumdl.toml .config/rumdl.toml; fi
-      if [ -e .ryl.toml ]; then mv -b .ryl.toml .config/ryl.toml; fi
-    version: v0.10.0
-    when: "{{ _stage == 'before' }}"
-  - command: |
-      if [ -e .config/ryl.toml ]; then
-        mv -b .config/ryl.toml .copier-migration-ryl.toml
+      stage() { if [ -e "$1" ]; then mv "$1" "$2"; fi; }
+      stage cliff.toml .copier-migration-cliff.toml
+      stage .cspell.json .copier-migration-cspell.json
+      stage hk.pkl .copier-migration-hk.pkl
+      stage .rumdl.toml .copier-migration-rumdl.toml
+      stage .ryl.toml .copier-migration-ryl.toml
+      stage typos.toml .copier-migration-typos.toml
+      stage .jscpd.json .copier-migration-jscpd.json
+      stage mise.toml .copier-migration-mise.toml
+      stage capabilities.yaml .copier-migration-capabilities.yaml
+      if [ -d .config/capabilities ]; then
+        mv .config/capabilities .copier-migration-capabilities
       fi
-    version: v0.10.0
-    when: "{{ _stage == 'before' }}"
-  - command: |
-      if [ -e .copier-migration-ryl.toml ]; then
-        mv -b .copier-migration-ryl.toml .config/ryl.toml
-      fi
-    version: v0.10.0
-    when: "{{ _stage == 'after' }}"
-  - command: |
-      if [ -e typos.toml ]; then
-        mv -b typos.toml .typos.toml
-      fi
-    version: v0.11.0
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
-      mkdir -p .config
-      if [ -e .jscpd.json ]; then mv -b .jscpd.json .config/jscpd.json; fi
-      if [ -e .treefmt.toml ]; then mv -b .treefmt.toml .config/treefmt.toml; fi
-    version: v0.12.0
-    when: "{{ _stage == 'before' }}"
-  - command: rm -f .github/workflows/cocogitto.yml
-    version: v0.12.0
-    when: "{{ _stage == 'after' }}"
-  - command: rm -f apm.yml apm.lock.yaml
-    version: v0.13.0
-  - command: |
-      if [ ! -e .oxfmtrc.json ]; then
-        mise exec oxfmt -- oxfmt --migrate=prettier
-      fi
-    version: v0.16.0
-    when: "{{ _stage == 'before' }}"
-  - command: |
-      if [ -e .oxfmtrc.json ]; then
-        mv -b .oxfmtrc.json .copier-migration-oxfmt.json
-      fi
-    version: v0.16.0
-    when: "{{ _stage == 'before' }}"
-  - command: |
-      if [ -e .copier-migration-oxfmt.json ]; then
-        mv -b .copier-migration-oxfmt.json .oxfmtrc.json
-      fi
-    version: v0.16.0
-    when: "{{ _stage == 'after' }}"
-  - command: |
-      if [ -e mise.toml ]; then
-        mv -b mise.toml .copier-migration-mise.toml
-      fi
-    version: v0.24.0
-    when: "{{ _stage == 'before' }}"
-  - command: |
+      restore() {
+        if [ ! -e "$1" ] && [ ! -L "$1" ]; then return; fi
+        mkdir -p "$(dirname "$2")"
+        if [ ! -e "$2" ] && [ ! -L "$2" ]; then
+          mv "$1" "$2"
+        elif cmp -s "$1" "$2"; then
+          rm -f "$1"
+        else
+          if command -v git >/dev/null 2>&1 && [ ! -L "$1" ] && [ ! -L "$2" ] && ! grep -q '^<<<<<<< ' "$2"; then
+            empty=$(mktemp)
+            merged=$(mktemp)
+            status=0
+            git merge-file -p --no-diff3 --diff-algorithm=histogram \
+              -L migrated -L base -L incoming \
+              "$1" "$empty" "$2" > "$merged" || status=$?
+            rm -f "$empty"
+            if [ "$status" -le 127 ]; then
+              mv "$merged" "$2"
+              rm -f "$1"
+              return
+            fi
+            rm -f "$merged"
+          fi
+          bak="$2.bak"
+          i=1
+          while [ -e "$bak" ] || [ -L "$bak" ]; do
+            bak="$2.bak.$i"
+            i=$((i + 1))
+          done
+          mv "$1" "$bak"
+        fi
+      }
+      restore .copier-migration-cliff.toml .config/cliff.toml
+      restore .copier-migration-cspell.json .config/cspell.json
+      restore .copier-migration-hk.pkl .config/hk.pkl
+      restore .copier-migration-rumdl.toml .config/rumdl.toml
+      restore .copier-migration-ryl.toml .config/ryl.toml
+      restore .copier-migration-typos.toml .typos.toml
+      restore .copier-migration-jscpd.json .config/jscpd.json
       if [ -e .copier-migration-mise.toml ]; then
-        mkdir -p .config/mise
-        mv -b .copier-migration-mise.toml .config/mise/config.toml
-        rm -fr .mise/locks
+        restore .copier-migration-mise.toml .config/mise/config.toml
+        rm -rf .mise/locks
         rm -f mise.lock
       fi
-    version: v0.24.0
+      if [ -d .copier-migration-capabilities ]; then
+        find .copier-migration-capabilities \( -type f -o -type l \) | while IFS= read -r src; do
+          restore "$src" ".config/capa/${src#.copier-migration-capabilities/}"
+        done
+        rm -rf .copier-migration-capabilities
+      fi
+      restore .copier-migration-capabilities.yaml .config/capa/config.yaml
+      restore .copier-migration-capa-config.yaml .config/capa/config.yaml
+      rm -f .github/workflows/cocogitto.yml .github/workflows/treefmt.yml apm.yml apm.lock.yaml .treefmt.toml .config/treefmt.toml
     when: "{{ _stage == 'after' }}"
 _min_copier_version: 9.3.0
 _subdirectory: template
 _tasks:
   - command: command -v mise > /dev/null 2>&1 && echo "✓ mise is installed" || echo "✗ mise not found! Please install from here - https://mise.jdx.dev/"
     when: "{{ _copier_operation == 'copy' }}"
-  - command: uvx --from lic-cli lic
+  - command: mise exec pypi:lic-cli -- lic
     when: "{{ _copier_operation == 'copy' }}"
   - command: mise generate install-script --localize --write
     when: "{{ ci != 'github' }}"

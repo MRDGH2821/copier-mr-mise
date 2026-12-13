@@ -1,6 +1,6 @@
 version: 1
 generator: capa@2.5.0
-generatedAt: '2026-12-11T07:07:35.022Z'
+generatedAt: '2026-12-13T11:05:39.974Z'
 skills:
   - id: atomic-commits
     source: github
@@ -99,7 +99,7 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 7373269f6038186f4b18629b355c21b2083854b7
+    resolvedRef: 14729074de4e7eafd5870cf1ba9684e8343dac63
     resolvedVersion: null
     manifestName: paad
     manifestVersion: 2.1.0
@@ -110,8 +110,8 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 7801d061243d7b753bad0e0b3c057cd250b11755
-    resolvedVersion: v5.3.3
+    resolvedRef: 4b36f09c2754e7663f93afe1ee8b79b684e59356
+    resolvedVersion: v5.4.0
     manifestName: ponytail
-    manifestVersion: 5.3.3
+    manifestVersion: 5.4.0
 hooks: []

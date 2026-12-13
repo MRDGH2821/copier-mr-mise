@@ -1,24 +1,14 @@
 import { expect, test } from "bun:test";
-import { cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
+
+import { stageTemplate } from "./copier-helpers";
 
 test("renders Typst tools and hooks only when enabled", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-typst-"));
-  const source = join(root, "source");
   try {
-    await mkdir(source);
-    await cp(
-      resolve(import.meta.dir, "../copier.yml"),
-      join(source, "copier.yml")
-    );
-    await cp(
-      resolve(import.meta.dir, "../template"),
-      join(source, "template"),
-      {
-        recursive: true
-      }
-    );
+    const source = await stageTemplate(root);
 
     for (const enabled of [false, true]) {
       const project = join(root, `typst-${enabled}`);

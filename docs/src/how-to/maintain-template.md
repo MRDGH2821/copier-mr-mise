@@ -20,12 +20,16 @@ In Zed, you can also run the **diff: active file with template** task to open th
 
 Validate Jinja syntax and conditional exclusions by rendering into temporary directories outside the repository:
 
+<!-- jscpd:ignore-start -->
+
 ```sh
 mise exec -- uvx --from copier copier copy --defaults --skip-tasks --vcs-ref=HEAD \
   --data project_name=TemplateCheck --data ci=github \
   --data use_ai=true --data use_taste_skill=true \
   . ../copier-template-check-github
 ```
+
+<!-- jscpd:ignore-end -->
 
 Repeat with the affected combinations of `ci`, `use_docs`, `use_python`, `use_rust`, `use_typst`, `use_ai`, `use_taste_skill`, and `use_orca`.
 

@@ -6,6 +6,8 @@ Pass `-d` (`--data`) on the Copier command. Each `use_*` question defaults to `f
 
 ## Language stacks
 
+<!-- rumdl-disable MD046 -->
+
 === "Python"
 
     Enable with `-d use_python=true`:
@@ -31,6 +33,8 @@ Pass `-d` (`--data`) on the Copier command. Each `use_*` question defaults to `f
 
     - Adds `.config/mise/conf.d/typst.toml` with `typst`, `tinymist`, and `typstyle`.
     - Adds an hk `typst` group: `typstyle`, and `tinymist` (it depends on `typstyle`).
+
+<!-- rumdl-enable MD046 -->
 
 ## Docs stack (`use_docs`)
 

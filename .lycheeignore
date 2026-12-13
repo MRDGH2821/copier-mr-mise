@@ -1,3 +1,5 @@
 ^https://(www\.)?reddit\.com.*$
+^https://codeberg\.org/git-pages/action@.*$
+^https://github\.com/actions/checkout@.*$
 ^https://github\.com/jdx/mise-action@.*$
 ^https://github\.com/oxsecurity/megalinter@.*$
