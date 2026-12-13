@@ -78,7 +78,24 @@ _migrations:
         mkdir -p "$(dirname "$2")"
         if [ ! -e "$2" ] && [ ! -L "$2" ]; then
           mv "$1" "$2"
-        elif ! cmp -s "$1" "$2"; then
+        elif cmp -s "$1" "$2"; then
+          rm -f "$1"
+        else
+          if command -v git >/dev/null 2>&1 && [ ! -L "$1" ] && [ ! -L "$2" ] && ! grep -q '^<<<<<<< ' "$2"; then
+            empty=$(mktemp)
+            merged=$(mktemp)
+            status=0
+            git merge-file -p --no-diff3 --diff-algorithm=histogram \
+              -L migrated -L base -L incoming \
+              "$1" "$empty" "$2" > "$merged" || status=$?
+            rm -f "$empty"
+            if [ "$status" -le 127 ]; then
+              mv "$merged" "$2"
+              rm -f "$1"
+              return
+            fi
+            rm -f "$merged"
+          fi
           bak="$2.bak"
           i=1
           while [ -e "$bak" ] || [ -L "$bak" ]; do
@@ -86,8 +103,6 @@ _migrations:
             i=$((i + 1))
           done
           mv "$1" "$bak"
-        else
-          rm -f "$1"
         fi
       }
       restore .copier-migration-cliff.toml .config/cliff.toml
@@ -117,7 +132,7 @@ _subdirectory: template
 _tasks:
   - command: command -v mise > /dev/null 2>&1 && echo "✓ mise is installed" || echo "✗ mise not found! Please install from here - https://mise.jdx.dev/"
     when: "{{ _copier_operation == 'copy' }}"
-  - command: uvx --from lic-cli lic
+  - command: mise exec pypi:lic-cli -- lic
     when: "{{ _copier_operation == 'copy' }}"
   - command: mise generate install-script --localize --write
     when: "{{ ci != 'github' }}"
