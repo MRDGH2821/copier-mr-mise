@@ -46,9 +46,13 @@ _migrations:
   - command: |
       set -e
       if [ -e .yamlfix.toml ]; then
-        mise exec aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamlfix --migrate-write
+        mise exec --no-deps aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamlfix --migrate-write
       elif [ -e .yamllint.yml ] || [ -e .yamllint.yaml ] || [ -e .yamllint ]; then
-        mise exec aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamllint --migrate-write
+        mise exec --no-deps aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamllint --migrate-write
+      fi
+      if [ -e .config/capa/config.toml ]; then
+        mv .config/capa/config.toml .copier-migration-capa-config.yaml
+        mise exec --no-deps yq -- yq -i -p toml -o yaml .copier-migration-capa-config.yaml
       fi
     when: "{{ _stage == 'before' }}"
   - command: |
@@ -63,7 +67,6 @@ _migrations:
       stage .jscpd.json .copier-migration-jscpd.json
       stage mise.toml .copier-migration-mise.toml
       stage capabilities.yaml .copier-migration-capabilities.yaml
-      stage .config/capa/config.toml .copier-migration-capa-config.toml
       if [ -d .config/capabilities ]; then
         mv .config/capabilities .copier-migration-capabilities
       fi
@@ -76,7 +79,13 @@ _migrations:
         if [ ! -e "$2" ] && [ ! -L "$2" ]; then
           mv "$1" "$2"
         elif ! cmp -s "$1" "$2"; then
-          mv "$1" "$2.bak"
+          bak="$2.bak"
+          i=1
+          while [ -e "$bak" ] || [ -L "$bak" ]; do
+            bak="$2.bak.$i"
+            i=$((i + 1))
+          done
+          mv "$1" "$bak"
         else
           rm -f "$1"
         fi
@@ -100,10 +109,7 @@ _migrations:
         rm -rf .copier-migration-capabilities
       fi
       restore .copier-migration-capabilities.yaml .config/capa/config.yaml
-      if [ -e .copier-migration-capa-config.toml ]; then
-        mkdir -p .config/capa
-        mv .copier-migration-capa-config.toml .config/capa/config.toml.bak
-      fi
+      restore .copier-migration-capa-config.yaml .config/capa/config.yaml
       rm -f .github/workflows/cocogitto.yml .github/workflows/treefmt.yml apm.yml apm.lock.yaml .treefmt.toml .config/treefmt.toml
     when: "{{ _stage == 'after' }}"
 _min_copier_version: 9.3.0
