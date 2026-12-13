@@ -39,6 +39,8 @@ Restart the agent session after the install so it loads the new skills.
 
 This repository is the Copier template, not a generated project. Its `.config/capa/config.yaml` points at local directories for these two skills:
 
+<!-- jscpd:ignore-start -->
+
 ```yaml
 - def:
     path: plugins/copier-mr-mise/skills/tag-message
@@ -49,6 +51,8 @@ This repository is the Copier template, not a generated project. Its `.config/ca
   id: prepare-release
   type: local
 ```
+
+<!-- jscpd:ignore-end -->
 
 `mise run ai-setup` is still `capa install --yes`. Here Capa reads those local paths. Do not copy this local layout into a generated project. A generated project uses the GitHub plugin in the previous section.
 

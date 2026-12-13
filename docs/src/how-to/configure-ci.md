@@ -103,6 +103,8 @@ To change `use_docs` on a project you already copied, follow [Enable or Toggle O
 
 === "Forgejo (`forgejo`)"
 
+    <!-- jscpd:ignore-start -->
+
     **Mise Check** (`.forgejo/workflows/mise-check.yml`)
 
     - Job `mise-check`, display name `Mise Check`.
@@ -126,6 +128,8 @@ To change `use_docs` on a project you already copied, follow [Enable or Toggle O
 
     - Jobs `preview` (`Preview Copier update`) and `issue` (`Open or refresh update issue`).
     - Setup is in [Check for Copier Template Updates](#check-for-copier-template-updates).
+
+    <!-- jscpd:ignore-end -->
 
 ## Publish the Docs Site
 
