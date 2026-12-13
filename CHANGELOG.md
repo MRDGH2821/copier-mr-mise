@@ -4,6 +4,57 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.35.1](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.35.0..v0.35.1) - 2026-12-13
+
+### Bug Fixes
+
+- **(copier)** add v0.35.1 Capa migration with POSIX backups - ([75c9db2](https://github.com/MRDGH2821/copier-mr-mise/commit/75c9db27b581fa23eac87147f7af66abac022592)) - MRDGH2821
+- **(copier)** update pre-v0.35.1 migrations to POSIX staging and backups - ([4510b24](https://github.com/MRDGH2821/copier-mr-mise/commit/4510b248937b0f3efd821d52312564d816146610)) - MRDGH2821
+- **(copier)** guard v0.10.0 ryl and v0.16.0 oxfmt migrations - ([e8dfbb8](https://github.com/MRDGH2821/copier-mr-mise/commit/e8dfbb813cada45d47cbb214cd362cd710f1034b)) - MRDGH2821
+- **(copier)** remove legacy treefmt config and workflow in migrations - ([ee12115](https://github.com/MRDGH2821/copier-mr-mise/commit/ee12115c5f2f29d30db4cf127278b8ef537213e3)) - MRDGH2821
+- **(copier)** convert Capa config.toml to YAML and avoid .bak overwrites - ([07d25dd](https://github.com/MRDGH2821/copier-mr-mise/commit/07d25dd0dc022a3baf2ab5a8c802fec169e17f02)) - MRDGH2821
+- **(copier)** merge differing migrated files inline with git merge-file - ([a10a0cd](https://github.com/MRDGH2821/copier-mr-mise/commit/a10a0cdcc5ecaed12f9430daec0fca609b6f62a1)) - MRDGH2821
+- **(megalinter)** ignore Forgejo action URLs in lychee - ([b6c74f0](https://github.com/MRDGH2821/copier-mr-mise/commit/b6c74f0a6a813f8486f23e015e807ab8453d9dc8)) - MRDGH2821
+
+### Documentation
+
+- **(copier)** document v0.35.1 migration and backup strategy - ([079780d](https://github.com/MRDGH2821/copier-mr-mise/commit/079780dc9966f5604ca12c6b4f9b0122b8cf594a)) - MRDGH2821
+- **(copier)** update migration docs and ADR for pre-v0.35.1 fixes - ([b30e968](https://github.com/MRDGH2821/copier-mr-mise/commit/b30e968e93056e80903f34917155835993e318c8)) - MRDGH2821
+- **(copier)** document v0.10.0 ryl and v0.16.0 oxfmt migration guards - ([fe4b7d0](https://github.com/MRDGH2821/copier-mr-mise/commit/fe4b7d0882779051b2e9af96367e5bacb9be9b31)) - MRDGH2821
+- **(copier)** update migration docs and ADR for unversioned migrations - ([db196f7](https://github.com/MRDGH2821/copier-mr-mise/commit/db196f78d65912fbf1d6a782ff453cb715f20a1b)) - MRDGH2821
+- **(copier)** update migration reference table for consolidated steps - ([fbec89a](https://github.com/MRDGH2821/copier-mr-mise/commit/fbec89a523f9fcc9ca17e409c5a06c32ec2753a2)) - MRDGH2821
+- **(copier)** update migration table for removed treefmt files - ([67ae436](https://github.com/MRDGH2821/copier-mr-mise/commit/67ae4364a2f7e2646221920f042e261c37864434)) - MRDGH2821
+- **(copier)** document yq TOML-to-YAML conversion and numbered .bak fallback - ([063513d](https://github.com/MRDGH2821/copier-mr-mise/commit/063513d5fa2926ed00de24dd01fb24dd46c08a42)) - MRDGH2821
+- **(copier)** document git merge-file migration strategy - ([607b4b9](https://github.com/MRDGH2821/copier-mr-mise/commit/607b4b9c02bc200943640ee0b9750880c9cbabdd)) - MRDGH2821
+- **(jscpd)** ignore intentional duplicate blocks in docs - ([c1737f5](https://github.com/MRDGH2821/copier-mr-mise/commit/c1737f53c09418d05ac2b98d74d0d66fcfc8a006)) - MRDGH2821
+- **(megalinter)** disable MD046 around Zensical tab blocks - ([5fcf63b](https://github.com/MRDGH2821/copier-mr-mise/commit/5fcf63b2aca22e1939b29ea6aaba033cde2cb3c4)) - MRDGH2821
+- fix broken branch and typos reference links - ([059bc00](https://github.com/MRDGH2821/copier-mr-mise/commit/059bc00ceefce96c9a601c4e1a3619f17936fe41)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #85 from MRDGH2821/chore/release-v0.35.0 - ([8dd7df5](https://github.com/MRDGH2821/copier-mr-mise/commit/8dd7df5ab0085f672ae8bc56e629c491426b1490)) - Mihir Rabade
+- update lockfiles - ([c63c5a8](https://github.com/MRDGH2821/copier-mr-mise/commit/c63c5a888f326b8440edefd4010690a8a0027577)) - MRDGH2821
+- merge pull request #89 from MRDGH2821/MRDGH2821/fix/merge-file-migrations - ([0beec39](https://github.com/MRDGH2821/copier-mr-mise/commit/0beec395995947750fa0522b6c47708bf313c8d0)) - Mihir Rabade
+
+### Refactoring
+
+- **(copier)** make migrations unversioned and drop oxfmt migration - ([ebd92bb](https://github.com/MRDGH2821/copier-mr-mise/commit/ebd92bbd30e4cdd54b747f9aa26649383b0a8a7b)) - MRDGH2821
+- **(copier)** consolidate file-move migrations into shared stage and restore steps - ([464d4bc](https://github.com/MRDGH2821/copier-mr-mise/commit/464d4bcea7f15020ecdc89ac57efd080574edb20)) - MRDGH2821
+
+### Tests
+
+- **(copier)** extract shared stageTemplate test helper - ([0002860](https://github.com/MRDGH2821/copier-mr-mise/commit/000286048ee233f4bf04049054675e3ed2e1f2e0)) - MRDGH2821
+
+### Build
+
+- **(mise)** update versions - ([e640f09](https://github.com/MRDGH2821/copier-mr-mise/commit/e640f09e9dcedfd62a4f96325751ea14d567937a)) - MRDGH2821
+
+### Ci
+
+- update refs - ([df0d60f](https://github.com/MRDGH2821/copier-mr-mise/commit/df0d60f98d71bf36b7575466b27ea30dc970a357)) - MRDGH2821
+
+---
+
 ## [0.35.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.34.0..v0.35.0) - 2026-12-11
 
 ### Bug Fixes
