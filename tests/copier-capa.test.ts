@@ -1,7 +1,9 @@
 import { expect, test } from "bun:test";
-import { cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
+
+import { stageTemplate } from "./copier-helpers";
 
 type CapaAgent = { id: string; path?: string; type: string };
 type CapaPlugin = { id: string; type: string; def?: { repo?: string } };
@@ -19,19 +21,6 @@ type CapaConfig = {
 };
 
 const providers = ["github", "gitlab", "forgejo"] as const;
-
-async function stageTemplate(root: string) {
-  const source = join(root, "source");
-  await mkdir(source);
-  await cp(
-    resolve(import.meta.dir, "../copier.yml"),
-    join(source, "copier.yml")
-  );
-  await cp(resolve(import.meta.dir, "../template"), join(source, "template"), {
-    recursive: true
-  });
-  return source;
-}
 
 function renderProject(source: string, project: string, data: string[]) {
   const args = [
