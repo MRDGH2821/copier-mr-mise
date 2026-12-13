@@ -54,7 +54,6 @@ _migrations:
   - command: |
       set -e
       stage() { if [ -e "$1" ]; then mv "$1" "$2"; fi; }
-      stage .github/workflows/treefmt.yml .copier-migration-treefmt.yml
       stage cliff.toml .copier-migration-cliff.toml
       stage .cspell.json .copier-migration-cspell.json
       stage hk.pkl .copier-migration-hk.pkl
@@ -62,7 +61,6 @@ _migrations:
       stage .ryl.toml .copier-migration-ryl.toml
       stage typos.toml .copier-migration-typos.toml
       stage .jscpd.json .copier-migration-jscpd.json
-      stage .treefmt.toml .copier-migration-treefmt.toml
       stage mise.toml .copier-migration-mise.toml
       stage capabilities.yaml .copier-migration-capabilities.yaml
       stage .config/capa/config.toml .copier-migration-capa-config.toml
@@ -83,7 +81,6 @@ _migrations:
           rm -f "$1"
         fi
       }
-      restore .copier-migration-treefmt.yml .github/workflows/mise-check.yml
       restore .copier-migration-cliff.toml .config/cliff.toml
       restore .copier-migration-cspell.json .config/cspell.json
       restore .copier-migration-hk.pkl .config/hk.pkl
@@ -91,7 +88,6 @@ _migrations:
       restore .copier-migration-ryl.toml .config/ryl.toml
       restore .copier-migration-typos.toml .typos.toml
       restore .copier-migration-jscpd.json .config/jscpd.json
-      restore .copier-migration-treefmt.toml .config/treefmt.toml
       if [ -e .copier-migration-mise.toml ]; then
         restore .copier-migration-mise.toml .config/mise/config.toml
         rm -rf .mise/locks
@@ -108,7 +104,7 @@ _migrations:
         mkdir -p .config/capa
         mv .copier-migration-capa-config.toml .config/capa/config.toml.bak
       fi
-      rm -f .github/workflows/cocogitto.yml apm.yml apm.lock.yaml
+      rm -f .github/workflows/cocogitto.yml .github/workflows/treefmt.yml apm.yml apm.lock.yaml .treefmt.toml .config/treefmt.toml
     when: "{{ _stage == 'after' }}"
 _min_copier_version: 9.3.0
 _subdirectory: template
