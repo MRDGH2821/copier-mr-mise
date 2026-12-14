@@ -90,6 +90,13 @@ _migrations:
               "$1" "$empty" "$2" > "$merged" || status=$?
             rm -f "$empty"
             if [ "$status" -le 127 ]; then
+              if [ "$status" -gt 0 ] && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+                ours_oid=$(git hash-object -w "$1")
+                theirs_oid=$(git hash-object -w "$2")
+                git rm --cached --quiet --ignore-unmatch -- "$2"
+                printf '100644 %s 2\t%s\n100644 %s 3\t%s\n' \
+                  "$ours_oid" "$2" "$theirs_oid" "$2" | git update-index --index-info
+              fi
               mv "$merged" "$2"
               rm -f "$1"
               return

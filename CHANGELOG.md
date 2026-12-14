@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.35.2](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.35.1..v0.35.2) - 2026-12-14
+
+### Bug Fixes
+
+- **(copier)** register unmerged git index stages on migration conflicts - ([aa68bca](https://github.com/MRDGH2821/copier-mr-mise/commit/aa68bca11edd10e0a7fdd7af4c0f8eb7a4f654b5)) - MRDGH2821
+
+### Documentation
+
+- **(copier)** document git index conflict stage registration - ([969bf9b](https://github.com/MRDGH2821/copier-mr-mise/commit/969bf9bab119c09dd042c42b47a93d3bd254dc15)) - MRDGH2821
+- **(megalinter)** pin historical zensical lockfile links to v0.35.0 - ([42b0837](https://github.com/MRDGH2821/copier-mr-mise/commit/42b08376b400883cee25d8582d0a618bb031ed70)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #90 from MRDGH2821/chore/release-v0.35.1 - ([a5e76e2](https://github.com/MRDGH2821/copier-mr-mise/commit/a5e76e2f66ab756a776c7546c0e75eeb50b3ad96)) - Mihir Rabade
+- merge pull request #91 from MRDGH2821/MRDGH2821/fix/research-lockfile-links - ([8a896b4](https://github.com/MRDGH2821/copier-mr-mise/commit/8a896b445ad4a93298f8474fafe172cb594283d4)) - Mihir Rabade
+
+---
+
 ## [0.35.1](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.35.0..v0.35.1) - 2026-12-13
 
 ### Bug Fixes
