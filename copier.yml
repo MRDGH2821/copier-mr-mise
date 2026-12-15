@@ -45,10 +45,11 @@ _exclude:
 _migrations:
   - command: |
       set -e
-      if [ -e .yamlfix.toml ]; then
-        mise exec --no-deps aqua:owenlamont/ryl@latest -- ryl --migrate-configs --migrate-from yamlfix --migrate-write --migrate-delete-old
-      elif [ -e .yamllint.yml ] || [ -e .yamllint.yaml ] || [ -e .yamllint ]; then
-        mise exec --no-deps aqua:owenlamont/ryl@latest -- ryl --migrate-configs --migrate-from yamllint --migrate-write --migrate-delete-old
+      if [ -e .yamlfix.toml ] || [ -e .yamllint.yml ] || [ -e .yamllint.yaml ] || [ -e .yamllint ]; then
+        mise exec --no-deps aqua:owenlamont/ryl@latest -- ryl --migrate-configs --migrate-stdout > .copier-migration-ryl-migrated.toml
+        if [ ! -s .copier-migration-ryl-migrated.toml ]; then
+          rm -f .copier-migration-ryl-migrated.toml
+        fi
       fi
       if [ -e .config/capa/config.toml ]; then
         mv .config/capa/config.toml .copier-migration-capa-config.yaml
@@ -117,6 +118,7 @@ _migrations:
       restore .copier-migration-hk.pkl .config/hk.pkl
       restore .copier-migration-rumdl.toml .config/rumdl.toml
       restore .copier-migration-ryl.toml .config/ryl.toml
+      restore .copier-migration-ryl-migrated.toml .config/ryl.toml
       restore .copier-migration-typos.toml .typos.toml
       restore .copier-migration-jscpd.json .config/jscpd.json
       if [ -e .copier-migration-mise.toml ]; then
@@ -132,7 +134,7 @@ _migrations:
       fi
       restore .copier-migration-capabilities.yaml .config/capa/config.yaml
       restore .copier-migration-capa-config.yaml .config/capa/config.yaml
-      rm -f .github/workflows/cocogitto.yml .github/workflows/treefmt.yml apm.yml apm.lock.yaml .treefmt.toml .config/treefmt.toml
+      rm -f .yamlfix.toml .yamllint.yml .yamllint.yaml .yamllint .github/workflows/cocogitto.yml .github/workflows/treefmt.yml apm.yml apm.lock.yaml .treefmt.toml .config/treefmt.toml
     when: "{{ _stage == 'after' }}"
 _min_copier_version: 9.3.0
 _subdirectory: template
