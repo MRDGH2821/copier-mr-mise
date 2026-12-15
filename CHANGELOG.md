@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.35.3](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.35.2..v0.35.3) - 2026-12-15
+
+### Bug Fixes
+
+- ensure latest version of ryl is run and old configs are deleted - ([1928912](https://github.com/MRDGH2821/copier-mr-mise/commit/1928912c210c45428aeae9e7bd1aa24439a1c857)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #93 from MRDGH2821/MRDGH2821/fix/index-migration-conflicts - ([2999748](https://github.com/MRDGH2821/copier-mr-mise/commit/2999748939816254f7acabcf57f0048e26f54067)) - Mihir Rabade
+
+---
+
 ## [0.35.2](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.35.1..v0.35.2) - 2026-12-14
 
 ### Bug Fixes

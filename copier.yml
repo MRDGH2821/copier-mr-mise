@@ -46,9 +46,9 @@ _migrations:
   - command: |
       set -e
       if [ -e .yamlfix.toml ]; then
-        mise exec --no-deps aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamlfix --migrate-write
+        mise exec --no-deps aqua:owenlamont/ryl@latest -- ryl --migrate-configs --migrate-from yamlfix --migrate-write --migrate-delete-old
       elif [ -e .yamllint.yml ] || [ -e .yamllint.yaml ] || [ -e .yamllint ]; then
-        mise exec --no-deps aqua:owenlamont/ryl -- ryl --migrate-configs --migrate-from yamllint --migrate-write
+        mise exec --no-deps aqua:owenlamont/ryl@latest -- ryl --migrate-configs --migrate-from yamllint --migrate-write --migrate-delete-old
       fi
       if [ -e .config/capa/config.toml ]; then
         mv .config/capa/config.toml .copier-migration-capa-config.yaml
