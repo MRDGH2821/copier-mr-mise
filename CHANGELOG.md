@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.35.4](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.35.3..v0.35.4) - 2026-12-15
+
+### Bug Fixes
+
+- **(copier)** use ryl --migrate-stdout without --migrate-from - ([76afe71](https://github.com/MRDGH2821/copier-mr-mise/commit/76afe7199cf06476ff2e66fe901a8ec3db5857fe)) - MRDGH2821
+
+### Documentation
+
+- **(copier)** document ryl --migrate-stdout migration flow - ([a6da595](https://github.com/MRDGH2821/copier-mr-mise/commit/a6da595fca06c29c2be904cf9c18b08d7bc67233)) - MRDGH2821
+
+---
+
 ## [0.35.3](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.35.2..v0.35.3) - 2026-12-15
 
 ### Bug Fixes
