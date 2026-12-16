@@ -4,6 +4,40 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.36.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.35.4..v0.36.0) - 2026-12-16
+
+### Features
+
+- **(hk)** add uv_lock step to python group in template - ([4e1635c](https://github.com/MRDGH2821/copier-mr-mise/commit/4e1635c1d713f93e5b535268b31fca9165ab714b)) - MRDGH2821
+- **(hk)** add hk-validate, ryl-markdown-format, and repo builtins - ([8a3b9ff](https://github.com/MRDGH2821/copier-mr-mise/commit/8a3b9ffcffbbe2e84090434e9a4feb62d73bba7d)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #95 from MRDGH2821/MRDGH2821/fix/ryl-migrate-existing-config - ([4439147](https://github.com/MRDGH2821/copier-mr-mise/commit/44391473d37b8fe6f7ae0e81ff6197daeed15fce)) - Mihir Rabade
+- merge pull request #92 from MRDGH2821/automation/mise-tool-updates - ([5dda39e](https://github.com/MRDGH2821/copier-mr-mise/commit/5dda39e9d022dc1ced96a4d0cbc326dc4e8ad2b6)) - Mihir Rabade
+- update capa lockfile - ([305f334](https://github.com/MRDGH2821/copier-mr-mise/commit/305f334ba80a307c7d4437fac84678b0fbc40aa8)) - MRDGH2821
+
+### Refactoring
+
+- **(hk)** import MrHkHooks via hk git module - ([b4d8ce6](https://github.com/MRDGH2821/copier-mr-mise/commit/b4d8ce615f0d9b9ddbeebcefcbf39b6d14b6849f)) - MRDGH2821
+
+### Style
+
+- format files - ([b74b118](https://github.com/MRDGH2821/copier-mr-mise/commit/b74b11836900c9707c843dfe52ba86e79585ef61)) - MRDGH2821
+
+### Tests
+
+- **(hk)** add unit test for bump-hk-template script - ([1c81c9e](https://github.com/MRDGH2821/copier-mr-mise/commit/1c81c9ebe9ba42703f519e85629e12c0a6e856fe)) - MRDGH2821
+
+### Build
+
+- **(mise)** update tool versions - ([c847416](https://github.com/MRDGH2821/copier-mr-mise/commit/c847416af458ac3a71185ed97b0ee69c36318b82)) - github-actions[bot]
+- **(mise)** update template - ([dbef879](https://github.com/MRDGH2821/copier-mr-mise/commit/dbef879c2cb092b0faeb9711682e38957b0e377a)) - MRDGH2821
+- **(mise)** allow updating capa to latest release - ([0756fcd](https://github.com/MRDGH2821/copier-mr-mise/commit/0756fcdc306d9d01d402cd93e35da8f1c9ab4e67)) - MRDGH2821
+- **(mise)** update tool versions - ([dde0eee](https://github.com/MRDGH2821/copier-mr-mise/commit/dde0eeec75599c4c658504812a86ee95aa716fa0)) - MRDGH2821
+
+---
+
 ## [0.35.4](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.35.3..v0.35.4) - 2026-12-15
 
 ### Bug Fixes
