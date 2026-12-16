@@ -618,135 +618,135 @@ url = "https://github.com/MRDGH2821/Sort-Markdown-Tables/releases/download/v0.6.
 url_api = "https://api.github.com/repos/MRDGH2821/Sort-Markdown-Tables/releases/assets/638572241"
 
 [[tools."github:infragate/capa"]]
-version = "2.5.0"
+version = "3.0.0"
 backend = "github:infragate/capa"
-specifiers = ["2.5.0"]
+specifiers = ["3.0.0"]
 
 [tools."github:infragate/capa"."platforms.linux-arm64"]
-checksum = "sha256:b29d1782ecf576707b3b26d86ec920f96bfbb294246e4f2e7ee10ca232b1ee8b"
+checksum = "sha256:f17b2b371087f4927558985836e1c2e724f345a6548c84936a52155d4e04f47f"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-aarch64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794496"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-aarch64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229462"
 
 [tools."github:infragate/capa"."platforms.linux-arm64-musl"]
-checksum = "sha256:b29d1782ecf576707b3b26d86ec920f96bfbb294246e4f2e7ee10ca232b1ee8b"
+checksum = "sha256:f17b2b371087f4927558985836e1c2e724f345a6548c84936a52155d4e04f47f"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-aarch64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794496"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-aarch64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229462"
 
 [tools."github:infragate/capa"."platforms.linux-x64"]
-checksum = "sha256:8dbf2db1b39505f42e71dc87ec4fa645dbb597ece152a86f8ca163cdd6c780a2"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794508"
+checksum = "sha256:0ab05bb8ab128aefb0ba02d76909b358d065316905089d8bec3b6c4f18e37ca7"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229453"
 
 [tools."github:infragate/capa"."platforms.linux-x64-baseline"]
-checksum = "sha256:8dbf2db1b39505f42e71dc87ec4fa645dbb597ece152a86f8ca163cdd6c780a2"
+checksum = "sha256:0ab05bb8ab128aefb0ba02d76909b358d065316905089d8bec3b6c4f18e37ca7"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794508"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229453"
 
 [tools."github:infragate/capa"."platforms.linux-x64-musl"]
-checksum = "sha256:8dbf2db1b39505f42e71dc87ec4fa645dbb597ece152a86f8ca163cdd6c780a2"
+checksum = "sha256:0ab05bb8ab128aefb0ba02d76909b358d065316905089d8bec3b6c4f18e37ca7"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794508"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229453"
 
 [tools."github:infragate/capa"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:8dbf2db1b39505f42e71dc87ec4fa645dbb597ece152a86f8ca163cdd6c780a2"
+checksum = "sha256:0ab05bb8ab128aefb0ba02d76909b358d065316905089d8bec3b6c4f18e37ca7"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794508"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229453"
 
 [tools."github:infragate/capa"."platforms.macos-arm64"]
-checksum = "sha256:8d2dcc98462ca86a5dc238c896532835baf6b75c5805246e3b2599ef6f92b6bf"
+checksum = "sha256:459ea2993b150ceb977073b2f0c47cae10f552fab3f1fb898e61f40f39d0c658"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-aarch64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794510"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-aarch64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229456"
 
 [tools."github:infragate/capa"."platforms.macos-x64"]
-checksum = "sha256:7a6f04c02227f64d981edddbf5b77d0b05cb35916150cf6f34921d9e8d864cda"
+checksum = "sha256:1bbaca1141fbe2f750688574b5bd9e7f43122f04350fdd27e70ded2d237718a3"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794500"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-x86_64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229449"
 
 [tools."github:infragate/capa"."platforms.macos-x64-baseline"]
-checksum = "sha256:7a6f04c02227f64d981edddbf5b77d0b05cb35916150cf6f34921d9e8d864cda"
+checksum = "sha256:1bbaca1141fbe2f750688574b5bd9e7f43122f04350fdd27e70ded2d237718a3"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794500"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-x86_64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229449"
 
 [tools."github:infragate/capa"."platforms.windows-x64"]
-checksum = "sha256:90513d1c7991e613d4051b60d34a7927c87e8f39babf02201878dd6745baccff"
+checksum = "sha256:e413b1661bfc48da3d9f6cb3a5ed3829d5b574a88e0c50dc1301a97bfeeb74cb"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-pc-windows-msvc.exe"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794502"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-x86_64-pc-windows-msvc.exe"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229451"
 
 [tools."github:infragate/capa"."platforms.windows-x64-baseline"]
-checksum = "sha256:90513d1c7991e613d4051b60d34a7927c87e8f39babf02201878dd6745baccff"
+checksum = "sha256:e413b1661bfc48da3d9f6cb3a5ed3829d5b574a88e0c50dc1301a97bfeeb74cb"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v2.5.0/capa-x86_64-pc-windows-msvc.exe"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/841794502"
+url = "https://github.com/infragate/capa/releases/download/v3.0.0/capa-x86_64-pc-windows-msvc.exe"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/888229451"
 
 [[tools.hk]]
-version = "2.16.0"
+version = "2.17.0"
 backend = "packslip:github.com/jdx/hk"
-specifiers = ["2.16.0"]
+specifiers = ["2.17.0"]
 unsupported_platforms = [
     "macos-x64",
     "macos-x64-baseline",
 ]
 
 [tools.hk."platforms.linux-arm64"]
-checksum = "sha256:9085cf9a8eaaf9b29044490c61f496042fda8d154520c738e169d98b1f04bdd1"
-url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:4047c05417dc301a932798982522f14f72a78cdc860eeb599b89bcf077c93e8a"
+url = "https://github.com/jdx/hk/releases/download/v2.17.0/hk-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-arm64-musl"]
-checksum = "sha256:70d743e389f82e235af8a82ce6713fd476df2cf1e87f3f9205e3766bc916e2c2"
-url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:e1281eb807a5669883f9e780df75946a5afa256eb57a9ad1dd14de8274648d8e"
+url = "https://github.com/jdx/hk/releases/download/v2.17.0/hk-aarch64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-x64"]
-checksum = "sha256:d6c0cc24138dadf16ac63f815316db3a7d596868f49b6ac11cde2f7c9add1a33"
-url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:4b26bcfcd51d96dbaa40ef0e879a3c2bb85afdc8a02a5d0557b16a81d1de6ea8"
+url = "https://github.com/jdx/hk/releases/download/v2.17.0/hk-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-x64-baseline"]
-checksum = "sha256:d6c0cc24138dadf16ac63f815316db3a7d596868f49b6ac11cde2f7c9add1a33"
-url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:4b26bcfcd51d96dbaa40ef0e879a3c2bb85afdc8a02a5d0557b16a81d1de6ea8"
+url = "https://github.com/jdx/hk/releases/download/v2.17.0/hk-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-x64-musl"]
-checksum = "sha256:07c6788856b0edac082560da781104e12352521b3d020e5cde52cf40306ccd43"
-url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:3a0d34071dc225bb2bc56dd830e7962e68d9e05478197e1f9675bd53cdb913d9"
+url = "https://github.com/jdx/hk/releases/download/v2.17.0/hk-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:07c6788856b0edac082560da781104e12352521b3d020e5cde52cf40306ccd43"
-url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:3a0d34071dc225bb2bc56dd830e7962e68d9e05478197e1f9675bd53cdb913d9"
+url = "https://github.com/jdx/hk/releases/download/v2.17.0/hk-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.macos-arm64"]
-checksum = "sha256:490bf2fe9746f50843066825d7b3e0d0cd66b7d9f84d3bcba74fb3d66e271aaf"
-url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:94db40b99a4d05aed3050790f97338401302f29f161f354aee1e79bcd4a3389a"
+url = "https://github.com/jdx/hk/releases/download/v2.17.0/hk-aarch64-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.windows-x64"]
-checksum = "sha256:5b2f5ec85f960d9c25ee066a54b18351fa92e46cb6ed46f4fad21d68caa10bd0"
-url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:9da1c6ba2225b7e8f0677cfcab94073a0d16cc5587e31a30e58340513636fda8"
+url = "https://github.com/jdx/hk/releases/download/v2.17.0/hk-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [tools.hk."platforms.windows-x64-baseline"]
-checksum = "sha256:5b2f5ec85f960d9c25ee066a54b18351fa92e46cb6ed46f4fad21d68caa10bd0"
-url = "https://github.com/jdx/hk/releases/download/v2.16.0/hk-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:9da1c6ba2225b7e8f0677cfcab94073a0d16cc5587e31a30e58340513636fda8"
+url = "https://github.com/jdx/hk/releases/download/v2.17.0/hk-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 

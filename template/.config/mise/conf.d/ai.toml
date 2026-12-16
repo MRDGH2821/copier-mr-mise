@@ -25,4 +25,4 @@ interactive = true
 run = [{ task = "ai-setup" }]
 
 [tools]
-"github:infragate/capa" = "2.5.0"
+"github:infragate/capa" = "3.0.0"
