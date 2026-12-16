@@ -49,7 +49,7 @@ run = ["bun install"]
 
 [tools]
 "aqua:google/keep-sorted" = "0.11.1"
-"aqua:owenlamont/ryl" = "0.30.0"
+"aqua:owenlamont/ryl" = "0.30.1"
 betterleaks = "1.10.1"
 bun = "1.4.5"
 cocogitto = "7.0.0"
@@ -67,4 +67,4 @@ rumdl = "0.4.2"
 tombi = "1.12.0"
 typos = "1.53.0"
 uv = "0.13.15"
-yq = "4.54.3"
+yq = "4.55.1"
