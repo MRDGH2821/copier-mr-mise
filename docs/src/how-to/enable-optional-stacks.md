@@ -14,7 +14,7 @@ Pass `-d` (`--data`) on the Copier command. Each `use_*` question defaults to `f
 
     - Adds `.config/mise/conf.d/python.toml`. That file pins `python`, `ruff`, `ty`, and `uv`, and it sets `deps.uv.auto = true`.
     - Adds `pyproject.toml`. On release, `cog bump` runs `uv version {{version}} --no-sync` when this stack is on.
-    - Adds an hk `python` group in `.config/hk.pkl`: `ruff-format`, `ruff` (it depends on `ruff-format`), and `ty`.
+    - Adds an hk `python` group in `.config/hk.pkl`: `ruff-format`, `ruff` (it depends on `ruff-format`), `ty`, and `uv_lock`.
 
 === "Rust"
 
