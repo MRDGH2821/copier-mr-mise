@@ -17,6 +17,7 @@ local sorting = new Group {
 
 local config_files = new Group {
   steps {
+    ["hk-validate"] = Builtins.hk_validate
     ["pkl"] = (Builtins.pkl) {
       check { command = "pkl eval --external-module-reader 'hk=hk read' {{files}} >/dev/null" }
     }
@@ -48,15 +49,22 @@ local markdown = new Group {
   steps {
     ["rumdl-format"] = Builtins.rumdl_format
     ["rumdl"] = (Builtins.rumdl) { depends = List("rumdl-format") }
-    ["ryl-markdown"] = Builtins.ryl_markdown
+    ["ryl-markdown-format"] = Builtins.ryl_markdown_format
+    ["ryl-markdown"] = (Builtins.ryl_markdown) { depends = List("ryl-markdown-format") }
     ["sort-markdown-tables"] = MrHkHooks.sort_markdown_tables
   }
 }
 
 local repository_checks = new Group {
   steps {
+    ["check-added-large-files"] = Builtins.check_added_large_files
+    ["check-case-conflict"] = Builtins.check_case_conflict
+    ["check-executables-have-shebangs"] = Builtins.check_executables_have_shebangs
     ["check-merge-conflict"] = Builtins.check_merge_conflict
+    ["check-portable-filenames"] = Builtins.check_portable_filenames
     ["check-shebang-scripts-are-executable"] = Builtins.check_shebang_scripts_are_executable
+    ["check-symlinks"] = Builtins.check_symlinks
+    ["destroyed-symlinks"] = Builtins.destroyed_symlinks
     ["check-placeholders"] = (MrHkHooks.check_placeholders) {
       exclude =
         MrHkHooks.check_placeholders.exclude

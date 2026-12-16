@@ -1,8 +1,8 @@
 [project]
 docs_dir = "docs/src"
 nav = [
-  { "Home" = "index.md" },
-  { "Tutorials" = [
+  { Home = "index.md" },
+  { Tutorials = [
     { "Create Your First Project" = "tutorials/first-project.md" },
     { "Use the Agent Plugin" = "tutorials/using-agent-plugin.md" }
   ] },
@@ -15,12 +15,12 @@ nav = [
     { "Bump a Release" = "how-to/bump-release.md" },
     { "Test and Sync Template Changes" = "how-to/maintain-template.md" }
   ] },
-  { "Reference" = [
+  { Reference = [
     { "Copier Options and Tasks" = "reference/copier-options.md" },
     { "Tools, Tasks, and Hooks" = "reference/tooling-and-tasks.md" },
     { "Repository Layout" = "reference/repository-layout.md" }
   ] },
-  { "Explanation" = [
+  { Explanation = [
     { "How the Template Works" = "explanation/architecture.md" },
     { "Design of Optional Stacks" = "explanation/optional-stacks.md" }
   ] }

@@ -2,9 +2,8 @@ amends "hk:/Config.pkl"
 
 import "hk:/Builtins.pkl"
 
-// The release pre-bump hook updates this pin; the package is
-// attached to each `v*` release by .github/workflows/pkl-package.yml.
-import "package://github.com/MRDGH2821/copier-mr-mise/releases/download/v0.35.4/mr-hk-hooks@0.35.4#/MrHkHooks.pkl"
+// The release pre-bump hook updates this tag pin.
+import "hk:/git/github.com/MRDGH2821/copier-mr-mise@v0.36.0/src/hk-hooks/MrHkHooks.pkl"
 
 {% raw %}
 local sorting = new Group {
@@ -20,6 +19,7 @@ local sorting = new Group {
 
 local config_files = new Group {
   steps {
+    ["hk-validate"] = Builtins.hk_validate
     ["pkl"] = (Builtins.pkl) {
       check { command = "pkl eval --external-module-reader 'hk=hk read' {{files}} >/dev/null" }
     }
@@ -37,6 +37,7 @@ local python = new Group {
     ["ruff"] = (Builtins.ruff) { depends = "ruff-format" }
     ["ruff-format"] = Builtins.ruff_format
     ["ty"] = Builtins.ty
+    ["uv_lock"] = Builtins.uv_lock
   }
 }
 {% endraw %}{% endif %}{% raw %}
@@ -82,7 +83,8 @@ local markdown = new Group {
   steps {
     ["rumdl-format"] = Builtins.rumdl_format
     ["rumdl"] = (Builtins.rumdl) { depends = List("rumdl-format") }
-    ["ryl-markdown"] = Builtins.ryl_markdown
+    ["ryl-markdown-format"] = Builtins.ryl_markdown_format
+    ["ryl-markdown"] = (Builtins.ryl_markdown) { depends = List("ryl-markdown-format") }
     ["sort-markdown-tables"] = MrHkHooks.sort_markdown_tables
 {% endraw %}{% if use_taste_skill %}{% raw %}
     ["design.md"] {
@@ -95,8 +97,14 @@ local markdown = new Group {
 
 local repository_checks = new Group {
   steps {
+    ["check-added-large-files"] = Builtins.check_added_large_files
+    ["check-case-conflict"] = Builtins.check_case_conflict
+    ["check-executables-have-shebangs"] = Builtins.check_executables_have_shebangs
     ["check-merge-conflict"] = Builtins.check_merge_conflict
+    ["check-portable-filenames"] = Builtins.check_portable_filenames
     ["check-shebang-scripts-are-executable"] = Builtins.check_shebang_scripts_are_executable
+    ["check-symlinks"] = Builtins.check_symlinks
+    ["destroyed-symlinks"] = Builtins.destroyed_symlinks
     ["check-placeholders"] = MrHkHooks.check_placeholders
     ["ls-lint"] = Builtins.ls_lint
   }

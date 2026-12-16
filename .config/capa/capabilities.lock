@@ -1,6 +1,6 @@
 version: 1
-generator: capa@2.5.0
-generatedAt: '2026-12-13T11:05:39.974Z'
+generator: capa@3.0.2
+generatedAt: '2026-12-16T20:20:51.101Z'
 skills:
   - id: atomic-commits
     source: github
@@ -16,16 +16,16 @@ skills:
     skillName: bootstrap
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 1e9baa45d78db4f7f6755ee651fb8abcadeece95
-    resolvedVersion: v2.5.0
+    resolvedRef: 86098e8e59818d3ffc92feddd0b4a0144833f8f6
+    resolvedVersion: v3.0.2
   - id: capabilities-manager
     source: github
     repo: infragate/capa
     skillName: capabilities-manager
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 1e9baa45d78db4f7f6755ee651fb8abcadeece95
-    resolvedVersion: v2.5.0
+    resolvedRef: 86098e8e59818d3ffc92feddd0b4a0144833f8f6
+    resolvedVersion: v3.0.2
   - id: docs-guard
     source: github
     repo: amelnagdy/guard-skills
@@ -40,7 +40,7 @@ skills:
     skillName: documentation-writer
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 661f6a79af554bc8dde726805b757a35b3a6224a
+    resolvedRef: 09282f29d6d8c7d54a4b503fb9aa02b606f49cf4
     resolvedVersion: null
   - id: gh
     source: github
@@ -56,7 +56,7 @@ skills:
     skillName: git-commit
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 661f6a79af554bc8dde726805b757a35b3a6224a
+    resolvedRef: 09282f29d6d8c7d54a4b503fb9aa02b606f49cf4
     resolvedVersion: null
 plugins:
   - id: caveman
@@ -99,7 +99,7 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 14729074de4e7eafd5870cf1ba9684e8343dac63
+    resolvedRef: 0b6915c5e42e393b9bea3937280e37f801f8ddc4
     resolvedVersion: null
     manifestName: paad
     manifestVersion: 2.1.0
