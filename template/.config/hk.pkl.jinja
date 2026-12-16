@@ -2,9 +2,8 @@ amends "hk:/Config.pkl"
 
 import "hk:/Builtins.pkl"
 
-// The release pre-bump hook updates this pin; the package is
-// attached to each `v*` release by .github/workflows/pkl-package.yml.
-import "package://github.com/MRDGH2821/copier-mr-mise/releases/download/v0.35.4/mr-hk-hooks@0.35.4#/MrHkHooks.pkl"
+// The release pre-bump hook updates this tag pin.
+import "hk:/git/github.com/MRDGH2821/copier-mr-mise@v0.35.4/src/hk-hooks/MrHkHooks.pkl"
 
 {% raw %}
 local sorting = new Group {
