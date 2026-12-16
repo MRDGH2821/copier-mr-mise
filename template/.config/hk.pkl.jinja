@@ -37,6 +37,7 @@ local python = new Group {
     ["ruff"] = (Builtins.ruff) { depends = "ruff-format" }
     ["ruff-format"] = Builtins.ruff_format
     ["ty"] = Builtins.ty
+    ["uv_lock"] = Builtins.uv_lock
   }
 }
 {% endraw %}{% endif %}{% raw %}
