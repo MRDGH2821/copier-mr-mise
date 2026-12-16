@@ -45,9 +45,9 @@ in Meld. You can start from either side. Meld shows the repository file on the
 left and the file from `template/` on the right. The task prefers the
 `.jinja` counterpart when both template files exist.
 
-The `mr-hk-hooks` package uses `hk:` imports and requires hk 2.15.0 or later.
+The `mr-hk-hooks` modules and generated `hk` configuration use `hk:/git/` imports and builtins that require hk 2.17.0 or later.
 For direct Pkl evaluation, register the `hk read` external module reader.
-Generated projects must keep using the matching hk schema and package release.
+Generated projects must keep using a matching hk release and tagged `copier-mr-mise` ref.
 
 ## License
 
