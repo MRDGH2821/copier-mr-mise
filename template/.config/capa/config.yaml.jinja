@@ -145,3 +145,13 @@ skills:
     id: docs-guard
     type: github
     {% endif %}
+    {% if q007_build_cli %}
+  - def:
+      repo: pproenca/dot-skills::skills/.experimental/cli-for-agents
+    id: cli-for-agents
+    type: github
+  - def:
+      repo: pproenca/dot-skills::skills/.experimental/unix-cli
+    id: unix-cli
+    type: github
+    {% endif %}
