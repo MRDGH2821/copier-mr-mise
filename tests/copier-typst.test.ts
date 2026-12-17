@@ -21,9 +21,9 @@ test("renders Typst tools and hooks only when enabled", async () => {
         "--defaults",
         "--skip-tasks",
         "--data",
-        "project_name=TypstCheck",
+        "q000_project_name=TypstCheck",
         "--data",
-        `use_typst=${enabled}`,
+        `q001_use_typst=${enabled}`,
         source,
         project
       ]);
