@@ -18,11 +18,12 @@ mise exec copier -- copier copy gh:MRDGH2821/copier-mr-mise my-project
 
 Copier asks these questions, in this order:
 
-1. `ci`: your CI provider (`github`, `gitlab`, or `forgejo`). The default is `github`.
-2. `project_name`: the display name. It must start with a letter. It can contain letters, digits, spaces, dots, hyphens, or underscores.
-3. `use_ai`, `use_docs`, `use_orca`, `use_python`, and `use_rust`. Each default is `false`.
-4. `use_taste_skill`, only when `use_ai` is `true`. The default is `false`.
-5. `use_typst`. The default is `false`.
+1. `q000_ci`: your CI provider (`github`, `gitlab`, or `forgejo`). The default is `github`.
+2. `q000_project_name`: the display name. It must start with a letter. It can contain letters, digits, spaces, dots, hyphens, or underscores.
+3. `q001_use_docs` and `q001_use_typst`. Each default is `false`.
+4. `q005_use_python` and `q005_use_rust`. Each default is `false`.
+5. `q010_use_ai` and `q010_use_orca`. Each default is `false`.
+6. `q010_use_taste_skill`, only when `q010_use_ai` is `true`. The default is `false`.
 
 On a copy, Copier then runs these tasks:
 
@@ -53,7 +54,7 @@ These files use the same marker:
 | File            | Field                                                    |
 | :-------------- | :------------------------------------------------------- |
 | `cog.toml`      | `remote` under `[changelog]` (for example, `github.com`) |
-| `zensical.toml` | `site_url`, only when `use_docs` is `true`               |
+| `zensical.toml` | `site_url`, only when `q001_use_docs` is `true`          |
 
 If the step fails, replace the reported marker and run `hk check --all` again.
 

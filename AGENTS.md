@@ -223,7 +223,7 @@ Keep shared policies in `template/.config/capa/rules/`; the root Capa configurat
 
 **Jinja templates** (do not break Copier syntax): `template/.config/capa/config.toml.jinja`, `template/.config/hk.pkl.jinja`, `template/.v8rignore.jinja`, `template/Cargo.toml.jinja`, `template/README.md.jinja`, `template/cog.toml.jinja`, `template/package.json.jinja`, `template/pyproject.toml.jinja`, `template/{{_copier_conf.answers_file}}.jinja`.
 
-**Copier answers** (`copier.yml`): `project_name`, `ci` (`github`, `gitlab`, or `forgejo`), `use_ai`, and `use_taste_skill` (available only when `use_ai` is enabled). Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and skills from `.config/capa/config.toml`.
+**Copier answers** (`copier.yml`): `q000_project_name`, `q000_ci` (`github`, `gitlab`, or `forgejo`), `q010_use_ai`, and `q010_use_taste_skill` (available only when `q010_use_ai` is enabled). Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and skills from `.config/capa/config.toml`.
 
 **Template syntax errors:**
 

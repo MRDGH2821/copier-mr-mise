@@ -16,7 +16,7 @@ _Avoid_: docs folder (ambiguous with non-site content under `docs/`)
 The optional Copier bundle for a Docs site: mise Zensical pin, `zensical.toml`, Docs source, and platform docs workflows.
 _Avoid_: Documentation feature, zensical option
 
-**use_docs**:
+**q001_use_docs**:
 Copier boolean that includes or excludes the Docs stack in a generated project.
 _Avoid_: enable_docs, with_docs
 

@@ -15,7 +15,7 @@ A repository generated from `copier-mr-mise` is a small set of layers. Each laye
 
 `mise` decides which tool versions a project uses. It reads `.config/mise/config.toml` and the modular fragments under `.config/mise/conf.d/`, and pins the exact version of every CLI and runtime (`python`, `rust`, `bun`, and the linters and formatters). Each Copier option adds or removes the fragments that supply its tools.
 
-`mise` also runs tasks, such as `mise run check`, `mise run format` (`fmt`), and, when `use_docs` is enabled, `mise run docs`. A `postinstall` hook runs `hk install --mise`, so installing tools with `mise install` also wires up the Git hooks.
+`mise` also runs tasks, such as `mise run check`, `mise run format` (`fmt`), and, when `q001_use_docs` is enabled, `mise run docs`. A `postinstall` hook runs `hk install --mise`, so installing tools with `mise install` also wires up the Git hooks.
 
 `mise` resolves and installs versions; it does not run the checks itself. `hk` does.
 

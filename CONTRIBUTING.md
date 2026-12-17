@@ -90,18 +90,18 @@ repository for the generated output:
 
 ```sh
 mise exec -- uvx --from copier copier copy --defaults --skip-tasks --vcs-ref=HEAD \
-  --data project_name=TemplateCheck --data ci=github \
-  --data use_ai=true --data use_taste_skill=true \
+  --data q000_project_name=TemplateCheck --data ci=github \
+  --data q010_use_ai=true --data q010_use_taste_skill=true \
   . ../copier-template-check-github
 
 mise exec -- uvx --from copier copier copy --defaults --skip-tasks --vcs-ref=HEAD \
-  --data project_name=TemplateCheck --data ci=gitlab \
-  --data use_ai=false \
+  --data q000_project_name=TemplateCheck --data ci=gitlab \
+  --data q010_use_ai=false \
   . ../copier-template-check-gitlab
 
 mise exec -- uvx --from copier copier copy --defaults --skip-tasks --vcs-ref=HEAD \
-  --data project_name=TemplateCheck --data ci=forgejo \
-  --data use_ai=true --data use_taste_skill=false \
+  --data q000_project_name=TemplateCheck --data ci=forgejo \
+  --data q010_use_ai=true --data q010_use_taste_skill=false \
   . ../copier-template-check-forgejo
 ```
 
@@ -111,10 +111,10 @@ mise exec -- uvx --from copier copier copy --defaults --skip-tasks --vcs-ref=HEA
 These commands check rendering. They do not test post-copy commands or migrations.
 
 Inspect the generated content and selected CI files.
-When `use_ai` is false, verify AI files are omitted. When it is true, check that
+When `q010_use_ai` is false, verify AI files are omitted. When it is true, check that
 `AGENTS.md`, `.config/capa/config.yaml`, and the optional taste skill render as
 selected.
-Repeat with other affected combinations of `ci`, `use_ai`, and `use_taste_skill`.
+Repeat with other affected combinations of `q000_ci`, `q010_use_ai`, and `q010_use_taste_skill`.
 
 If a change affects post-copy commands, test them in a disposable project.
 If it affects update behavior or migrations, test `copier update` from the relevant
