@@ -6,6 +6,9 @@ _envops:
 _exclude:
   # keep-sorted start
   - "*.py[co]"
+  - "{% if not (q007_build_cli and q005_use_rust) %}.github/workflows/cargo-dist-release.yml{% endif %}"
+  - "{% if not (q007_build_cli and q005_use_rust) %}.github/workflows/cargo-tests.yml{% endif %}"
+  - "{% if not (q007_build_cli and q005_use_rust) %}dist-workspace.toml{% endif %}"
   - "{% if not q001_use_docs %}.config/mise/conf.d/zensical-docs.toml{% endif %}"
   - "{% if not q001_use_docs %}.forgejo/workflows/docs.yml{% endif %}"
   - "{% if not q001_use_docs %}.github/workflows/docs.yml{% endif %}"
@@ -17,6 +20,7 @@ _exclude:
   - "{% if not q005_use_python %}pyproject.toml{% endif %}"
   - "{% if not q005_use_rust %}.config/mise/conf.d/rust.toml{% endif %}"
   - "{% if not q005_use_rust %}Cargo.toml{% endif %}"
+  - "{% if not q007_build_cli %}.github/workflows/packslip.yml{% endif %}"
   - "{% if not q010_use_ai %}.config/capa{% endif %}"
   - "{% if not q010_use_ai %}.config/mise/conf.d/ai.toml{% endif %}"
   - "{% if not q010_use_ai %}AGENTS.md{% endif %}"
@@ -173,6 +177,11 @@ q005_use_rust:
   default: false
   help: Include Rust and Cargo checks for this project?
   type: bool
+q007_build_cli:
+  default: false
+  help: Do you want to build a CLI for this project?
+  type: bool
+  when: "{{ q005_use_rust }}"
 q010_use_ai:
   default: false
   help: Include Capa-managed agent instructions and skills?
