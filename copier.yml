@@ -1,45 +1,4 @@
 ---
-000-ci:
-  choices:
-    Forgejo CI: forgejo
-    GitHub CI: github
-    GitLab CI: gitlab
-  default: github
-  help: What Continuous Integration service do you want to use?
-  type: str
-000-project_name:
-  help: Enter the name of your project.
-  type: str
-  validator: "{% if not project_name %} project_name must not be empty. {% elif not (project_name | regex_search('^[a-zA-Z][a-zA-Z0-9 ._-]*$')) %} project_name must start with a letter and contain only letters, digits, spaces, dots, hyphens, or underscores. {% endif %}"
-001-use_docs:
-  default: false
-  help: Include a Zensical Docs site (mise pin, scaffold, and Pages workflows)?
-  type: bool
-001-use_typst:
-  default: false
-  help: Include Typst, Tinymist, and Typstyle for this project?
-  type: bool
-005-use_python:
-  default: false
-  help: Include Python and Ruff for this project?
-  type: bool
-005-use_rust:
-  default: false
-  help: Include Rust and Cargo checks for this project?
-  type: bool
-010-use_ai:
-  default: false
-  help: Include Capa-managed agent instructions and skills?
-  type: bool
-010-use_orca:
-  default: false
-  help: Do you use Orca for this project?
-  type: bool
-010-use_taste_skill:
-  default: false
-  help: Use taste-skill?
-  type: bool
-  when: "{{ use_ai }}"
 _envops:
   keep_trailing_newline: true
   lstrip_blocks: true
@@ -47,33 +6,33 @@ _envops:
 _exclude:
   # keep-sorted start
   - "*.py[co]"
-  - "{% if ci != 'forgejo' %}.config/mise/conf.d/forgejo.toml{% endif %}"
-  - "{% if ci != 'forgejo' %}.forgejo{% endif %}"
-  - "{% if ci != 'forgejo' %}.lycheeignore{% endif %}"
-  - "{% if ci != 'github' %}.config/mise/conf.d/github.toml{% endif %}"
-  - "{% if ci != 'github' %}.github{% endif %}"
-  - "{% if ci != 'gitlab' %}.config/mise/conf.d/gitlab.toml{% endif %}"
-  - "{% if ci != 'gitlab' %}.gitlab-ci.yml{% endif %}"
-  - "{% if ci != 'gitlab' %}.gitlab{% endif %}"
-  - "{% if not use_ai %}.config/capa{% endif %}"
-  - "{% if not use_ai %}.config/mise/conf.d/ai.toml{% endif %}"
-  - "{% if not use_ai %}AGENTS.md{% endif %}"
-  - "{% if not use_ai %}CLAUDE.md{% endif %}"
-  - "{% if not use_docs %}.config/mise/conf.d/zensical-docs.toml{% endif %}"
-  - "{% if not use_docs %}.forgejo/workflows/docs.yml{% endif %}"
-  - "{% if not use_docs %}.github/workflows/docs.yml{% endif %}"
-  - "{% if not use_docs %}.gitlab/workflows/docs.yml{% endif %}"
-  - "{% if not use_docs %}docs/src{% endif %}"
-  - "{% if not use_docs %}zensical.toml{% endif %}"
-  - "{% if not use_orca %}.worktreeinclude{% endif %}"
-  - "{% if not use_orca %}orca.yaml{% endif %}"
-  - "{% if not use_python %}.config/mise/conf.d/python.toml{% endif %}"
-  - "{% if not use_python %}pyproject.toml{% endif %}"
-  - "{% if not use_rust %}.config/mise/conf.d/rust.toml{% endif %}"
-  - "{% if not use_rust %}Cargo.toml{% endif %}"
-  - "{% if not use_taste_skill %}.config/capa/instructions/ui-design.md{% endif %}"
-  - "{% if not use_taste_skill %}.config/mise/conf.d/ui-design.toml{% endif %}"
-  - "{% if not use_typst %}.config/mise/conf.d/typst.toml{% endif %}"
+  - "{% if not q001_use_docs %}.config/mise/conf.d/zensical-docs.toml{% endif %}"
+  - "{% if not q001_use_docs %}.forgejo/workflows/docs.yml{% endif %}"
+  - "{% if not q001_use_docs %}.github/workflows/docs.yml{% endif %}"
+  - "{% if not q001_use_docs %}.gitlab/workflows/docs.yml{% endif %}"
+  - "{% if not q001_use_docs %}docs/src{% endif %}"
+  - "{% if not q001_use_docs %}zensical.toml{% endif %}"
+  - "{% if not q001_use_typst %}.config/mise/conf.d/typst.toml{% endif %}"
+  - "{% if not q005_use_python %}.config/mise/conf.d/python.toml{% endif %}"
+  - "{% if not q005_use_python %}pyproject.toml{% endif %}"
+  - "{% if not q005_use_rust %}.config/mise/conf.d/rust.toml{% endif %}"
+  - "{% if not q005_use_rust %}Cargo.toml{% endif %}"
+  - "{% if not q010_use_ai %}.config/capa{% endif %}"
+  - "{% if not q010_use_ai %}.config/mise/conf.d/ai.toml{% endif %}"
+  - "{% if not q010_use_ai %}AGENTS.md{% endif %}"
+  - "{% if not q010_use_ai %}CLAUDE.md{% endif %}"
+  - "{% if not q010_use_orca %}.worktreeinclude{% endif %}"
+  - "{% if not q010_use_orca %}orca.yaml{% endif %}"
+  - "{% if not q010_use_taste_skill %}.config/capa/instructions/ui-design.md{% endif %}"
+  - "{% if not q010_use_taste_skill %}.config/mise/conf.d/ui-design.toml{% endif %}"
+  - "{% if q000_ci != 'forgejo' %}.config/mise/conf.d/forgejo.toml{% endif %}"
+  - "{% if q000_ci != 'forgejo' %}.forgejo{% endif %}"
+  - "{% if q000_ci != 'forgejo' %}.lycheeignore{% endif %}"
+  - "{% if q000_ci != 'github' %}.config/mise/conf.d/github.toml{% endif %}"
+  - "{% if q000_ci != 'github' %}.github{% endif %}"
+  - "{% if q000_ci != 'gitlab' %}.config/mise/conf.d/gitlab.toml{% endif %}"
+  - "{% if q000_ci != 'gitlab' %}.gitlab-ci.yml{% endif %}"
+  - "{% if q000_ci != 'gitlab' %}.gitlab{% endif %}"
   - .DS_Store
   - .git
   - .svn
@@ -185,4 +144,45 @@ _tasks:
   - command: mise exec pypi:lic-cli -- lic
     when: "{{ _copier_operation == 'copy' }}"
   - command: mise generate install-script --localize --write
-    when: "{{ ci != 'github' }}"
+    when: "{{ q000_ci != 'github' }}"
+q000_ci:
+  choices:
+    Forgejo CI: forgejo
+    GitHub CI: github
+    GitLab CI: gitlab
+  default: github
+  help: What Continuous Integration service do you want to use?
+  type: str
+q000_project_name:
+  help: Enter the name of your project.
+  type: str
+  validator: "{% if not q000_project_name %} project_name must not be empty. {% elif not (q000_project_name | regex_search('^[a-zA-Z][a-zA-Z0-9 ._-]*$')) %} project_name must start with a letter and contain only letters, digits, spaces, dots, hyphens, or underscores. {% endif %}"
+q001_use_docs:
+  default: false
+  help: Include a Zensical Docs site (mise pin, scaffold, and Pages workflows)?
+  type: bool
+q001_use_typst:
+  default: false
+  help: Include Typst, Tinymist, and Typstyle for this project?
+  type: bool
+q005_use_python:
+  default: false
+  help: Include Python and Ruff for this project?
+  type: bool
+q005_use_rust:
+  default: false
+  help: Include Rust and Cargo checks for this project?
+  type: bool
+q010_use_ai:
+  default: false
+  help: Include Capa-managed agent instructions and skills?
+  type: bool
+q010_use_orca:
+  default: false
+  help: Do you use Orca for this project?
+  type: bool
+q010_use_taste_skill:
+  default: false
+  help: Use taste-skill?
+  type: bool
+  when: "{{ q010_use_ai }}"

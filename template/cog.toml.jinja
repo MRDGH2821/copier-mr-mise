@@ -13,9 +13,9 @@ pre = "alpha.*"
 pre_bump_hooks = [
   "echo 'bumping from {{latest_tag|0.0.0}} to {{version_tag|0.0.1}}'",
   "bun pm version {{version}} --no-git-tag-version",
-{% endraw %}{% if use_rust %}{% raw %}
+{% endraw %}{% if q005_use_rust %}{% raw %}
   "cargo set-version {{version}}",
-{% endraw %}{% endif %}{% if use_python %}{% raw %}
+{% endraw %}{% endif %}{% if q005_use_python %}{% raw %}
   "uv version {{version}} --no-sync",
 {% endraw %}{% endif %}{% raw %}
   "bunx git-cliff -o CHANGELOG.md --tag {{version_tag}}",
@@ -49,5 +49,5 @@ owner = "MRDGH2821"
 path = "CHANGELOG.md"
 remote = "__FILL_ME_IN__"
 {% endraw %}
-repository = "{{ project_name | lower | replace(' ', '-') }}"
+repository = "{{ q000_project_name | lower | replace(' ', '-') }}"
 template = "remote"

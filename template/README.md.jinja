@@ -1,4 +1,4 @@
-# {{ project_name }}
+# {{ q000_project_name }}
 
 [![Copier](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/copier-org/copier/refs/heads/master/img/badge/black-badge.json)](https://github.com/copier-org/copier)
 
@@ -6,7 +6,7 @@
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, checks, and the contribution workflow.
 
-{% if ci == 'gitlab' %}
+{% if q000_ci == 'gitlab' %}
 ## GitLab scheduled Copier check
 
 GitLab schedules are configured in project settings, not in `.gitlab-ci.yml`.
@@ -21,7 +21,7 @@ GitLab schedules are configured in project settings, not in `.gitlab-ci.yml`.
 
 If this project is a tool, CLI, or library that reads its own configuration,
 support resolving it from a project-level `.config/` directory
-(e.g. `.config/{{ project_name | lower | replace(' ', '-') }}.toml`) alongside
+(e.g. `.config/{{ q000_project_name | lower | replace(' ', '-') }}.toml`) alongside
 any other locations you accept. It keeps consumers' repo roots tidy and follows
 an emerging cross-ecosystem convention:
 
