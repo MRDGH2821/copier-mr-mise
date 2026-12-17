@@ -1,4 +1,5 @@
 [tools]
+cargo-dist = "0.34.0"
 "cargo:cargo-edit" = "0.13.14"
-mr-boxington = "2.1.0"
+mr-boxington = "2.2.0"
 rust = { components = ["clippy", "rustfmt"], mr_boxington = true, version = "1.100.1" }
