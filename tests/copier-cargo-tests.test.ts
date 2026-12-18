@@ -3,26 +3,13 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { envWithoutGit, stageTemplate } from "./copier-helpers";
+import { renderCopierProject, stageTemplate } from "./copier-helpers";
 
 function renderProject(source: string, project: string, data: string[]) {
-  const args = [
-    "uvx",
-    "--from",
-    "copier",
-    "copier",
-    "copy",
-    "--defaults",
-    "--skip-tasks",
-    "--data",
-    "q000_project_name=CargoTestsCheck"
-  ];
-  for (const item of data) {
-    args.push("--data", item);
-  }
-  args.push(source, project);
-  const result = Bun.spawnSync(args, { env: envWithoutGit() });
-  expect(result.exitCode, result.stderr.toString()).toBe(0);
+  renderCopierProject(source, project, [
+    "q000_project_name=CargoTestsCheck",
+    ...data
+  ]);
 }
 
 test("Cargo Multiplatform Test is present with its display name only when CLI is on", async () => {

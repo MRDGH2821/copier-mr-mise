@@ -1,3 +1,4 @@
+import { expect } from "bun:test";
 import { cp, mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
@@ -26,4 +27,26 @@ export async function stageTemplate(root: string) {
     recursive: true
   });
   return source;
+}
+
+export function renderCopierProject(
+  source: string,
+  project: string,
+  answers: string[]
+) {
+  const args = [
+    "uvx",
+    "--from",
+    "copier",
+    "copier",
+    "copy",
+    "--defaults",
+    "--skip-tasks"
+  ];
+  for (const answer of answers) {
+    args.push("--data", answer);
+  }
+  args.push(source, project);
+  const result = Bun.spawnSync(args, { env: envWithoutGit() });
+  expect(result.exitCode, result.stderr.toString()).toBe(0);
 }
