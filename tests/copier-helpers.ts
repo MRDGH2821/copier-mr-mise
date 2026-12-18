@@ -35,9 +35,10 @@ export function renderCopierProject(
   answers: string[]
 ) {
   const args = [
-    "uvx",
-    "--from",
-    "copier",
+    "mise",
+    "exec",
+    "copier@latest",
+    "--",
     "copier",
     "copy",
     "--defaults",
