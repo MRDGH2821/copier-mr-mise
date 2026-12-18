@@ -136,7 +136,11 @@ _migrations:
         done
         rm -rf .copier-migration-capabilities
       fi
-      mise exec aqua:owenlamont/ryl -- ryl format .copier-migration-capabilities.yaml .copier-migration-capa-config.yaml
+      for _copier_migration_yaml in .copier-migration-capabilities.yaml .copier-migration-capa-config.yaml; do
+        if [ -e "$_copier_migration_yaml" ]; then
+          mise exec aqua:owenlamont/ryl -- ryl format "$_copier_migration_yaml"
+        fi
+      done
       restore .copier-migration-capabilities.yaml .config/capa/config.yaml
       restore .copier-migration-capa-config.yaml .config/capa/config.yaml
       rm -f .yamlfix.toml .yamllint.yml .yamllint.yaml .yamllint .github/workflows/cocogitto.yml .github/workflows/treefmt.yml apm.yml apm.lock.yaml .treefmt.toml .config/treefmt.toml
