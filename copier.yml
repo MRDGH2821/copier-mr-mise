@@ -150,6 +150,10 @@ _tasks:
     when: "{{ _copier_operation == 'copy' }}"
   - command: mise generate install-script --localize --write
     when: "{{ q000_ci != 'github' }}"
+project_slug:
+  ask: false
+  default: "{{ q000_project_name | lower | replace(' ', '-') | replace('.', '-') | replace('_', '-') | trim('-') }}"
+  type: str
 q000_ci:
   choices:
     Forgejo CI: forgejo
