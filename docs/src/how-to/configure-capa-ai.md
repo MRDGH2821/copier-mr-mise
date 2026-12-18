@@ -83,18 +83,19 @@ The base instruction set names the policies to read before a task:
 
 ### Rules
 
-| Rule                  | Source                                                                        | Summary                                                            |
-| --------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `karpathy-guidelines` | `multica-ai/andrej-karpathy-skills` (`.cursor/rules/karpathy-guidelines.mdc`) | Andrej Karpathy's guidelines.                                      |
-| `engineering`         | `./rules/engineering.md`                                                      | Engineering workflow and change discipline.                        |
-| `commits`             | `./rules/commits.md`                                                          | Branch naming and atomic Conventional Commits. Applied always.     |
-| `ai-artifacts`        | `./rules/ai-artifacts.md`                                                     | Where to save AI-generated artifacts. Applied always.              |
-| `ai-attribution`      | `./rules/ai-attribution.md`                                                   | Attribution requirements for commits, reviews, and published text. |
-| `ai-logs`             | `./rules/ai-logs.md`                                                          | AI-assisted work logs.                                             |
-| `ai-reviews`          | `./rules/ai-reviews.md`                                                       | AI-assisted reviews.                                               |
-| `tooling`             | `./rules/tooling.md`                                                          | mise, hk, checks, CSpell, and formatting.                          |
+| Rule                  | Source                                                                        | Summary                                                                |
+| --------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `karpathy-guidelines` | `multica-ai/andrej-karpathy-skills` (`.cursor/rules/karpathy-guidelines.mdc`) | Andrej Karpathy's guidelines.                                          |
+| `engineering`         | `./rules/engineering.md`                                                      | Engineering workflow and change discipline.                            |
+| `commits`             | `./rules/commits.md`                                                          | Branch naming and atomic Conventional Commits. Applied always.         |
+| `ai-artifacts`        | `./rules/ai-artifacts.md`                                                     | Where to save AI-generated artifacts. Applied always.                  |
+| `config-directory`    | `./rules/config-directory.md`                                                 | Prefer project-level `.config/` for app configuration. Applied always. |
+| `ai-attribution`      | `./rules/ai-attribution.md`                                                   | Attribution requirements for commits, reviews, and published text.     |
+| `ai-logs`             | `./rules/ai-logs.md`                                                          | AI-assisted work logs.                                                 |
+| `ai-reviews`          | `./rules/ai-reviews.md`                                                       | AI-assisted reviews.                                                   |
+| `tooling`             | `./rules/tooling.md`                                                          | mise, hk, checks, CSpell, and formatting.                              |
 
-Only `karpathy-guidelines`, `engineering`, `commits`, and `ai-artifacts` are listed under the `rules` key of `.config/capa/config.yaml`; the last two are marked `alwaysApply: true`. The other four policies are not installed as rules: `.config/capa/instructions/project.md` names them for the agent to read before the action they cover.
+Only `karpathy-guidelines`, `engineering`, `commits`, `ai-artifacts`, and `config-directory` are listed under the `rules` key of `.config/capa/config.yaml`; `commits`, `ai-artifacts`, and `config-directory` are marked `alwaysApply: true`. The other four policies are not installed as rules: `.config/capa/instructions/project.md` names them for the agent to read before the action they cover.
 
 ### MCP servers
 
