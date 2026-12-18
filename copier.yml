@@ -6,9 +6,10 @@ _envops:
 _exclude:
   # keep-sorted start
   - "*.py[co]"
-  - "{% if not (q007_build_cli and q005_use_rust) %}.github/workflows/cargo-dist-release.yml{% endif %}"
+  - "{% if not (q007_build_cli and q005_use_rust) %}.anodizer.yaml{% endif %}"
+  - "{% if not (q007_build_cli and q005_use_rust) %}.config/mise/conf.d/anodizer.toml{% endif %}"
   - "{% if not (q007_build_cli and q005_use_rust) %}.github/workflows/cargo-tests.yml{% endif %}"
-  - "{% if not (q007_build_cli and q005_use_rust) %}dist-workspace.toml{% endif %}"
+  - "{% if not (q007_build_cli and q005_use_rust) %}.github/workflows/rust-cli-release.yml{% endif %}"
   - "{% if not q001_use_docs %}.config/mise/conf.d/zensical-docs.toml{% endif %}"
   - "{% if not q001_use_docs %}.forgejo/workflows/docs.yml{% endif %}"
   - "{% if not q001_use_docs %}.github/workflows/docs.yml{% endif %}"
@@ -20,7 +21,6 @@ _exclude:
   - "{% if not q005_use_python %}pyproject.toml{% endif %}"
   - "{% if not q005_use_rust %}.config/mise/conf.d/rust.toml{% endif %}"
   - "{% if not q005_use_rust %}Cargo.toml{% endif %}"
-  - "{% if not q007_build_cli %}.github/workflows/packslip.yml{% endif %}"
   - "{% if not q010_use_ai %}.config/capa{% endif %}"
   - "{% if not q010_use_ai %}.config/mise/conf.d/ai.toml{% endif %}"
   - "{% if not q010_use_ai %}AGENTS.md{% endif %}"
@@ -136,7 +136,11 @@ _migrations:
         done
         rm -rf .copier-migration-capabilities
       fi
-      mise exec aqua:owenlamont/ryl -- ryl format .copier-migration-capabilities.yaml .copier-migration-capa-config.yaml
+      for _copier_migration_yaml in .copier-migration-capabilities.yaml .copier-migration-capa-config.yaml; do
+        if [ -e "$_copier_migration_yaml" ]; then
+          mise exec aqua:owenlamont/ryl -- ryl format "$_copier_migration_yaml"
+        fi
+      done
       restore .copier-migration-capabilities.yaml .config/capa/config.yaml
       restore .copier-migration-capa-config.yaml .config/capa/config.yaml
       rm -f .yamlfix.toml .yamllint.yml .yamllint.yaml .yamllint .github/workflows/cocogitto.yml .github/workflows/treefmt.yml apm.yml apm.lock.yaml .treefmt.toml .config/treefmt.toml
@@ -162,6 +166,10 @@ q000_project_name:
   help: Enter the name of your project.
   type: str
   validator: "{% if not q000_project_name %} project_name must not be empty. {% elif not (q000_project_name | regex_search('^[a-zA-Z][a-zA-Z0-9 ._-]*$')) %} project_name must start with a letter and contain only letters, digits, spaces, dots, hyphens, or underscores. {% endif %}"
+q000_project_slug:
+  ask: false
+  default: "{{ q000_project_name | lower | replace(' ', '-') | replace('.', '-') | replace('_', '-') | trim('-') }}"
+  type: str
 q001_use_docs:
   default: false
   help: Include a Zensical Docs site (mise pin, scaffold, and Pages workflows)?
