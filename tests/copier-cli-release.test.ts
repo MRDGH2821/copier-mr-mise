@@ -221,3 +221,66 @@ test("Forgejo CLI off omits Forgejo Rust CLI Release", async () => {
     await rm(root, { recursive: true, force: true });
   }
 }, 120_000);
+
+test("GitLab CLI on ships Rust CLI Release with packslip OIDC", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-cli-gitlab-"));
+  try {
+    const source = await stageTemplate(root);
+    const project = join(root, "cli-gitlab");
+    renderProject(source, project, [
+      "q000_ci=gitlab",
+      "q005_use_rust=true",
+      "q007_build_cli=true"
+    ]);
+
+    expect(
+      await Bun.file(
+        join(project, ".gitlab/workflows/rust-cli-release.yml")
+      ).exists()
+    ).toBe(true);
+    expect(
+      await Bun.file(
+        join(project, ".github/workflows/rust-cli-release.yml")
+      ).exists()
+    ).toBe(false);
+
+    const workflow = await readFile(
+      join(project, ".gitlab/workflows/rust-cli-release.yml"),
+      "utf8"
+    );
+    expect(workflow).toMatch(/\$CI_COMMIT_TAG\s*=~\s*\/\^v\//);
+    expect(workflow.includes("workflow_dispatch")).toBe(false);
+    expect(workflow).toContain("SIGSTORE_ID_TOKEN");
+    expect(workflow).toContain("packslip create");
+    expect(workflow).toContain(`--bin ${expectedSlug}`);
+    expect(workflow).toContain(`dist/${expectedSlug}-*.tar.gz`);
+    expect(workflow).toContain("anodizer release");
+
+    const anodizer = await readFile(join(project, ".anodizer.yaml"), "utf8");
+    expect(anodizer).toMatch(/provider:\s*gitlab/);
+    expect(anodizer).toMatch(/use_job_token:\s*true/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
+
+test("GitLab CLI off omits GitLab Rust CLI Release", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-cli-gitlab-off-"));
+  try {
+    const source = await stageTemplate(root);
+    const project = join(root, "cli-gitlab-off");
+    renderProject(source, project, [
+      "q000_ci=gitlab",
+      "q005_use_rust=true",
+      "q007_build_cli=false"
+    ]);
+
+    expect(
+      await Bun.file(
+        join(project, ".gitlab/workflows/rust-cli-release.yml")
+      ).exists()
+    ).toBe(false);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
