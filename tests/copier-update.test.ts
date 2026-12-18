@@ -3,14 +3,14 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-import { withoutGitDirEnv } from "./copier-helpers";
+import { envWithoutGit } from "./copier-helpers";
 
 const repo = resolve(import.meta.dir, "..");
 
 function run(args: string[], cwd: string) {
   const result = Bun.spawnSync(args, {
     cwd,
-    env: withoutGitDirEnv(),
+    env: envWithoutGit(),
     stdout: "pipe",
     stderr: "pipe"
   });

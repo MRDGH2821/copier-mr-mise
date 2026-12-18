@@ -136,9 +136,9 @@ _migrations:
         done
         rm -rf .copier-migration-capabilities
       fi
-      for _copier_migration_yaml in .copier-migration-capabilities.yaml .copier-migration-capa-config.yaml; do
-        if [ -e "$_copier_migration_yaml" ]; then
-          mise exec aqua:owenlamont/ryl -- ryl format "$_copier_migration_yaml"
+      for f in .copier-migration-capabilities.yaml .copier-migration-capa-config.yaml; do
+        if [ -e "$f" ]; then
+          mise exec aqua:owenlamont/ryl -- ryl format "$f"
         fi
       done
       restore .copier-migration-capabilities.yaml .config/capa/config.yaml

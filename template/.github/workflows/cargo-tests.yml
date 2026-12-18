@@ -21,7 +21,7 @@ jobs:
           - macos-latest
           - ubuntu-latest
           - windows-latest
-name: Cargo Tests
+name: Cargo Multiplatform Test
 on: # ryl disable-line rule:truthy
   pull_request:
     branches:

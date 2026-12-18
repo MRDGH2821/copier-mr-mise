@@ -1,16 +1,17 @@
 import { cp, mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
-/** Clear git worktree env so subprocesses do not touch the host repo. */
-export function withoutGitDirEnv(
-  base: NodeJS.ProcessEnv = process.env
-): NodeJS.ProcessEnv {
-  const env = { ...base };
-  delete env.GIT_DIR;
-  delete env.GIT_WORK_TREE;
-  delete env.GIT_OBJECT_DIRECTORY;
-  delete env.GIT_INDEX_FILE;
-  delete env.GIT_COMMON_DIR;
+/**
+ * Drop hook-injected GIT_* so Copier/git in temp dirs do not touch this
+ * worktree.
+ */
+export function envWithoutGit(): NodeJS.ProcessEnv {
+  const env = { ...process.env };
+  for (const key of Object.keys(env)) {
+    if (key.startsWith("GIT_")) {
+      delete env[key];
+    }
+  }
   return env;
 }
 
