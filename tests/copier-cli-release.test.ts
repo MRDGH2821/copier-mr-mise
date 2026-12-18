@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { stageTemplate, withoutGitDirEnv } from "./copier-helpers";
+import { envWithoutGit, stageTemplate } from "./copier-helpers";
 
 function renderProject(source: string, project: string, data: string[]) {
   const args = [
@@ -25,7 +25,7 @@ function renderProject(source: string, project: string, data: string[]) {
     args.push("--data", item);
   }
   args.push(source, project);
-  const result = Bun.spawnSync(args, { env: withoutGitDirEnv() });
+  const result = Bun.spawnSync(args, { env: envWithoutGit() });
   expect(result.exitCode, result.stderr.toString()).toBe(0);
 }
 

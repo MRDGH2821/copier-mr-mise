@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { stageTemplate, withoutGitDirEnv } from "./copier-helpers";
+import { envWithoutGit, stageTemplate } from "./copier-helpers";
 
 test("renders Typst tools and hooks only when enabled", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-typst-"));
@@ -28,7 +28,7 @@ test("renders Typst tools and hooks only when enabled", async () => {
           source,
           project
         ],
-        { env: withoutGitDirEnv() }
+        { env: envWithoutGit() }
       );
       expect(result.exitCode, result.stderr.toString()).toBe(0);
       const config = Bun.TOML.parse(
