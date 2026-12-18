@@ -29,5 +29,15 @@ Create a release or pre-release branch from the active base branch, draft the re
 
 4. **Offer to bump the version and open a PR**.
    - Ask the user for confirmation before running `cog bump`, pushing refs, or creating a PR:
-     - **Version bump**: Inspect `cog.toml` hooks and run `<bump-command> --annotated "<tag-message>"`. If `post_bump_hooks` replaces the tag without `-m`, preserve the annotation when signing (`git tag <version> <version>^{} --force --sign -m "<tag-message>"`).
+     - **Version bump**: Inspect `cog.toml` hooks and run `<bump-command> --annotated "<tag-message>"`. If `post_bump_hooks` replaces the tag without `-m`, preserve the annotation when signing (`git tag <version> <version>^{} --force --sign -m "<tag-message>"`). The bump commit and the version tag must target the **same commit**.
      - **Push and PR**: Push `<branch>` (and push `<version>` when confirmed; when the base branch is not `main`, confirm whether to push the tag now or wait until targeting `main`). Open a PR targeting the recorded base branch (a regular PR when base is `main`, or a stacking PR otherwise).
+     - **Protected `main`**: The bump lands only via that release PR. Never push a bump commit directly to protected `main`, and do not use anodizer auto-tag / `tag --push` onto protected `main`.
+     - **Early tag**: Pushing the `v*` tag before the release PR merges is allowed. Prefer a **merge commit** so `main` keeps the tagged commit; after a squash or rebase merge, **retarget** the tag to the commit that landed on `main`.
+     - **Rust CLI Release**: When the project ships Rust CLI Release, that workflow runs on the `v*` tag push only. It publishes forge assets from the tagged commit; it does not create the bump or the tag.
+
+## Protected main and tags
+
+- Version bumps travel on a release PR under protected `main`.
+- The bump and the tag share one commit.
+- Early tag push is optional; use merge-commit or retarget after squash/rebase.
+- Do not instruct anodizer (or similar) to auto-tag or push bumps onto protected `main`.
