@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.37.1](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.0..v0.37.1) - 2026-12-18
+
+### Bug Fixes
+
+- **(jscpd)** deduplicate Copier test helpers - ([0be7630](https://github.com/MRDGH2821/copier-mr-mise/commit/0be76302f8f24c5c129febadeb32e3630749113e)) - MRDGH2821
+- add repo name & url - ([3dda9c6](https://github.com/MRDGH2821/copier-mr-mise/commit/3dda9c60148d79cf95ae05c56bfb716798d49fcc)) - MRDGH2821
+
+### Tests
+
+- **(copier)** use mise exec for template rendering - ([38b725e](https://github.com/MRDGH2821/copier-mr-mise/commit/38b725e77405f7f2ec389b2594c2f71d0dce3f1c)) - MRDGH2821
+
+---
+
 ## [0.37.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.36.0..v0.37.0) - 2026-12-18
 
 ### Bug Fixes
