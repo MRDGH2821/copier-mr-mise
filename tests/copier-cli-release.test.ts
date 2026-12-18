@@ -1,0 +1,134 @@
+import { expect, test } from "bun:test";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+import { stageTemplate, withoutGitDirEnv } from "./copier-helpers";
+
+function renderProject(source: string, project: string, data: string[]) {
+  const args = [
+    "uvx",
+    "--from",
+    "copier",
+    "copier",
+    "copy",
+    "--defaults",
+    "--skip-tasks",
+    "--data",
+    "q000_project_name=My Cool.CLI_App",
+    "--data",
+    "q000_ci=github",
+    "--data",
+    "q010_use_ai=false"
+  ];
+  for (const item of data) {
+    args.push("--data", item);
+  }
+  args.push(source, project);
+  const result = Bun.spawnSync(args, { env: withoutGitDirEnv() });
+  expect(result.exitCode, result.stderr.toString()).toBe(0);
+}
+
+const expectedSlug = "my-cool-cli-app";
+
+const cliArtifacts = [
+  ".anodizer.yaml",
+  ".config/mise/conf.d/anodizer.toml",
+  ".github/workflows/rust-cli-release.yml",
+  ".github/workflows/cargo-tests.yml"
+] as const;
+
+const removedCargoDistArtifacts = [
+  "dist-workspace.toml",
+  ".github/workflows/cargo-dist-release.yml",
+  ".github/workflows/packslip.yml"
+] as const;
+
+test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-cli-on-"));
+  try {
+    const source = await stageTemplate(root);
+    const project = join(root, "cli-on");
+    renderProject(source, project, [
+      "q005_use_rust=true",
+      "q007_build_cli=true"
+    ]);
+
+    const answers = Bun.YAML.parse(
+      await readFile(join(project, ".copier-answers.yml"), "utf8")
+    ) as Record<string, unknown>;
+    expect(answers.q000_project_slug).toBe(expectedSlug);
+
+    const cargo = await readFile(join(project, "Cargo.toml"), "utf8");
+    expect(cargo).toContain(`name = "${expectedSlug}"`);
+
+    for (const relativePath of cliArtifacts) {
+      expect(await Bun.file(join(project, relativePath)).exists()).toBe(true);
+    }
+    for (const relativePath of removedCargoDistArtifacts) {
+      expect(await Bun.file(join(project, relativePath)).exists()).toBe(false);
+    }
+
+    const anodizer = await readFile(join(project, ".anodizer.yaml"), "utf8");
+    expect(anodizer).toContain(`project_name: ${expectedSlug}`);
+    expect(anodizer).toContain(
+      `${expectedSlug}-{{ Version }}-{{ Os }}-{{ Arch }}`
+    );
+    expect(anodizer).toMatch(/changelog:\s*\n\s*skip:\s*true/);
+    expect(anodizer.includes("homebrew")).toBe(false);
+    expect(anodizer.includes("crates.io") || anodizer.includes("cargo:")).toBe(
+      false
+    );
+
+    const workflow = await readFile(
+      join(project, ".github/workflows/rust-cli-release.yml"),
+      "utf8"
+    );
+    expect(workflow).toContain("name: Rust CLI Release");
+    expect(workflow).toMatch(/tags:\s*\n\s*-\s*v\*/);
+    expect(workflow.includes("workflow_dispatch")).toBe(false);
+    expect(workflow.includes("anodizer tag")).toBe(false);
+
+    const rustTools = Bun.TOML.parse(
+      await readFile(join(project, ".config/mise/conf.d/rust.toml"), "utf8")
+    ) as { tools: Record<string, unknown> };
+    expect("cargo-dist" in rustTools.tools).toBe(false);
+
+    const anodizerTools = Bun.TOML.parse(
+      await readFile(join(project, ".config/mise/conf.d/anodizer.toml"), "utf8")
+    ) as { tools: Record<string, unknown> };
+    expect(
+      "github:tj-smith47/anodizer" in anodizerTools.tools ||
+        "cargo:anodizer" in anodizerTools.tools
+    ).toBe(true);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
+
+test("CLI off omits anodizer release stack even with Rust on", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-cli-off-"));
+  try {
+    const source = await stageTemplate(root);
+    const project = join(root, "cli-off");
+    renderProject(source, project, [
+      "q005_use_rust=true",
+      "q007_build_cli=false"
+    ]);
+
+    expect(await Bun.file(join(project, "Cargo.toml")).exists()).toBe(true);
+    for (const relativePath of cliArtifacts) {
+      expect(await Bun.file(join(project, relativePath)).exists()).toBe(false);
+    }
+    for (const relativePath of removedCargoDistArtifacts) {
+      expect(await Bun.file(join(project, relativePath)).exists()).toBe(false);
+    }
+
+    const rustTools = Bun.TOML.parse(
+      await readFile(join(project, ".config/mise/conf.d/rust.toml"), "utf8")
+    ) as { tools: Record<string, unknown> };
+    expect("cargo-dist" in rustTools.tools).toBe(false);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
