@@ -88,6 +88,17 @@ test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", asyn
     expect(workflow).toMatch(/tags:\s*\n\s*-\s*v\*/);
     expect(workflow.includes("workflow_dispatch")).toBe(false);
     expect(workflow.includes("anodizer tag")).toBe(false);
+    expect(workflow).toContain("jdx/packslip@");
+    expect(workflow).toContain(
+      `artifacts: dist/${expectedSlug}-*.tar.gz dist/${expectedSlug}-*.zip`
+    );
+    expect(workflow).toContain(`bin: ${expectedSlug}`);
+    expect(workflow.includes("download:")).toBe(false);
+    expect(workflow).toContain("upload: false");
+    expect(workflow).toContain("publish-packslip");
+    expect(workflow).toMatch(
+      /packslip:[\s\S]*permissions:[\s\S]*contents:\s*read/
+    );
 
     const rustTools = Bun.TOML.parse(
       await readFile(join(project, ".config/mise/conf.d/rust.toml"), "utf8")
