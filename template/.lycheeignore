@@ -3,3 +3,4 @@
 ^https://github\.com/actions/checkout@.*$
 ^https://github\.com/jdx/mise-action@.*$
 ^https://github\.com/oxsecurity/megalinter@.*$
+^https://github\.com/tj-smith47/anodizer-action@.*$
