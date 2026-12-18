@@ -284,3 +284,62 @@ test("GitLab CLI off omits GitLab Rust CLI Release", async () => {
     await rm(root, { recursive: true, force: true });
   }
 }, 120_000);
+
+test("CLI on with AI ships capa rust-cli-release rule", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-cli-capa-on-"));
+  try {
+    const source = await stageTemplate(root);
+    const project = join(root, "cli-capa-on");
+    renderProject(source, project, [
+      "q005_use_rust=true",
+      "q007_build_cli=true",
+      "q010_use_ai=true"
+    ]);
+
+    const rulePath = join(project, ".config/capa/rules/rust-cli-release.md");
+    expect(await Bun.file(rulePath).exists()).toBe(true);
+    const rule = await readFile(rulePath, "utf8");
+    expect(rule).toContain("Rust CLI Release");
+    expect(rule.toLowerCase()).toContain("anodizer");
+    expect(rule.toLowerCase()).toContain("early tag");
+    expect(rule.toLowerCase()).toContain("merge commit");
+
+    const config = Bun.YAML.parse(
+      await readFile(join(project, ".config/capa/config.yaml"), "utf8")
+    ) as { rules: { id: string; path?: string }[] };
+    const rustCliRule = config.rules.find(
+      (entry) => entry.id === "rust-cli-release"
+    );
+    expect(rustCliRule?.path).toBe("./rules/rust-cli-release.md");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
+
+test("CLI off with AI omits capa rust-cli-release rule", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-cli-capa-off-"));
+  try {
+    const source = await stageTemplate(root);
+    const project = join(root, "cli-capa-off");
+    renderProject(source, project, [
+      "q005_use_rust=true",
+      "q007_build_cli=false",
+      "q010_use_ai=true"
+    ]);
+
+    expect(
+      await Bun.file(
+        join(project, ".config/capa/rules/rust-cli-release.md")
+      ).exists()
+    ).toBe(false);
+
+    const config = Bun.YAML.parse(
+      await readFile(join(project, ".config/capa/config.yaml"), "utf8")
+    ) as { rules: { id: string }[] };
+    expect(config.rules.some((entry) => entry.id === "rust-cli-release")).toBe(
+      false
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);

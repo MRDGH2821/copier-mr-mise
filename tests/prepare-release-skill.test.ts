@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-test("prepare-release skill documents PR/tag flow and early-tag guidance", async () => {
+test("prepare-release skill documents generic PR/tag flow without assuming anodizer", async () => {
   const skill = await readFile(
     resolve(
       import.meta.dir,
@@ -17,8 +17,6 @@ test("prepare-release skill documents PR/tag flow and early-tag guidance", async
   expect(skill.toLowerCase()).toContain("early tag");
   expect(skill.toLowerCase()).toContain("merge commit");
   expect(skill.toLowerCase()).toContain("retarget");
-  expect(skill).toContain("Rust CLI Release");
-  expect(skill).toContain("v*");
-  expect(skill.toLowerCase()).toContain("anodizer auto-tag");
-  expect(skill.includes("tag --push")).toBe(true);
+  expect(skill.toLowerCase().includes("anodizer")).toBe(false);
+  expect(skill.includes("Rust CLI Release")).toBe(false);
 });
