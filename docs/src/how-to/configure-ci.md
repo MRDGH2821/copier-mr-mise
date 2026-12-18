@@ -1,10 +1,12 @@
 # Configure CI
 
-`copier-mr-mise` keeps one CI tree for the CI provider you choose. The CI provider is the Copier answer `ci`: `github`, `gitlab`, or `forgejo`.
+`copier-mr-mise` keeps one CI tree for the CI provider you choose. The CI provider is the Copier answer `q000_ci`: `github`, `gitlab`, or `forgejo`.
 
-Pass `-d ci=<provider>` when you copy or update the template. Pass `-d use_docs=true` when you want the Docs stack. The Docs stack is the Zensical pin, `zensical.toml`, the Docs source, and the Pages workflow for that CI provider. The Docs source is the Markdown and assets under `docs/src`. `use_docs` includes or excludes that bundle. `use_ai` does not add or remove CI workflow files.
+Pass `-d q000_ci=<provider>` when you copy or update the template. Pass `-d q001_use_docs=true` when you want the Docs stack.
 
-To change `use_docs` on a project you already copied, follow [Enable or Toggle Optional Stacks](enable-optional-stacks.md).
+The Docs stack is the Zensical pin, `zensical.toml`, the Docs source, and the Pages workflow for that CI provider. The Docs source is the Markdown and assets under `docs/src`. `q001_use_docs` includes or excludes that bundle. `q010_use_ai` does not add or remove CI workflow files.
+
+To change `q001_use_docs` on a project you already copied, follow [Enable or Toggle Optional Stacks](enable-optional-stacks.md).
 
 ## Choose a CI Provider
 
@@ -16,7 +18,7 @@ To change `use_docs` on a project you already copied, follow [Enable or Toggle O
         - `.github/workflows/mise-check.yml`
         - `.github/workflows/mega-linter.yml`
         - `.github/workflows/copier-template-update.yml`
-        - `.github/workflows/docs.yml` only when `use_docs` is true
+        - `.github/workflows/docs.yml` only when `q001_use_docs` is true
 
 === "GitLab (`gitlab`)"
 
@@ -27,7 +29,7 @@ To change `use_docs` on a project you already copied, follow [Enable or Toggle O
         - `.gitlab/workflows/mise-check.yml`
         - `.gitlab/workflows/megalinter.yml`
         - `.gitlab/workflows/copier-template-update.yml`
-        - `.gitlab/workflows/docs.yml` only when `use_docs` is true
+        - `.gitlab/workflows/docs.yml` only when `q001_use_docs` is true
     - On `copier copy`, runs `mise generate install-script --localize --write`. Jobs that run mise call `./bin/mise`.
 
 === "Forgejo (`forgejo`)"
@@ -38,7 +40,7 @@ To change `use_docs` on a project you already copied, follow [Enable or Toggle O
         - `.forgejo/workflows/mise-check.yml`
         - `.forgejo/workflows/mega-linter.yml`
         - `.forgejo/workflows/copier-template-update.yml`
-        - `.forgejo/workflows/docs.yml` only when `use_docs` is true
+        - `.forgejo/workflows/docs.yml` only when `q001_use_docs` is true
     - On `copier copy`, runs `mise generate install-script --localize --write`.
 
 ## Scaffolded Workflows
@@ -63,7 +65,7 @@ To change `use_docs` on a project you already copied, follow [Enable or Toggle O
 
     **Docs** (`.github/workflows/docs.yml`)
 
-    - Present only when `use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+    - Present only when `q001_use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
 
     **Copier Template Update** (`.github/workflows/copier-template-update.yml`)
 
@@ -78,7 +80,7 @@ To change `use_docs` on a project you already copied, follow [Enable or Toggle O
 
     - Writes `MISE_ARCH` to `arch.env` and publishes that file as a dotenv report.
     - Uses the `jdxcode/mise` image pinned in the job.
-    - `mise-check` needs this artifact. `docs-build` needs it when `use_docs` is true.
+    - `mise-check` needs this artifact. `docs-build` needs it when `q001_use_docs` is true.
 
     **`mise-check`** (`.gitlab/workflows/mise-check.yml`)
 
@@ -93,7 +95,7 @@ To change `use_docs` on a project you already copied, follow [Enable or Toggle O
 
     **`docs-build` and `pages`** (`.gitlab/workflows/docs.yml`)
 
-    - Present only when `use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+    - Present only when `q001_use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
 
     **`copier-template-version`** (`.gitlab/workflows/copier-template-update.yml`)
 
@@ -122,7 +124,7 @@ To change `use_docs` on a project you already copied, follow [Enable or Toggle O
 
     **Docs** (`.forgejo/workflows/docs.yml`)
 
-    - Present only when `use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+    - Present only when `q001_use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
 
     **Copier Template Update** (`.forgejo/workflows/copier-template-update.yml`)
 
@@ -133,7 +135,7 @@ To change `use_docs` on a project you already copied, follow [Enable or Toggle O
 
 ## Publish the Docs Site
 
-Copier copies the Docs workflow only when `use_docs` is true. Each workflow writes the Docs site to `site`.
+Copier copies the Docs workflow only when `q001_use_docs` is true. Each workflow writes the Docs site to `site`.
 
 === "GitHub (`github`)"
 

@@ -16,7 +16,7 @@ _Avoid_: docs folder (ambiguous with non-site content under `docs/`)
 The optional Copier bundle for a Docs site: mise Zensical pin, `zensical.toml`, Docs source, and platform docs workflows.
 _Avoid_: Documentation feature, zensical option
 
-**use_docs**:
+**q001_use_docs**:
 Copier boolean that includes or excludes the Docs stack in a generated project.
 _Avoid_: enable_docs, with_docs
 
@@ -27,3 +27,15 @@ _Avoid_: forge (ambiguous with Forgejo), platform
 **refpinner**:
 The CLI used to pin and update CI action/workflow SHAs in this repository's workflows.
 _Avoid_: manual SHA bump, pinact
+
+**q007_build_cli**:
+Copier boolean that includes or excludes the optional CLI release stack for a generated project.
+_Avoid_: enable_cli, with_cli, build_cli
+
+**Rust CLI Release**:
+The CI workflow that builds, publishes, and signs a Rust CLI when a version tag is pushed.
+_Avoid_: release.yml, cargo-dist release, packslip workflow (as a separate release job)
+
+**Cargo Multiplatform Test**:
+The CI workflow that runs Cargo tests across platforms for a CLI-enabled Rust project.
+_Avoid_: cargo-tests, Rust CLI Tests, Rust Multiplatform Test

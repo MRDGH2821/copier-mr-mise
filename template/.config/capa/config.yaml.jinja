@@ -8,7 +8,7 @@ agents:
     - id: template-context
       path: ./instructions/template.md
       type: local
-      {% if use_taste_skill %}
+      {% if q010_use_taste_skill %}
     - id: ui-design
       path: ./instructions/ui-design.md
       type: local
@@ -55,7 +55,7 @@ plugins:
       repo: oxsecurity/megalinter
     id: megalinter
     type: github
-    {% if use_taste_skill %}
+    {% if q010_use_taste_skill %}
   - def:
       description: "Frontend design taste skills including brutalist, minimalist, soft, redesign, stitch, and more"
       repo: Leonxlnx/taste-skill
@@ -63,7 +63,7 @@ plugins:
     type: github
     {% endif %}
 
-    {% if ci == 'gitlab' %}
+    {% if q000_ci == 'gitlab' %}
   - def:
       repo: gitlab-org/ai/skills::.claude-plugin/plugins/glab
     id: glab
@@ -93,6 +93,18 @@ rules:
     id: ai-artifacts
     path: ./rules/ai-artifacts.md
     type: local
+  - alwaysApply: true
+    description: Prefer project-level .config/ for app configuration
+    id: config-directory
+    path: ./rules/config-directory.md
+    type: local
+    {% if q007_build_cli %}
+  - alwaysApply: true
+    description: Rust CLI Release bump, tag, and PR flow
+    id: rust-cli-release
+    path: ./rules/rust-cli-release.md
+    type: local
+    {% endif %}
 servers:
   - def:
       args:
@@ -125,7 +137,7 @@ skills:
       repo: github/awesome-copilot@git-commit
     id: git-commit
     type: github
-    {% if ci == 'github' %}
+    {% if q000_ci == 'github' %}
   - def:
       repo: cli/cli@gh
     id: gh
@@ -135,7 +147,7 @@ skills:
       repo: nullswan/atomic-commits@atomic-commits
     id: atomic-commits
     type: github
-    {% if use_docs %}
+    {% if q001_use_docs %}
   - def:
       repo: github/awesome-copilot@documentation-writer
     id: documentation-writer
@@ -143,5 +155,15 @@ skills:
   - def:
       repo: amelnagdy/guard-skills@docs-guard
     id: docs-guard
+    type: github
+    {% endif %}
+    {% if q007_build_cli %}
+  - def:
+      repo: pproenca/dot-skills::skills/.experimental/cli-for-agents
+    id: cli-for-agents
+    type: github
+  - def:
+      repo: pproenca/dot-skills::skills/.experimental/unix-cli
+    id: unix-cli
     type: github
     {% endif %}

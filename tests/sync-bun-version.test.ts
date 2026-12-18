@@ -19,7 +19,7 @@ test("syncs both package engines from the mise Bun pin", async () => {
       '[tools]\nbun = "2.3.4"\n'
     );
     const original =
-      '{"name":"{{ project_name }}","engines":{"bun":"^1.0.0","node":">=20"}}';
+      '{"name":"{{ q000_project_name }}","engines":{"bun":"^1.0.0","node":">=20"}}';
     for (const path of ["package.json", "template/package.json.jinja"]) {
       await writeFile(join(root, path), original);
     }
@@ -28,7 +28,7 @@ test("syncs both package engines from the mise Bun pin", async () => {
     expect(result.exitCode).toBe(0);
     for (const path of ["package.json", "template/package.json.jinja"]) {
       expect(JSON.parse(await readFile(join(root, path), "utf8"))).toEqual({
-        name: "{{ project_name }}",
+        name: "{{ q000_project_name }}",
         engines: { bun: "^2.3.4", node: ">=20" }
       });
     }

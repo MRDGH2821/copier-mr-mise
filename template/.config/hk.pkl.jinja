@@ -31,7 +31,7 @@ local config_files = new Group {
   }
 }
 
-{% endraw %}{% if use_python %}{% raw %}
+{% endraw %}{% if q005_use_python %}{% raw %}
 local python = new Group {
   steps {
     ["ruff"] = (Builtins.ruff) { depends = "ruff-format" }
@@ -42,7 +42,7 @@ local python = new Group {
 }
 {% endraw %}{% endif %}{% raw %}
 
-{% endraw %}{% if use_rust %}{% raw %}
+{% endraw %}{% if q005_use_rust %}{% raw %}
 local rust_linters = new Group {
   steps {
     // Serialize Cargo steps that rewrite sources or share the target directory.
@@ -54,7 +54,7 @@ local rust_linters = new Group {
 }
 {% endraw %}{% endif %}{% raw %}
 
-{% endraw %}{% if use_typst %}{% raw %}
+{% endraw %}{% if q001_use_typst %}{% raw %}
 local typst = new Group {
   steps {
     ["tinymist"] = (Builtins.tinymist) { depends = "typstyle" }
@@ -86,7 +86,7 @@ local markdown = new Group {
     ["ryl-markdown-format"] = Builtins.ryl_markdown_format
     ["ryl-markdown"] = (Builtins.ryl_markdown) { depends = List("ryl-markdown-format") }
     ["sort-markdown-tables"] = MrHkHooks.sort_markdown_tables
-{% endraw %}{% if use_taste_skill %}{% raw %}
+{% endraw %}{% if q010_use_taste_skill %}{% raw %}
     ["design.md"] {
       check = "designmd lint {{ files }}"
       glob = List("DESIGN.md", "**/DESIGN.md")
@@ -149,11 +149,11 @@ exclude =
 steps = new Mapping<String, Step | Group> {
   ["sorting"] = sorting
   ["config-files"] = config_files
-{% endraw %}{% if use_python %}{% raw %}
+{% endraw %}{% if q005_use_python %}{% raw %}
   ["python"] = python
-{% endraw %}{% endif %}{% if use_rust %}{% raw %}
+{% endraw %}{% endif %}{% if q005_use_rust %}{% raw %}
   ["rust"] = rust_linters
-{% endraw %}{% endif %}{% if use_typst %}{% raw %}
+{% endraw %}{% endif %}{% if q001_use_typst %}{% raw %}
   ["typst"] = typst
 {% endraw %}{% endif %}{% raw %}
   ["typescript"] = typescript

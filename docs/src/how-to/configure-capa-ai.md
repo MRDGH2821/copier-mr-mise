@@ -8,8 +8,8 @@ It is a how-to guide for a generated project. It does not replace the upstream C
 
 Enable the stack when you create or update a project:
 
-- `use_ai=true` adds `.config/capa/`, `AGENTS.md`, `CLAUDE.md`, and `.config/mise/conf.d/ai.toml`.
-- `use_taste_skill=true` is available only when `use_ai=true`. It adds the UI design instruction and the design documentation linter.
+- `q010_use_ai=true` adds `.config/capa/`, `AGENTS.md`, `CLAUDE.md`, and `.config/mise/conf.d/ai.toml`.
+- `q010_use_taste_skill=true` is available only when `q010_use_ai=true`. It adds the UI design instruction and the design documentation linter.
 
 From the project root, the stack consists of:
 
@@ -24,7 +24,7 @@ From the project root, the stack consists of:
 The supported providers are `antigravity`, `claude-code`, and `codex`, listed in the `providers` key of `.config/capa/config.yaml`.
 Add more [providers](https://capa.sh/resources/providers/) if needed. The stack requires `mise` and `hk` (`options.requiresCommands`).
 
-When `use_ai` is `false`, these files are absent. See [Enable or Toggle Optional Stacks](enable-optional-stacks.md) for the stack overview.
+When `q010_use_ai` is `false`, these files are absent. See [Enable or Toggle Optional Stacks](enable-optional-stacks.md) for the stack overview.
 
 ## Run the setup
 
@@ -59,7 +59,7 @@ Instruction sources:
 
 - `.config/capa/instructions/project.md` is the base instruction set.
 - `.config/capa/instructions/template.md` is the additional template-context instruction (`agents.additional`).
-- `.config/capa/instructions/ui-design.md` is added only with `use_taste_skill=true`.
+- `.config/capa/instructions/ui-design.md` is added only with `q010_use_taste_skill=true`.
 
 Rule sources:
 
@@ -79,22 +79,23 @@ The base instruction set names the policies to read before a task:
 
 ### Agents
 
-`config.yaml` declares one base agent (`./instructions/project.md`) and optional additional agents (`template-context`, and `ui-design` with `use_taste_skill`). The `AGENTS.md` generated for a project carries the full instruction set; `CLAUDE.md` is a short pointer that makes `AGENTS.md` the source of truth.
+`config.yaml` declares one base agent (`./instructions/project.md`) and optional additional agents (`template-context`, and `ui-design` with `q010_use_taste_skill`). The `AGENTS.md` generated for a project carries the full instruction set; `CLAUDE.md` is a short pointer that makes `AGENTS.md` the source of truth.
 
 ### Rules
 
-| Rule                  | Source                                                                        | Summary                                                            |
-| --------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `karpathy-guidelines` | `multica-ai/andrej-karpathy-skills` (`.cursor/rules/karpathy-guidelines.mdc`) | Andrej Karpathy's guidelines.                                      |
-| `engineering`         | `./rules/engineering.md`                                                      | Engineering workflow and change discipline.                        |
-| `commits`             | `./rules/commits.md`                                                          | Branch naming and atomic Conventional Commits. Applied always.     |
-| `ai-artifacts`        | `./rules/ai-artifacts.md`                                                     | Where to save AI-generated artifacts. Applied always.              |
-| `ai-attribution`      | `./rules/ai-attribution.md`                                                   | Attribution requirements for commits, reviews, and published text. |
-| `ai-logs`             | `./rules/ai-logs.md`                                                          | AI-assisted work logs.                                             |
-| `ai-reviews`          | `./rules/ai-reviews.md`                                                       | AI-assisted reviews.                                               |
-| `tooling`             | `./rules/tooling.md`                                                          | mise, hk, checks, CSpell, and formatting.                          |
+| Rule                  | Source                                                                        | Summary                                                                |
+| --------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `karpathy-guidelines` | `multica-ai/andrej-karpathy-skills` (`.cursor/rules/karpathy-guidelines.mdc`) | Andrej Karpathy's guidelines.                                          |
+| `engineering`         | `./rules/engineering.md`                                                      | Engineering workflow and change discipline.                            |
+| `commits`             | `./rules/commits.md`                                                          | Branch naming and atomic Conventional Commits. Applied always.         |
+| `ai-artifacts`        | `./rules/ai-artifacts.md`                                                     | Where to save AI-generated artifacts. Applied always.                  |
+| `config-directory`    | `./rules/config-directory.md`                                                 | Prefer project-level `.config/` for app configuration. Applied always. |
+| `ai-attribution`      | `./rules/ai-attribution.md`                                                   | Attribution requirements for commits, reviews, and published text.     |
+| `ai-logs`             | `./rules/ai-logs.md`                                                          | AI-assisted work logs.                                                 |
+| `ai-reviews`          | `./rules/ai-reviews.md`                                                       | AI-assisted reviews.                                                   |
+| `tooling`             | `./rules/tooling.md`                                                          | mise, hk, checks, CSpell, and formatting.                              |
 
-Only `karpathy-guidelines`, `engineering`, `commits`, and `ai-artifacts` are listed under the `rules` key of `.config/capa/config.yaml`; the last two are marked `alwaysApply: true`. The other four policies are not installed as rules: `.config/capa/instructions/project.md` names them for the agent to read before the action they cover.
+Only `karpathy-guidelines`, `engineering`, `commits`, `ai-artifacts`, and `config-directory` are listed under the `rules` key of `.config/capa/config.yaml`; `commits`, `ai-artifacts`, and `config-directory` are marked `alwaysApply: true`. The other four policies are not installed as rules: `.config/capa/instructions/project.md` names them for the agent to read before the action they cover.
 
 ### MCP servers
 
@@ -107,7 +108,7 @@ Only `karpathy-guidelines`, `engineering`, `commits`, and `ai-artifacts` are lis
 
 ### Plugins
 
-All entries below are part of the `use_ai=true` stack.
+All entries below are part of the `q010_use_ai=true` stack.
 
 | Plugin                  | ID                      | Source                                                               | Included when             |
 | ----------------------- | ----------------------- | -------------------------------------------------------------------- | ------------------------- |
@@ -117,7 +118,7 @@ All entries below are part of the `use_ai=true` stack.
 | `caveman`               | `caveman`               | `JuliusBrussee/caveman`                                              | Always                    |
 | `paad`                  | `paad`                  | `ovid/paad::plugins/paad`                                            | Always                    |
 | `megalinter`            | `megalinter`            | `oxsecurity/megalinter`                                              | Always                    |
-| `taste-skill`           | `taste-skill`           | `Leonxlnx/taste-skill`                                               | `use_taste_skill`         |
+| `taste-skill`           | `taste-skill`           | `Leonxlnx/taste-skill`                                               | `q010_use_taste_skill`    |
 | `glab`                  | `glab`                  | `gitlab-org/ai/skills::.claude-plugin/plugins/glab`                  | `CI provider` is `gitlab` |
 | `gitlab-pipeline-watch` | `gitlab-pipeline-watch` | `gitlab-org/ai/skills::.claude-plugin/plugins/gitlab-pipeline-watch` | `CI provider` is `gitlab` |
 
@@ -130,28 +131,28 @@ All entries below are part of the `use_ai=true` stack.
 | `git-commit`           | `git-commit`           | `github/awesome-copilot@git-commit`           | Always                    |
 | `atomic-commits`       | `atomic-commits`       | `nullswan/atomic-commits@atomic-commits`      | Always                    |
 | `gh`                   | `gh`                   | `cli/cli@gh`                                  | `CI provider` is `github` |
-| `documentation-writer` | `documentation-writer` | `github/awesome-copilot@documentation-writer` | `use_docs`                |
-| `docs-guard`           | `docs-guard`           | `amelnagdy/guard-skills@docs-guard`           | `use_docs`                |
+| `documentation-writer` | `documentation-writer` | `github/awesome-copilot@documentation-writer` | `q001_use_docs`           |
+| `docs-guard`           | `docs-guard`           | `amelnagdy/guard-skills@docs-guard`           | `q001_use_docs`           |
 
-The `CI provider` values Copier accepts are `github`, `gitlab`, and `forgejo`. On Forgejo, no `gh`, `glab`, or `gitlab-pipeline-watch` skill or plugin is added, so the stack keeps its always-included set. With `use_ai=true` and `use_docs=true`, the `Docs stack` is independent of the AI stack and adds `documentation-writer` and `docs-guard` regardless of the `CI provider`.
+The `CI provider` values Copier accepts are `github`, `gitlab`, and `forgejo`. On Forgejo, no `gh`, `glab`, or `gitlab-pipeline-watch` skill or plugin is added, so the stack keeps its always-included set. With `q010_use_ai=true` and `q001_use_docs=true`, the `Docs stack` is independent of the AI stack and adds `documentation-writer` and `docs-guard` regardless of the `CI provider`.
 
 ## Use the optional taste skill
 
-With `use_ai=true` and `use_taste_skill=true`, the stack adds:
+With `q010_use_ai=true` and `q010_use_taste_skill=true`, the stack adds:
 
 - the `taste-skill` plugin;
 - the `ui-design` instruction, which tells agents to read and follow `DESIGN.md` and to suggest creating it when it is missing;
 - `.config/mise/conf.d/ui-design.toml`, which pins `npm:@google/design.md`;
 - a `design.md` step in the `hk` `markdown` group that runs `designmd lint` on `DESIGN.md` and `**/DESIGN.md`.
 
-Without `use_taste_skill`, none of those additions are installed.
+Without `q010_use_taste_skill`, none of those additions are installed.
 
 ## Troubleshooting
 
 - **The agent does not see a skill or rule:** restart the agent session, then run `mise run ai-setup` and check `capa status`.
 - **`capa` is not found:** run `mise install` and trust the project configuration. The version is pinned in `.config/mise/conf.d/ai.toml`.
 - **No `gh` or GitLab plugin appears:** check the `CI provider` you selected. `gh` is added for GitHub and `glab` plus `gitlab-pipeline-watch` only for GitLab.
-- **No `documentation-writer` or `docs-guard` appears:** `use_docs` must be `true`. The AI stack and the Docs stack are separate options.
+- **No `documentation-writer` or `docs-guard` appears:** `q001_use_docs` must be `true`. The AI stack and the Docs stack are separate options.
 - **A rule does not take effect:** confirm you edited `.config/capa/rules/` and not `.claude/rules/`, then run `mise run ai-setup`.
 
 ## External documentation

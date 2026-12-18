@@ -9,7 +9,7 @@ A generated project and this template repository install those skills with the s
 - An agent that Capa [supports](https://capa.sh/resources/providers/).
 - [`mise`](https://mise.jdx.dev/) is installed.
 - The Git working tree is clean (`git status --porcelain` is empty) before you prepare a release.
-- In a generated project, `use_ai` is `true`, so `.config/capa/config.yaml` and `.config/mise/conf.d/ai.toml` exist.
+- In a generated project, `q010_use_ai` is `true`, so `.config/capa/config.yaml` and `.config/mise/conf.d/ai.toml` exist.
 
 ## 1. Install the skills in a generated project
 

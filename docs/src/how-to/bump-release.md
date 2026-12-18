@@ -43,8 +43,8 @@ mise exec cocogitto -- cog bump --auto --pre
 
 1. `echo 'bumping from {{latest_tag|0.0.0}} to {{version_tag|0.0.1}}'`
 2. `bun pm version {{version}} --no-git-tag-version`
-3. `cargo set-version {{version}}`, only when `use_rust` is `true`
-4. `uv version {{version}} --no-sync`, only when `use_python` is `true`
+3. `cargo set-version {{version}}`, only when `q005_use_rust` is `true`
+4. `uv version {{version}} --no-sync`, only when `q005_use_python` is `true`
 5. `bunx git-cliff -o CHANGELOG.md --tag {{version_tag}}`
 6. `hk fix CHANGELOG.md`
 

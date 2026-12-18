@@ -32,4 +32,4 @@ mise install
 mise exec hk -- hk check --all
 ```
 
-If you enabled `use_ai`, also run `mise run ai-setup` to sync Capa-managed skills and rules.
+If you enabled `q010_use_ai`, also run `mise run ai-setup` to sync Capa-managed skills and rules.

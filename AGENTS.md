@@ -182,6 +182,7 @@ Read the relevant rule before acting:
 - Recording AI-assisted work: `.config/capa/rules/ai-logs.md`.
 - Reviewing on behalf of a human: `.config/capa/rules/ai-reviews.md`.
 - Using mise or hk, or running project checks: `.config/capa/rules/tooling.md`.
+- Adding app or library config resolution: `.config/capa/rules/config-directory.md`.
 
 ### Dependencies
 
@@ -223,7 +224,7 @@ Keep shared policies in `template/.config/capa/rules/`; the root Capa configurat
 
 **Jinja templates** (do not break Copier syntax): `template/.config/capa/config.toml.jinja`, `template/.config/hk.pkl.jinja`, `template/.v8rignore.jinja`, `template/Cargo.toml.jinja`, `template/README.md.jinja`, `template/cog.toml.jinja`, `template/package.json.jinja`, `template/pyproject.toml.jinja`, `template/{{_copier_conf.answers_file}}.jinja`.
 
-**Copier answers** (`copier.yml`): `project_name`, `ci` (`github`, `gitlab`, or `forgejo`), `use_ai`, and `use_taste_skill` (available only when `use_ai` is enabled). Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and skills from `.config/capa/config.toml`.
+**Copier answers** (`copier.yml`): `q000_project_name`, `q000_ci` (`github`, `gitlab`, or `forgejo`), `q010_use_ai`, and `q010_use_taste_skill` (available only when `q010_use_ai` is enabled). Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and skills from `.config/capa/config.toml`.
 
 **Template syntax errors:**
 
@@ -260,3 +261,19 @@ Use the default triage labels. See `docs/agents/triage-labels.md`.
 
 Use a single-context glossary and ADR layout. See `docs/agents/domain.md`.
 <!-- capa:end:agent-skills -->
+
+<!-- capa:start:rule:config-directory -->
+## Configuration directory
+
+If this project is a tool, CLI, or library that reads its own configuration,
+support resolving it from a project-level `.config/` directory
+(e.g. `.config/<project-slug>.toml`) alongside any other locations you accept.
+It keeps consumers' repo roots tidy and follows an emerging cross-ecosystem
+convention:
+
+- <https://github.com/numtide/prj-spec> — project directory specification
+- <https://dot-config.github.io/> — the `.config/` directory convention
+- <https://github.com/pi0/config-dir> — reference implementation for resolving it
+
+Verify fit against maintained source and configuration before following it.
+<!-- capa:end:rule:config-directory -->

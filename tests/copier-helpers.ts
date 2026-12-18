@@ -1,6 +1,20 @@
 import { cp, mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
+/**
+ * Drop hook-injected GIT_* so Copier/git in temp dirs do not touch this
+ * worktree.
+ */
+export function envWithoutGit(): NodeJS.ProcessEnv {
+  const env = { ...process.env };
+  for (const key of Object.keys(env)) {
+    if (key.startsWith("GIT_")) {
+      delete env[key];
+    }
+  }
+  return env;
+}
+
 export async function stageTemplate(root: string) {
   const source = join(root, "source");
   await mkdir(source);

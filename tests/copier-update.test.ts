@@ -3,10 +3,17 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
+import { envWithoutGit } from "./copier-helpers";
+
 const repo = resolve(import.meta.dir, "..");
 
 function run(args: string[], cwd: string) {
-  const result = Bun.spawnSync(args, { cwd, stdout: "pipe", stderr: "pipe" });
+  const result = Bun.spawnSync(args, {
+    cwd,
+    env: envWithoutGit(),
+    stdout: "pipe",
+    stderr: "pipe"
+  });
   if (result.exitCode !== 0) {
     throw new Error(`${args.join(" ")} failed:\n${result.stderr.toString()}`);
   }
@@ -63,13 +70,13 @@ test("updates Python projects without losing custom mise tasks", async () => {
           "--vcs-ref",
           "v0.31.1",
           "--data",
-          "project_name=UpdateCheck",
+          "q000_project_name=UpdateCheck",
           "--data",
-          "ci=github",
+          "q000_ci=github",
           "--data",
-          "use_ai=false",
+          "q010_use_ai=false",
           "--data",
-          `use_python=${python}`,
+          `q005_use_python=${python}`,
           source,
           project
         ],

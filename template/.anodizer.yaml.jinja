@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://tj-smith47.github.io/anodizer/schema.json
+# Lean forge-release config: binaries + archives only. git-cliff owns CHANGELOG.md.
+version: 2
+project_name: {{ q000_project_slug }}
+dist: ./dist
+
+defaults:
+  targets:
+    - x86_64-unknown-linux-gnu
+    - aarch64-unknown-linux-gnu
+    - x86_64-apple-darwin
+    - aarch64-apple-darwin
+    - x86_64-pc-windows-msvc
+    - aarch64-pc-windows-msvc
+  cross: auto
+  archives:
+    - name_template: "{{ q000_project_slug }}-{% raw %}{{ Version }}-{{ Os }}-{{ Arch }}{% endraw %}"
+      formats: [tar.gz]
+      format_overrides:
+        - os: windows
+          formats: [zip]
+  crates:
+    tag_template: "{% raw %}v{{ Version }}{% endraw %}"
+
+changelog:
+  skip: true
+
+release:
+{% if q000_ci == 'gitlab' %}
+  provider: gitlab
+{% elif q000_ci == 'forgejo' %}
+  provider: gitea
+{% else %}
+  provider: github
+{% endif %}
+  on_failure: hold
+{% if q000_ci == 'gitlab' %}
+
+gitlab_urls:
+  use_job_token: true
+{% endif %}

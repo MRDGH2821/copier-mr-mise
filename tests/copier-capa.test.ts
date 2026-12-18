@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { stageTemplate } from "./copier-helpers";
+import { envWithoutGit, stageTemplate } from "./copier-helpers";
 
 type CapaAgent = { id: string; path?: string; type: string };
 type CapaPlugin = { id: string; type: string; def?: { repo?: string } };
@@ -32,13 +32,13 @@ function renderProject(source: string, project: string, data: string[]) {
     "--defaults",
     "--skip-tasks",
     "--data",
-    "project_name=CapaCheck"
+    "q000_project_name=CapaCheck"
   ];
   for (const item of data) {
     args.push("--data", item);
   }
   args.push(source, project);
-  const result = Bun.spawnSync(args);
+  const result = Bun.spawnSync(args, { env: envWithoutGit() });
   expect(result.exitCode, result.stderr.toString()).toBe(0);
 }
 
@@ -55,10 +55,10 @@ test("renders a project-local Capa config for each CI provider and AI gate", asy
         for (const useDocs of [false, true]) {
           const project = join(root, `${ci}-taste-${useTaste}-docs-${useDocs}`);
           renderProject(source, project, [
-            "use_ai=true",
-            `ci=${ci}`,
-            `use_taste_skill=${useTaste}`,
-            `use_docs=${useDocs}`
+            "q010_use_ai=true",
+            `q000_ci=${ci}`,
+            `q010_use_taste_skill=${useTaste}`,
+            `q001_use_docs=${useDocs}`
           ]);
 
           const configPath = join(project, ".config/capa/config.yaml");
@@ -95,8 +95,16 @@ test("renders a project-local Capa config for each CI provider and AI gate", asy
           expect(localRules.map((rule) => rule.path)).toEqual([
             "./rules/engineering.md",
             "./rules/commits.md",
-            "./rules/ai-artifacts.md"
+            "./rules/ai-artifacts.md",
+            "./rules/config-directory.md"
           ]);
+          const configDirRule = await readFile(
+            join(project, ".config/capa/rules/config-directory.md"),
+            "utf8"
+          );
+          expect(configDirRule).toContain("project-level `.config/`");
+          const readme = await readFile(join(project, "README.md"), "utf8");
+          expect(readme.includes("## Recommendations")).toBe(false);
           for (const rule of localRules) {
             expect(
               await Bun.file(join(capaRoot, rule.path ?? "")).exists()
@@ -162,12 +170,12 @@ test("renders a project-local Capa config for each CI provider and AI gate", asy
   }
 }, 600_000);
 
-test("omits the Capa stack when use_ai is disabled", async () => {
+test("omits the Capa stack when q010_use_ai is disabled", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-capa-off-"));
   try {
     const source = await stageTemplate(root);
     const project = join(root, "no-ai");
-    renderProject(source, project, ["use_ai=false", "ci=github"]);
+    renderProject(source, project, ["q010_use_ai=false", "q000_ci=github"]);
     expect(
       await Bun.file(join(project, ".config/capa/config.yaml")).exists()
     ).toBe(false);
@@ -180,13 +188,16 @@ test("omits the Capa stack when use_ai is disabled", async () => {
   }
 }, 120_000);
 
-test("use_rust renders the Cargo manifest without a starter library", async () => {
+test("q005_use_rust renders the Cargo manifest without a starter library", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-rust-"));
   try {
     const source = await stageTemplate(root);
     for (const enabled of [false, true]) {
       const project = join(root, `rust-${enabled}`);
-      renderProject(source, project, [`use_rust=${enabled}`, "use_ai=false"]);
+      renderProject(source, project, [
+        `q005_use_rust=${enabled}`,
+        "q010_use_ai=false"
+      ]);
       expect(await Bun.file(join(project, "Cargo.toml")).exists()).toBe(
         enabled
       );
