@@ -112,6 +112,18 @@ test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", asyn
       "github:tj-smith47/anodizer" in anodizerTools.tools ||
         "cargo:anodizer" in anodizerTools.tools
     ).toBe(true);
+
+    const contributing = await readFile(
+      join(project, "CONTRIBUTING.md"),
+      "utf8"
+    );
+    expect(contributing).toContain("## Releasing");
+    expect(contributing).toContain("same commit");
+    expect(contributing).toContain("release PR");
+    expect(contributing.toLowerCase()).toContain("merge commit");
+    expect(contributing.toLowerCase()).toContain("retarget");
+    expect(contributing).toContain("Rust CLI Release");
+    expect(contributing).toContain("v*");
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -139,6 +151,72 @@ test("CLI off omits anodizer release stack even with Rust on", async () => {
       await readFile(join(project, ".config/mise/conf.d/rust.toml"), "utf8")
     ) as { tools: Record<string, unknown> };
     expect("cargo-dist" in rustTools.tools).toBe(false);
+
+    const contributing = await readFile(
+      join(project, "CONTRIBUTING.md"),
+      "utf8"
+    );
+    expect(contributing.includes("## Releasing")).toBe(false);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
+
+test("Forgejo CLI on ships anodizer-only Rust CLI Release without packslip", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-cli-forgejo-"));
+  try {
+    const source = await stageTemplate(root);
+    const project = join(root, "cli-forgejo");
+    renderProject(source, project, [
+      "q000_ci=forgejo",
+      "q005_use_rust=true",
+      "q007_build_cli=true"
+    ]);
+
+    expect(
+      await Bun.file(
+        join(project, ".forgejo/workflows/rust-cli-release.yml")
+      ).exists()
+    ).toBe(true);
+    expect(
+      await Bun.file(
+        join(project, ".github/workflows/rust-cli-release.yml")
+      ).exists()
+    ).toBe(false);
+
+    const workflow = await readFile(
+      join(project, ".forgejo/workflows/rust-cli-release.yml"),
+      "utf8"
+    );
+    expect(workflow).toContain("name: Rust CLI Release");
+    expect(workflow).toMatch(/tags:\s*\n\s*-\s*v\*/);
+    expect(workflow.includes("workflow_dispatch")).toBe(false);
+    expect(workflow.includes("packslip")).toBe(false);
+    expect(workflow).toContain("anodizer-action@");
+
+    const anodizer = await readFile(join(project, ".anodizer.yaml"), "utf8");
+    expect(anodizer).toMatch(/provider:\s*gitea/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
+
+test("Forgejo CLI off omits Forgejo Rust CLI Release", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-cli-forgejo-off-"));
+  try {
+    const source = await stageTemplate(root);
+    const project = join(root, "cli-forgejo-off");
+    renderProject(source, project, [
+      "q000_ci=forgejo",
+      "q005_use_rust=true",
+      "q007_build_cli=false"
+    ]);
+
+    expect(
+      await Bun.file(
+        join(project, ".forgejo/workflows/rust-cli-release.yml")
+      ).exists()
+    ).toBe(false);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
