@@ -95,8 +95,16 @@ test("renders a project-local Capa config for each CI provider and AI gate", asy
           expect(localRules.map((rule) => rule.path)).toEqual([
             "./rules/engineering.md",
             "./rules/commits.md",
-            "./rules/ai-artifacts.md"
+            "./rules/ai-artifacts.md",
+            "./rules/config-directory.md"
           ]);
+          const configDirRule = await readFile(
+            join(project, ".config/capa/rules/config-directory.md"),
+            "utf8"
+          );
+          expect(configDirRule).toContain("project-level `.config/`");
+          const readme = await readFile(join(project, "README.md"), "utf8");
+          expect(readme.includes("## Recommendations")).toBe(false);
           for (const rule of localRules) {
             expect(
               await Bun.file(join(capaRoot, rule.path ?? "")).exists()
