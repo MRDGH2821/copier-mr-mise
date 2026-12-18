@@ -1,0 +1,37 @@
+---
+rust-cli-release:
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends curl ca-certificates tar libatomic1 git
+  cache:
+    key:
+      files:
+        - bin/mise
+        - .config/mise/config.toml
+      prefix: mise-debian13-${MISE_ARCH}
+    paths:
+      - .mise/installs/
+      - .mise/cache/
+  id_tokens:
+    SIGSTORE_ID_TOKEN:
+      aud: sigstore
+  image: jdxcode/mise:2026.12.10@sha256:0749d41c00102a3ae7030fd96789974dab72838b69d013541c651a77b38045ed
+  needs:
+    - artifacts: true
+      job: detect-arch
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v/
+  script:
+    - ./bin/mise install
+    - ./bin/mise exec -- anodizer release --clean
+    - export PATH="$HOME/.local/bin:$PATH"
+    - curl -fsSL https://packslip.sh | sh
+    - >
+      packslip create
+      --bin {{ q000_project_slug }}
+      --source-repo "$CI_PROJECT_URL"
+      --tag "$CI_COMMIT_TAG"
+      --out packslip
+      dist/{{ q000_project_slug }}-*.tar.gz
+      dist/{{ q000_project_slug }}-*.zip
+    - ./bin/mise exec -- glab release upload "$CI_COMMIT_TAG" packslip/packslip.sigstore.json
+  stage: deploy

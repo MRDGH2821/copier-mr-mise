@@ -34,3 +34,8 @@ release:
   provider: github
 {% endif %}
   on_failure: hold
+{% if q000_ci == 'gitlab' %}
+
+gitlab_urls:
+  use_job_token: true
+{% endif %}
