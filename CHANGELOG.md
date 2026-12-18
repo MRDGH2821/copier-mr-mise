@@ -4,6 +4,79 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.37.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.36.0..v0.37.0) - 2026-12-18
+
+### Bug Fixes
+
+- **(copier)** only ryl-format migration YAMLs that exist - ([a067076](https://github.com/MRDGH2821/copier-mr-mise/commit/a0670763bec0dba230e24c138f681868ec0657ee)) - MRDGH2821
+- **(copier)** format only existing migration YAML with ryl - ([17e3b33](https://github.com/MRDGH2821/copier-mr-mise/commit/17e3b33f62147363b2bc36f4d9171431e8c96aae)) - MRDGH2821
+
+### Documentation
+
+- **(copier)** add CLI release stack glossary terms - ([ead5b97](https://github.com/MRDGH2821/copier-mr-mise/commit/ead5b97850aaef29f66f93de77e61ca6951f5bc5)) - MRDGH2821
+- **(copier)** add CLI Releasing section to generated CONTRIBUTING - ([eb22807](https://github.com/MRDGH2821/copier-mr-mise/commit/eb22807b20c974a6cd2e45fbf8945fba140a40e7)) - MRDGH2821
+- **(copier)** align prepare-release with PR/tag release flow - ([711d403](https://github.com/MRDGH2821/copier-mr-mise/commit/711d40307a8bcefe71b0dfb233da6e574c8b614a)) - MRDGH2821
+- **(copier)** keep prepare-release skill free of anodizer - ([ae435b4](https://github.com/MRDGH2821/copier-mr-mise/commit/ae435b4692886b59980dddb8daf0b28d6c22e7a2)) - MRDGH2821
+- **(copier)** document config-directory capa rule - ([78e5af6](https://github.com/MRDGH2821/copier-mr-mise/commit/78e5af6487d572c50f1c054255d0a12ededf2128)) - MRDGH2821
+- **(hk)** sync hk 2.17.0 import, version, and step docs - ([c5d6861](https://github.com/MRDGH2821/copier-mr-mise/commit/c5d6861aef8c048e395e2df832be1b1c14336701)) - MRDGH2821
+- align Copier question names with q-prefixed keys - ([9ae2a41](https://github.com/MRDGH2821/copier-mr-mise/commit/9ae2a419040a851f9d70a0c404b3d01e099bceee)) - MRDGH2821
+
+### Features
+
+- **(copier)** add question about building cli - ([9cc906c](https://github.com/MRDGH2821/copier-mr-mise/commit/9cc906cfcf8b850d8d1e42fee1988163a8931dc3)) - MRDGH2821
+- **(copier)** add computed project_slug for package naming - ([5eb0073](https://github.com/MRDGH2821/copier-mr-mise/commit/5eb007309f1afc5492094f92960e03f9bfab4058)) - MRDGH2821
+- **(copier)** replace cargo-dist CLI stack with lean anodizer - ([7d574f5](https://github.com/MRDGH2821/copier-mr-mise/commit/7d574f5356c0c9d35e548e73079a3a09d5b186f7)) - MRDGH2821
+- **(copier)** add Forgejo tag-only Rust CLI Release without packslip - ([c0f8eef](https://github.com/MRDGH2821/copier-mr-mise/commit/c0f8eefdc377319e6449a9b520b034fa8c1cdca4)) - MRDGH2821
+- **(copier)** add GitLab Rust CLI Release with packslip OIDC - ([c5f90c5](https://github.com/MRDGH2821/copier-mr-mise/commit/c5f90c56dbceae7d9fd1a78d6c077706bcbed304)) - MRDGH2821
+- **(copier)** gate Rust CLI Release guidance as a Capa rule - ([0ecd523](https://github.com/MRDGH2821/copier-mr-mise/commit/0ecd523759fca8378d771622e53cbf63eb1febc5)) - MRDGH2821
+- **(copier)** add capa config-directory rule - ([6331fec](https://github.com/MRDGH2821/copier-mr-mise/commit/6331fec99c44211acda891c380326e3f9660908a)) - MRDGH2821
+- **(github)** set cargo-tests workflow display name to Cargo Multiplatform Test - ([0534e9f](https://github.com/MRDGH2821/copier-mr-mise/commit/0534e9f28651aa1e9ca89c2dc065da9edef5109a)) - MRDGH2821
+- **(github)** add packslip two-job sign to Rust CLI Release - ([1b25659](https://github.com/MRDGH2821/copier-mr-mise/commit/1b256597169550db0b5716bce8e4d510988488c0)) - MRDGH2821
+- add ai plugins for making cli - ([c34c6c7](https://github.com/MRDGH2821/copier-mr-mise/commit/c34c6c76160246989f36a177c791eb6ac9596499)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- **(copier)** format capa config before restore - ([0735e39](https://github.com/MRDGH2821/copier-mr-mise/commit/0735e39888e5cf7b27e0ff1c88dbc31651dbe71e)) - MRDGH2821
+- **(copier)** merge #101 slug and GitHub Rust CLI Release - ([07361e0](https://github.com/MRDGH2821/copier-mr-mise/commit/07361e0df3108118933bccf6f8c07779e5198a4f)) - MRDGH2821
+- **(copier)** merge #102 Cargo Multiplatform Test naming - ([66ffdf0](https://github.com/MRDGH2821/copier-mr-mise/commit/66ffdf04fbed8b59575c9dccdc0f529092f1727c)) - MRDGH2821
+- **(cspell)** update word list - ([2b0f906](https://github.com/MRDGH2821/copier-mr-mise/commit/2b0f9067cc9d75520068ea510c74bbb3045648a1)) - MRDGH2821
+- add cargo releases & packslip sigstore - ([f226cef](https://github.com/MRDGH2821/copier-mr-mise/commit/f226cefce5ac6ff0d34359a74b09b0bddb1ea562)) - MRDGH2821
+- merge pull request #109 from MRDGH2821/MRDGH2821/feat/anodizer-cli-release-fix-authors - ([2c7f99d](https://github.com/MRDGH2821/copier-mr-mise/commit/2c7f99ddc1a4cded21fe2f0771acf40cbc7b895d)) - Mihir Rabade
+
+### Refactoring
+
+- **(copier)** prefix question keys with q for Jinja-safe names - ([adfb633](https://github.com/MRDGH2821/copier-mr-mise/commit/adfb63399355dd01bf7b0bc4ddc32a0bce48a107)) - MRDGH2821
+- **(copier)** move .config/ recommendation into capa rule - ([ccaaffa](https://github.com/MRDGH2821/copier-mr-mise/commit/ccaaffa5ae7baeb19866b573c3daca6833ad0020)) - MRDGH2821
+- rename question keys - ([8dd2f17](https://github.com/MRDGH2821/copier-mr-mise/commit/8dd2f1795d6a1fb048445f93f3b335b1ca2e9de3)) - MRDGH2821
+- move anodizer in rust.toml - ([1868083](https://github.com/MRDGH2821/copier-mr-mise/commit/18680831b5591ca5535f2f726924348c7570424e)) - MRDGH2821
+
+### Revert
+
+- **(copier)** drop prepare-release skill release-flow edits - ([b297818](https://github.com/MRDGH2821/copier-mr-mise/commit/b297818d93f109b1262d2a6b447a285bd4489b23)) - MRDGH2821
+
+### Tests
+
+- **(copier)** use q-prefixed answer keys in copy fixtures - ([b5ffa50](https://github.com/MRDGH2821/copier-mr-mise/commit/b5ffa50100652c2bd651ddf0ed3b89f25c762f71)) - MRDGH2821
+- **(copier)** cover CLI on/off anodizer release render - ([f5c9c6d](https://github.com/MRDGH2821/copier-mr-mise/commit/f5c9c6da09b2748c281acc4030153d28c39a07dc)) - MRDGH2821
+- **(copier)** isolate Copier test spawns from hook GIT_* env - ([bdcd110](https://github.com/MRDGH2821/copier-mr-mise/commit/bdcd110e60025aad88830861ca6f021db0f038ce)) - MRDGH2821
+- **(copier)** cover Cargo Multiplatform Test name and CLI gating - ([2c1c865](https://github.com/MRDGH2821/copier-mr-mise/commit/2c1c86587751786d9fcad9f7e547212ac2f11577)) - MRDGH2821
+- **(copier)** assert packslip slug globs on GitHub Rust CLI Release - ([c55cc82](https://github.com/MRDGH2821/copier-mr-mise/commit/c55cc8246d957cef5cf8b0adbd97e9dbb36c4bd0)) - MRDGH2821
+- **(copier)** cover Forgejo CLI release and CONTRIBUTING Releasing - ([8b98a39](https://github.com/MRDGH2821/copier-mr-mise/commit/8b98a392042b25b43b4d77a80f9c03fa8310a884)) - MRDGH2821
+- **(copier)** cover GitLab CLI release and prepare-release skill text - ([ac151c5](https://github.com/MRDGH2821/copier-mr-mise/commit/ac151c5caf2e11b782dc612c15d541fa26af6181)) - MRDGH2821
+- **(copier)** cover capa rust-cli-release rule gate and generic skill - ([f0b1704](https://github.com/MRDGH2821/copier-mr-mise/commit/f0b1704a06afb0881e13fffa22bc515f26113cdc)) - MRDGH2821
+- **(copier)** cover config-directory rule render - ([6609e6a](https://github.com/MRDGH2821/copier-mr-mise/commit/6609e6afbf81380c1995122568b1f49017f0a617)) - MRDGH2821
+- **(copier)** update rust anodizer config coverage - ([42958ea](https://github.com/MRDGH2821/copier-mr-mise/commit/42958ea84480a47ae5e64d7481bd9bceb4bda0ae)) - MRDGH2821
+
+### Build
+
+- **(mise)** update versions - ([b0202fb](https://github.com/MRDGH2821/copier-mr-mise/commit/b0202fb97272f61b752767c10fb53b89c615c39e)) - MRDGH2821
+
+### Ci
+
+- update refs - ([aeab015](https://github.com/MRDGH2821/copier-mr-mise/commit/aeab0150b6b4dd35ee281e18627822feb8905614)) - MRDGH2821
+
+---
+
 ## [0.36.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.35.4..v0.36.0) - 2026-12-16
 
 ### Features
