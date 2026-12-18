@@ -3,10 +3,17 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
+import { withoutGitDirEnv } from "./copier-helpers";
+
 const repo = resolve(import.meta.dir, "..");
 
 function run(args: string[], cwd: string) {
-  const result = Bun.spawnSync(args, { cwd, stdout: "pipe", stderr: "pipe" });
+  const result = Bun.spawnSync(args, {
+    cwd,
+    env: withoutGitDirEnv(),
+    stdout: "pipe",
+    stderr: "pipe"
+  });
   if (result.exitCode !== 0) {
     throw new Error(`${args.join(" ")} failed:\n${result.stderr.toString()}`);
   }
