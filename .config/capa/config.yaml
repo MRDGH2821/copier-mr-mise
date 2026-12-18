@@ -68,6 +68,11 @@ rules:
     id: ai-artifacts
     path: ../../template/.config/capa/rules/ai-artifacts.md
     type: local
+  - alwaysApply: true
+    description: Prefer project-level .config/ for app configuration
+    id: config-directory
+    path: ../../template/.config/capa/rules/config-directory.md
+    type: local
 servers:
   - def:
       args:

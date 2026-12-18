@@ -182,6 +182,7 @@ Read the relevant rule before acting:
 - Recording AI-assisted work: `.config/capa/rules/ai-logs.md`.
 - Reviewing on behalf of a human: `.config/capa/rules/ai-reviews.md`.
 - Using mise or hk, or running project checks: `.config/capa/rules/tooling.md`.
+- Adding app or library config resolution: `.config/capa/rules/config-directory.md`.
 
 ### Dependencies
 
@@ -260,3 +261,19 @@ Use the default triage labels. See `docs/agents/triage-labels.md`.
 
 Use a single-context glossary and ADR layout. See `docs/agents/domain.md`.
 <!-- capa:end:agent-skills -->
+
+<!-- capa:start:rule:config-directory -->
+## Configuration directory
+
+If this project is a tool, CLI, or library that reads its own configuration,
+support resolving it from a project-level `.config/` directory
+(e.g. `.config/<project-slug>.toml`) alongside any other locations you accept.
+It keeps consumers' repo roots tidy and follows an emerging cross-ecosystem
+convention:
+
+- <https://github.com/numtide/prj-spec> — project directory specification
+- <https://dot-config.github.io/> — the `.config/` directory convention
+- <https://github.com/pi0/config-dir> — reference implementation for resolving it
+
+Verify fit against maintained source and configuration before following it.
+<!-- capa:end:rule:config-directory -->

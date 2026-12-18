@@ -93,6 +93,11 @@ rules:
     id: ai-artifacts
     path: ./rules/ai-artifacts.md
     type: local
+  - alwaysApply: true
+    description: Prefer project-level .config/ for app configuration
+    id: config-directory
+    path: ./rules/config-directory.md
+    type: local
     {% if q007_build_cli %}
   - alwaysApply: true
     description: Rust CLI Release bump, tag, and PR flow
