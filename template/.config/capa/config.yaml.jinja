@@ -93,6 +93,13 @@ rules:
     id: ai-artifacts
     path: ./rules/ai-artifacts.md
     type: local
+    {% if q007_build_cli %}
+  - alwaysApply: true
+    description: Rust CLI Release bump, tag, and PR flow
+    id: rust-cli-release
+    path: ./rules/rust-cli-release.md
+    type: local
+    {% endif %}
 servers:
   - def:
       args:
