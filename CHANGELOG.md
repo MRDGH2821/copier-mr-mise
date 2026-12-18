@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.37.3](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.2..v0.37.3) - 2026-12-18
+
+### Bug Fixes
+
+- fix config syntax - ([2b32481](https://github.com/MRDGH2821/copier-mr-mise/commit/2b324814a13de56999529267ee7ab881709d3d31)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #110 from MRDGH2821/chore/release-v0.37.0 - ([a8c5efe](https://github.com/MRDGH2821/copier-mr-mise/commit/a8c5efe197ab0f8ace91792a64e99191c2e77668)) - Mihir Rabade
+
+### Build
+
+- **(mise)** update tools - ([8eb6a30](https://github.com/MRDGH2821/copier-mr-mise/commit/8eb6a300b7bfad197f0386b22389e4033e6a3f40)) - MRDGH2821
+
+---
+
 ## [0.37.2](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.1..v0.37.2) - 2026-12-18
 
 ### Bug Fixes
