@@ -14,11 +14,11 @@ defaults:
     - aarch64-pc-windows-msvc
   cross: auto
   archives:
-    - name_template: "{{ q000_project_slug }}-{% raw %}{{ Version }}-{{ Os }}-{{ Arch }}{% endraw %}"
-      formats: [tar.gz]
-      format_overrides:
-        - os: windows
-          formats: [zip]
+    name_template: "{{ q000_project_slug }}-{% raw %}{{ Version }}-{{ Os }}-{{ Arch }}{% endraw %}"
+    formats: [tar.gz]
+    format_overrides:
+      - os: windows
+        formats: [zip]
   crates:
     tag_template: "{% raw %}v{{ Version }}{% endraw %}"
 
@@ -34,8 +34,8 @@ release:
   provider: github
 {% endif %}
   on_failure: hold
-{% if q000_ci == 'gitlab' %}
 
+{% if q000_ci == 'gitlab' %}
 gitlab_urls:
   use_job_token: true
 {% endif %}
