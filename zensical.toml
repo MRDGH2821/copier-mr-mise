@@ -25,6 +25,8 @@ nav = [
     { "Design of Optional Stacks" = "explanation/optional-stacks.md" }
   ] }
 ]
+repo_name = "MRDGH2821/copier-mr-mise"
+repo_url = "https://github.com/MRDGH2821/copier-mr-mise"
 site_name = "MRDGH2821's Copier Mise Template"
 site_url = "https://mrdgh2821.github.io/copier-mr-mise/"
 

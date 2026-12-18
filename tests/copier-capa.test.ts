@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { envWithoutGit, stageTemplate } from "./copier-helpers";
+import { renderCopierProject, stageTemplate } from "./copier-helpers";
 
 type CapaAgent = { id: string; path?: string; type: string };
 type CapaPlugin = { id: string; type: string; def?: { repo?: string } };
@@ -23,23 +23,10 @@ type CapaConfig = {
 const providers = ["github", "gitlab", "forgejo"] as const;
 
 function renderProject(source: string, project: string, data: string[]) {
-  const args = [
-    "uvx",
-    "--from",
-    "copier",
-    "copier",
-    "copy",
-    "--defaults",
-    "--skip-tasks",
-    "--data",
-    "q000_project_name=CapaCheck"
-  ];
-  for (const item of data) {
-    args.push("--data", item);
-  }
-  args.push(source, project);
-  const result = Bun.spawnSync(args, { env: envWithoutGit() });
-  expect(result.exitCode, result.stderr.toString()).toBe(0);
+  renderCopierProject(source, project, [
+    "q000_project_name=CapaCheck",
+    ...data
+  ]);
 }
 
 function ids(entries: { id: string }[]) {

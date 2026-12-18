@@ -3,30 +3,23 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { envWithoutGit, stageTemplate } from "./copier-helpers";
+import { renderCopierProject, stageTemplate } from "./copier-helpers";
 
-function renderProject(source: string, project: string, data: string[]) {
-  const args = [
-    "uvx",
-    "--from",
-    "copier",
-    "copier",
-    "copy",
-    "--defaults",
-    "--skip-tasks",
-    "--data",
+function renderCliProject(source: string, project: string, data: string[]) {
+  renderCopierProject(source, project, [
     "q000_project_name=My Cool.CLI_App",
-    "--data",
     "q000_ci=github",
-    "--data",
-    "q010_use_ai=false"
-  ];
-  for (const item of data) {
-    args.push("--data", item);
-  }
-  args.push(source, project);
-  const result = Bun.spawnSync(args, { env: envWithoutGit() });
-  expect(result.exitCode, result.stderr.toString()).toBe(0);
+    "q010_use_ai=false",
+    ...data
+  ]);
+}
+
+async function readRustTools(project: string) {
+  const contents = await readFile(
+    join(project, ".config/mise/conf.d/rust.toml"),
+    "utf8"
+  );
+  return Bun.TOML.parse(contents) as { tools: Record<string, unknown> };
 }
 
 const expectedSlug = "my-cool-cli-app";
@@ -48,7 +41,7 @@ test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", asyn
   try {
     const source = await stageTemplate(root);
     const project = join(root, "cli-on");
-    renderProject(source, project, [
+    renderCliProject(source, project, [
       "q005_use_rust=true",
       "q007_build_cli=true"
     ]);
@@ -99,9 +92,7 @@ test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", asyn
       /packslip:[\s\S]*permissions:[\s\S]*contents:\s*read/
     );
 
-    const rustTools = Bun.TOML.parse(
-      await readFile(join(project, ".config/mise/conf.d/rust.toml"), "utf8")
-    ) as { tools: Record<string, unknown> };
+    const rustTools = await readRustTools(project);
     expect("cargo-dist" in rustTools.tools).toBe(false);
     expect(
       "github:tj-smith47/anodizer" in rustTools.tools ||
@@ -134,7 +125,7 @@ test("CLI off omits anodizer release stack even with Rust on", async () => {
   try {
     const source = await stageTemplate(root);
     const project = join(root, "cli-off");
-    renderProject(source, project, [
+    renderCliProject(source, project, [
       "q005_use_rust=true",
       "q007_build_cli=false"
     ]);
@@ -147,9 +138,7 @@ test("CLI off omits anodizer release stack even with Rust on", async () => {
       expect(await Bun.file(join(project, relativePath)).exists()).toBe(false);
     }
 
-    const rustTools = Bun.TOML.parse(
-      await readFile(join(project, ".config/mise/conf.d/rust.toml"), "utf8")
-    ) as { tools: Record<string, unknown> };
+    const rustTools = await readRustTools(project);
     expect("cargo-dist" in rustTools.tools).toBe(false);
     expect("github:tj-smith47/anodizer" in rustTools.tools).toBe(false);
 
@@ -168,7 +157,7 @@ test("Forgejo CLI on ships anodizer-only Rust CLI Release without packslip", asy
   try {
     const source = await stageTemplate(root);
     const project = join(root, "cli-forgejo");
-    renderProject(source, project, [
+    renderCliProject(source, project, [
       "q000_ci=forgejo",
       "q005_use_rust=true",
       "q007_build_cli=true"
@@ -207,7 +196,7 @@ test("Forgejo CLI off omits Forgejo Rust CLI Release", async () => {
   try {
     const source = await stageTemplate(root);
     const project = join(root, "cli-forgejo-off");
-    renderProject(source, project, [
+    renderCliProject(source, project, [
       "q000_ci=forgejo",
       "q005_use_rust=true",
       "q007_build_cli=false"
@@ -228,7 +217,7 @@ test("GitLab CLI on ships Rust CLI Release with packslip OIDC", async () => {
   try {
     const source = await stageTemplate(root);
     const project = join(root, "cli-gitlab");
-    renderProject(source, project, [
+    renderCliProject(source, project, [
       "q000_ci=gitlab",
       "q005_use_rust=true",
       "q007_build_cli=true"
@@ -270,7 +259,7 @@ test("GitLab CLI off omits GitLab Rust CLI Release", async () => {
   try {
     const source = await stageTemplate(root);
     const project = join(root, "cli-gitlab-off");
-    renderProject(source, project, [
+    renderCliProject(source, project, [
       "q000_ci=gitlab",
       "q005_use_rust=true",
       "q007_build_cli=false"
@@ -291,7 +280,7 @@ test("CLI on with AI ships capa rust-cli-release rule", async () => {
   try {
     const source = await stageTemplate(root);
     const project = join(root, "cli-capa-on");
-    renderProject(source, project, [
+    renderCliProject(source, project, [
       "q005_use_rust=true",
       "q007_build_cli=true",
       "q010_use_ai=true"
@@ -322,7 +311,7 @@ test("CLI off with AI omits capa rust-cli-release rule", async () => {
   try {
     const source = await stageTemplate(root);
     const project = join(root, "cli-capa-off");
-    renderProject(source, project, [
+    renderCliProject(source, project, [
       "q005_use_rust=true",
       "q007_build_cli=false",
       "q010_use_ai=true"
