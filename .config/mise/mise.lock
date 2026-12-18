@@ -407,74 +407,74 @@ url_api = "https://api.github.com/repos/editorconfig-checker/editorconfig-checke
 provenance = "github-attestations"
 
 [[tools.gh]]
-version = "2.107.0"
+version = "2.108.0"
 backend = "aqua:cli/cli"
-specifiers = ["2.107.0"]
+specifiers = ["2.108.0"]
 
 [tools.gh."platforms.linux-arm64"]
-checksum = "sha256:2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566910"
+checksum = "sha256:46bb1b078dc84ce817b6a14dc1eeb3e1d7c7e6c16f61a84b73ed8a2f4466df02"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606301"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-arm64-musl"]
-checksum = "sha256:2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566910"
+checksum = "sha256:46bb1b078dc84ce817b6a14dc1eeb3e1d7c7e6c16f61a84b73ed8a2f4466df02"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606301"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64"]
-checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
+checksum = "sha256:09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606262"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64-baseline"]
-checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
+checksum = "sha256:09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606262"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64-musl"]
-checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
+checksum = "sha256:09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606262"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
+checksum = "sha256:09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606262"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-arm64"]
-checksum = "sha256:91e143fc21df77ec3130b7e68711f71075dd6aae330296f25fc8819a2f574fbe"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_arm64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567001"
+checksum = "sha256:1d64e18a3b08c9c22109179b4c7e71efee59851afdcf36a67f0dbedbb77dc509"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_arm64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606479"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-x64"]
-checksum = "sha256:fdaeb8bc75e2af94ef5beb57723c9d7521e546070479dffa370f98de95f006be"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567002"
+checksum = "sha256:6cbee34b495083414c5d24539741b1cd0628ac96f8ee1007ca205f1a4a3f50c4"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606430"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-x64-baseline"]
-checksum = "sha256:fdaeb8bc75e2af94ef5beb57723c9d7521e546070479dffa370f98de95f006be"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567002"
+checksum = "sha256:6cbee34b495083414c5d24539741b1cd0628ac96f8ee1007ca205f1a4a3f50c4"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606430"
 provenance = "github-attestations"
 
 [tools.gh."platforms.windows-x64"]
-checksum = "sha256:c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567091"
+checksum = "sha256:fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606619"
 provenance = "github-attestations"
 
 [tools.gh."platforms.windows-x64-baseline"]
-checksum = "sha256:c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135"
-url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567091"
+checksum = "sha256:fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606619"
 provenance = "github-attestations"
 
 [[tools.git-cliff]]
@@ -618,75 +618,75 @@ url = "https://github.com/MRDGH2821/Sort-Markdown-Tables/releases/download/v0.6.
 url_api = "https://api.github.com/repos/MRDGH2821/Sort-Markdown-Tables/releases/assets/638572241"
 
 [[tools."github:infragate/capa"]]
-version = "3.0.2"
+version = "3.1.0"
 backend = "github:infragate/capa"
-specifiers = ["3.0.2"]
+specifiers = ["3.1.0"]
 
 [tools."github:infragate/capa"."platforms.linux-arm64"]
-checksum = "sha256:8888a3924f8ac6c45c22785227edd6f4f79cf6787414e2745638fc77983ca696"
+checksum = "sha256:29bf7a85e8ece35284d30c5705edb1bfdd2401e21a2b6c06ef0e86ee5af7d2e5"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-aarch64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835829"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-aarch64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990757"
 
 [tools."github:infragate/capa"."platforms.linux-arm64-musl"]
-checksum = "sha256:8888a3924f8ac6c45c22785227edd6f4f79cf6787414e2745638fc77983ca696"
+checksum = "sha256:29bf7a85e8ece35284d30c5705edb1bfdd2401e21a2b6c06ef0e86ee5af7d2e5"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-aarch64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835829"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-aarch64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990757"
 
 [tools."github:infragate/capa"."platforms.linux-x64"]
-checksum = "sha256:70f1b59a811808fa5eb5e5ab5237f4c8f1e49ab37ee583c2514e3e0dad7a2556"
+checksum = "sha256:9ba23892dffe6cf1d99713f78192f3eab993d49b8d7ecf7c76c0544c6c9e482f"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835812"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990755"
 
 [tools."github:infragate/capa"."platforms.linux-x64-baseline"]
-checksum = "sha256:70f1b59a811808fa5eb5e5ab5237f4c8f1e49ab37ee583c2514e3e0dad7a2556"
+checksum = "sha256:9ba23892dffe6cf1d99713f78192f3eab993d49b8d7ecf7c76c0544c6c9e482f"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835812"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990755"
 
 [tools."github:infragate/capa"."platforms.linux-x64-musl"]
-checksum = "sha256:70f1b59a811808fa5eb5e5ab5237f4c8f1e49ab37ee583c2514e3e0dad7a2556"
+checksum = "sha256:9ba23892dffe6cf1d99713f78192f3eab993d49b8d7ecf7c76c0544c6c9e482f"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835812"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990755"
 
 [tools."github:infragate/capa"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:70f1b59a811808fa5eb5e5ab5237f4c8f1e49ab37ee583c2514e3e0dad7a2556"
+checksum = "sha256:9ba23892dffe6cf1d99713f78192f3eab993d49b8d7ecf7c76c0544c6c9e482f"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835812"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990755"
 
 [tools."github:infragate/capa"."platforms.macos-arm64"]
-checksum = "sha256:212f55e63fab417385aff118d4f32d1a5dd648670a4eae91b7aaa2041022b2bf"
+checksum = "sha256:073cf945f1ed16cc12ed337bff3eba03d59d91d5fa52c9c936fd204b68e08ae0"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-aarch64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835832"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-aarch64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990756"
 
 [tools."github:infragate/capa"."platforms.macos-x64"]
-checksum = "sha256:434a12ae233b8e110a026effdab952a098292cb47da2c1fb251d00f10837f126"
+checksum = "sha256:e2b44af2eb9c1532d1fe91d76f0613f31d0cf684f4ca734c6ab6354f4f10bc41"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-x86_64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835820"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990753"
 
 [tools."github:infragate/capa"."platforms.macos-x64-baseline"]
-checksum = "sha256:434a12ae233b8e110a026effdab952a098292cb47da2c1fb251d00f10837f126"
+checksum = "sha256:e2b44af2eb9c1532d1fe91d76f0613f31d0cf684f4ca734c6ab6354f4f10bc41"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-x86_64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835820"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990753"
 
 [tools."github:infragate/capa"."platforms.windows-x64"]
-checksum = "sha256:1c085ef56f6dceb050dda0c6f64298a7f6c9fb38491eb293e4594fc28ae48b26"
+checksum = "sha256:e8e5a762e6dea238b6408ad844d6702af8777649d6ac878a943016d559580cf9"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-x86_64-pc-windows-msvc.exe"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835824"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-pc-windows-msvc.exe"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990752"
 
 [tools."github:infragate/capa"."platforms.windows-x64-baseline"]
-checksum = "sha256:1c085ef56f6dceb050dda0c6f64298a7f6c9fb38491eb293e4594fc28ae48b26"
+checksum = "sha256:e8e5a762e6dea238b6408ad844d6702af8777649d6ac878a943016d559580cf9"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.0.2/capa-x86_64-pc-windows-msvc.exe"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/891835824"
+url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-pc-windows-msvc.exe"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990752"
 
 [[tools.hk]]
 version = "2.17.0"
@@ -1173,74 +1173,74 @@ url = "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0
 url_api = "https://api.github.com/repos/crate-ci/typos/releases/assets/815616739"
 
 [[tools.uv]]
-version = "0.13.15"
+version = "0.13.17"
 backend = "aqua:astral-sh/uv"
-specifiers = ["0.13.15"]
+specifiers = ["0.13.17"]
 
 [tools.uv."platforms.linux-arm64"]
-checksum = "sha256:9c7ffc5ef480251577f6388ef1c09b5d717a61df5b23bdbd03ebf63ee9102767"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648134"
+checksum = "sha256:2eefc2d3869caf3d37b709ac7c06b5edf41fedae286a0c0d98f62ee20f8980b4"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583295"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-arm64-musl"]
-checksum = "sha256:eab6756903bfbaf27015064efa62cf673666824af90cae099f5ba309005fd133"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648154"
+checksum = "sha256:3dbbf7b37a9d0af4522ac710a56b76217ee99679f4aded4b1ceb6f72ee37d825"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583316"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648597"
+checksum = "sha256:aed32e5d7f83da8d91dc5cd266791282eb2c4d0393ae825d26786d1cf72ac55c"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583713"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-baseline"]
-checksum = "sha256:0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648597"
+checksum = "sha256:aed32e5d7f83da8d91dc5cd266791282eb2c4d0393ae825d26786d1cf72ac55c"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583713"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-musl"]
-checksum = "sha256:9312d81a64fc84137f4dadcd7159dbe5d646abb5d1d409a7f3c5a3ba2f6eed3b"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648617"
+checksum = "sha256:fc144c577172cbfa374cba6d7c5495007e9d176cc8eea57b028797e8cce817d5"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583730"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:9312d81a64fc84137f4dadcd7159dbe5d646abb5d1d409a7f3c5a3ba2f6eed3b"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648617"
+checksum = "sha256:fc144c577172cbfa374cba6d7c5495007e9d176cc8eea57b028797e8cce817d5"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583730"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-arm64"]
-checksum = "sha256:fd5de59c5e2bb987ee79ecfc4176973a0ad0befa8a8833e2dbf09a17678a6c21"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648064"
+checksum = "sha256:12d7e5283a4107716389940d8b7b9eff3e5e8152edf3cf51b26d3a7b6736b4ab"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583241"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-x64"]
-checksum = "sha256:75e3ab5a3697d6dcc63c1a164d22e1737b7f3d14f81ee0a139eae6727f95def5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648527"
+checksum = "sha256:eb37547e938896bcaa35fb0d7e52b41cb5f62cf4e41f5ea5cc676216e8ef25ff"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583652"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-x64-baseline"]
-checksum = "sha256:75e3ab5a3697d6dcc63c1a164d22e1737b7f3d14f81ee0a139eae6727f95def5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648527"
+checksum = "sha256:eb37547e938896bcaa35fb0d7e52b41cb5f62cf4e41f5ea5cc676216e8ef25ff"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583652"
 provenance = "github-attestations"
 
 [tools.uv."platforms.windows-x64"]
-checksum = "sha256:acd56d3aa1f34368c52f7f5d3230abdf3e17f43247c396c0096821f5219b5c6c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648563"
+checksum = "sha256:36f0b1614657755db8782842a627bc56f293a6275cfc5d14fa2d62b215646a55"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583674"
 provenance = "github-attestations"
 
 [tools.uv."platforms.windows-x64-baseline"]
-checksum = "sha256:acd56d3aa1f34368c52f7f5d3230abdf3e17f43247c396c0096821f5219b5c6c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648563"
+checksum = "sha256:36f0b1614657755db8782842a627bc56f293a6275cfc5d14fa2d62b215646a55"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583674"
 provenance = "github-attestations"
 
 [[tools.yq]]
