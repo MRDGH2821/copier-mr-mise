@@ -33,7 +33,6 @@ const expectedSlug = "my-cool-cli-app";
 
 const cliArtifacts = [
   ".anodizer.yaml",
-  ".config/mise/conf.d/anodizer.toml",
   ".github/workflows/rust-cli-release.yml",
   ".github/workflows/cargo-tests.yml"
 ] as const;
@@ -104,14 +103,15 @@ test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", asyn
       await readFile(join(project, ".config/mise/conf.d/rust.toml"), "utf8")
     ) as { tools: Record<string, unknown> };
     expect("cargo-dist" in rustTools.tools).toBe(false);
-
-    const anodizerTools = Bun.TOML.parse(
-      await readFile(join(project, ".config/mise/conf.d/anodizer.toml"), "utf8")
-    ) as { tools: Record<string, unknown> };
     expect(
-      "github:tj-smith47/anodizer" in anodizerTools.tools ||
-        "cargo:anodizer" in anodizerTools.tools
+      "github:tj-smith47/anodizer" in rustTools.tools ||
+        "cargo:anodizer" in rustTools.tools
     ).toBe(true);
+    expect(
+      await Bun.file(
+        join(project, ".config/mise/conf.d/anodizer.toml")
+      ).exists()
+    ).toBe(false);
 
     const contributing = await readFile(
       join(project, "CONTRIBUTING.md"),
@@ -151,6 +151,7 @@ test("CLI off omits anodizer release stack even with Rust on", async () => {
       await readFile(join(project, ".config/mise/conf.d/rust.toml"), "utf8")
     ) as { tools: Record<string, unknown> };
     expect("cargo-dist" in rustTools.tools).toBe(false);
+    expect("github:tj-smith47/anodizer" in rustTools.tools).toBe(false);
 
     const contributing = await readFile(
       join(project, "CONTRIBUTING.md"),
