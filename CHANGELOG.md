@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.37.2](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.1..v0.37.2) - 2026-12-18
+
+### Bug Fixes
+
+- **(copier)** ignore false-positive Lychee action URL - ([7b833e3](https://github.com/MRDGH2821/copier-mr-mise/commit/7b833e39a0590dde4e7c96d5fefc92d0288ce210)) - MRDGH2821
+
+---
+
 ## [0.37.1](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.0..v0.37.1) - 2026-12-18
 
 ### Bug Fixes
