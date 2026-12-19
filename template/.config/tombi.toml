@@ -68,10 +68,8 @@ path = "https://raw.githubusercontent.com/infragate/capa/main/schema/capabilitie
 # tombi: format.rules.array-values-order = "ascending"
 include = [
   "**/.config/capa/config.toml",
-  "**/.config/capa/config.yaml",
-  "**/.config/capa/config.yml",
+  "**/capabilities.toml",
   ".config/capa/config.toml",
-  ".config/capa/config.yaml",
-  ".config/capa/config.yml"
+  "capabilities.toml"
 ]
 strict = false
