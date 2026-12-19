@@ -13,9 +13,14 @@ pre = "alpha.*"
 pre_bump_hooks = [
   "echo 'bumping from {{latest_tag|0.0.0}} to {{version_tag|0.0.1}}'",
   "bun pm version {{version}} --no-git-tag-version",
-{% endraw %}{% if q005_use_rust %}{% raw %}  "cargo set-version {{version}}",
-{% endraw %}{% endif %}{% if q005_use_python %}{% raw %}  "uv version {{version}} --no-sync",
-{% endraw %}{% endif %}{% raw %}  "bunx git-cliff -o CHANGELOG.md --tag {{version_tag}}",
+{% endraw %}
+{% if q005_use_rust %}
+  "cargo set-version {{ '{{version}}' }}",
+{% endif %}
+{% if q005_use_python %}
+  "uv version {{ '{{version}}' }} --no-sync",
+{% endif %}
+  "bunx git-cliff -o CHANGELOG.md --tag {{ '{{version_tag}}' }}",
   "hk fix CHANGELOG.md"
 ]
 pre_package_bump_hooks = []
@@ -45,6 +50,5 @@ authors = [{ signature = "ask.mrdgh2821@outlook.com", username = "MRDGH2821" }]
 owner = "MRDGH2821"
 path = "CHANGELOG.md"
 remote = "__FILL_ME_IN__"
-{% endraw %}
 repository = "{{ q000_project_name | lower | replace(' ', '-') }}"
 template = "remote"

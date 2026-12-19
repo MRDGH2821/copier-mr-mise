@@ -39,7 +39,8 @@ local python = new Group {
   }
 }
 
-{% endif %}{% if q005_use_rust %}
+{% endif %}
+{% if q005_use_rust %}
 local rust_linters = new Group {
   steps {
     // Serialize Cargo steps that rewrite sources or share the target directory.
@@ -50,7 +51,8 @@ local rust_linters = new Group {
   }
 }
 
-{% endif %}{% if q001_use_typst %}
+{% endif %}
+{% if q001_use_typst %}
 local typst = new Group {
   steps {
     ["tinymist"] = (Builtins.tinymist) { depends = "typstyle" }
@@ -58,7 +60,8 @@ local typst = new Group {
   }
 }
 
-{% endif %}local typescript = new Group {
+{% endif %}
+local typescript = new Group {
   steps {
     ["bun-check"] = Builtins.bun_check
     ["bun-test"] = Builtins.bun_test
@@ -87,7 +90,8 @@ local markdown = new Group {
       check = "designmd lint {{ '{{ files }}' }}"
       glob = List("DESIGN.md", "**/DESIGN.md")
     }
-{% endif %}  }
+{% endif %}
+  }
 }
 
 local repository_checks = new Group {
@@ -144,10 +148,16 @@ exclude =
 steps = new Mapping<String, Step | Group> {
   ["sorting"] = sorting
   ["config-files"] = config_files
-{% if q005_use_python %}  ["python"] = python
-{% endif %}{% if q005_use_rust %}  ["rust"] = rust_linters
-{% endif %}{% if q001_use_typst %}  ["typst"] = typst
-{% endif %}  ["typescript"] = typescript
+{% if q005_use_python %}
+  ["python"] = python
+{% endif %}
+{% if q005_use_rust %}
+  ["rust"] = rust_linters
+{% endif %}
+{% if q001_use_typst %}
+  ["typst"] = typst
+{% endif %}
+  ["typescript"] = typescript
   ["text-style"] = text_style
   ["markdown"] = markdown
   ["repository-checks"] = repository_checks

@@ -23,7 +23,8 @@ defaults:
     - x86_64-pc-windows-msvc
     - aarch64-pc-windows-msvc
 dist: ./dist
-{% if q000_ci == 'gitlab' %}gitlab_urls:
+{% if q000_ci == 'gitlab' %}
+gitlab_urls:
   use_job_token: true
 {% endif %}
 
@@ -31,9 +32,12 @@ project_name: {{ q000_project_slug }}
 
 release:
   on_failure: hold
-{% if q000_ci == 'gitlab' %}  provider: gitlab
-{% elif q000_ci == 'forgejo' %}  provider: gitea
-{% else %}  provider: github
+{% if q000_ci == 'gitlab' %}
+  provider: gitlab
+{% elif q000_ci == 'forgejo' %}
+  provider: gitea
+{% else %}
+  provider: github
 {% endif %}
 
 version: 2
