@@ -1,29 +1,23 @@
-providers:
-  - antigravity
-  - claude-code
-  - codex
-tools: []
+---
 agents:
   additional:
     - id: template-context
       path: ./instructions/template.md
       type: local
-      {% if q010_use_taste_skill %}
-    - id: ui-design
+{% if q010_use_taste_skill %}    - id: ui-design
       path: ./instructions/ui-design.md
       type: local
-      {% endif %}
-  base:
+{% endif %}  base:
     path: ./instructions/project.md
     type: local
 options:
   agentActivity: true
-  toolExposure: search
   requiresCommands:
     - cli: mise
       description: Dev tools, env vars, and tasks in one CLI
     - cli: hk
       description: Git hooks for linters and formatters
+  toolExposure: search
 plugins:
   - def:
       description: Agent skills for copier-mr-mise projects.
@@ -55,16 +49,12 @@ plugins:
       repo: oxsecurity/megalinter
     id: megalinter
     type: github
-    {% if q010_use_taste_skill %}
-  - def:
+{% if q010_use_taste_skill %}  - def:
       description: "Frontend design taste skills including brutalist, minimalist, soft, redesign, stitch, and more"
       repo: Leonxlnx/taste-skill
     id: taste-skill
     type: github
-    {% endif %}
-
-    {% if q000_ci == 'gitlab' %}
-  - def:
+{% endif %}{% if q000_ci == 'gitlab' %}  - def:
       repo: gitlab-org/ai/skills::.claude-plugin/plugins/glab
     id: glab
     type: gitlab
@@ -72,7 +62,10 @@ plugins:
       repo: gitlab-org/ai/skills::.claude-plugin/plugins/gitlab-pipeline-watch
     id: gitlab-pipeline-watch
     type: gitlab
-    {% endif %}
+{% endif %}providers:
+  - antigravity
+  - claude-code
+  - codex
 rules:
   - def:
       repo: multica-ai/andrej-karpathy-skills::.cursor/rules/karpathy-guidelines.mdc
@@ -98,13 +91,12 @@ rules:
     id: config-directory
     path: ./rules/config-directory.md
     type: local
-    {% if q007_build_cli %}
-  - alwaysApply: true
+{% if q007_build_cli %}  - alwaysApply: true
     description: Rust CLI Release bump, tag, and PR flow
     id: rust-cli-release
     path: ./rules/rust-cli-release.md
     type: local
-    {% endif %}
+{% endif %}
 servers:
   - def:
       args:
@@ -137,18 +129,15 @@ skills:
       repo: github/awesome-copilot@git-commit
     id: git-commit
     type: github
-    {% if q000_ci == 'github' %}
-  - def:
+{% if q000_ci == 'github' %}  - def:
       repo: cli/cli@gh
     id: gh
     type: github
-    {% endif %}
-  - def:
+{% endif %}  - def:
       repo: nullswan/atomic-commits@atomic-commits
     id: atomic-commits
     type: github
-    {% if q001_use_docs %}
-  - def:
+{% if q001_use_docs %}  - def:
       repo: github/awesome-copilot@documentation-writer
     id: documentation-writer
     type: github
@@ -156,9 +145,7 @@ skills:
       repo: amelnagdy/guard-skills@docs-guard
     id: docs-guard
     type: github
-    {% endif %}
-    {% if q007_build_cli %}
-  - def:
+{% endif %}{% if q007_build_cli %}  - def:
       repo: pproenca/dot-skills::skills/.experimental/cli-for-agents
     id: cli-for-agents
     type: github
@@ -166,4 +153,4 @@ skills:
       repo: pproenca/dot-skills::skills/.experimental/unix-cli
     id: unix-cli
     type: github
-    {% endif %}
+{% endif %}tools: []
