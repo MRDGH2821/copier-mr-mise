@@ -7,15 +7,28 @@ include = ["cog.toml"]
 
 [[schemas]]
 path = "https://schemastore.org/treefmt.json"
-include = ["treefmt.toml"]
+# tombi: format.rules.array-values-order = "ascending"
+include = [
+  "**/.config/treefmt.toml",
+  "**/treefmt.toml",
+  ".config/treefmt.toml",
+  "treefmt.toml"
+]
 
 [[schemas]]
 path = "https://www.schemastore.org/ryl.json"
-include = ["ryl.toml"]
+# tombi: format.rules.array-values-order = "ascending"
+include = ["**/.config/ryl.toml", "**/ryl.toml", ".config/ryl.toml", "ryl.toml"]
 
 [[schemas]]
 path = "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/packages/cspell-types/cspell.schema.json"
-include = ["cspell.config.toml"]
+# tombi: format.rules.array-values-order = "ascending"
+include = [
+  "**/.config/cspell.config.toml",
+  "**/cspell.config.toml",
+  ".config/cspell.config.toml",
+  "cspell.config.toml"
+]
 
 [[schemas]]
 path = "https://mise.jdx.dev/schema/mise.json"
@@ -52,5 +65,13 @@ include = ["bunfig.toml"]
 
 [[schemas]]
 path = "https://raw.githubusercontent.com/infragate/capa/main/schema/capabilities.schema.json"
-include = ["**/.config/capa/config.toml"]
+# tombi: format.rules.array-values-order = "ascending"
+include = [
+  "**/.config/capa/config.toml",
+  "**/.config/capa/config.yaml",
+  "**/.config/capa/config.yml",
+  ".config/capa/config.toml",
+  ".config/capa/config.yaml",
+  ".config/capa/config.yml"
+]
 strict = false
