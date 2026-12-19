@@ -4,6 +4,34 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.37.4](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.3..v0.37.4) - 2026-12-19
+
+### Bug Fixes
+
+- **(copier)** avoid trim_blocks newline joins in templates - ([0b6f1ce](https://github.com/MRDGH2821/copier-mr-mise/commit/0b6f1ce2d097890bdc1cf81e84092b27faa92dd2)) - MRDGH2821
+
+### Documentation
+
+- **(copier)** add Jinja whitespace research and prototype - ([89ce60b](https://github.com/MRDGH2821/copier-mr-mise/commit/89ce60b9a4df87b64850697c0784478dfa0bbb80)) - MRDGH2821
+- **(copier)** remove throwaway Jinja whitespace prototype - ([c43381e](https://github.com/MRDGH2821/copier-mr-mise/commit/c43381e0cb164b0faef1aac5137db56c42711cd2)) - MRDGH2821
+- record AI-assisted template rendering work - ([81e1d64](https://github.com/MRDGH2821/copier-mr-mise/commit/81e1d64cb3d1c2abd84588af8b565e59ce7b1d07)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #111 from MRDGH2821/MRDGH2821/chore/release-v0.37.3 - ([11cc5d4](https://github.com/MRDGH2821/copier-mr-mise/commit/11cc5d4529d46cf901bf4088cf483f582b3d3bfe)) - Mihir Rabade
+- merge pull request #112 from MRDGH2821/MRDGH2821/fix/template-render-formatting - ([700cc5e](https://github.com/MRDGH2821/copier-mr-mise/commit/700cc5eb7048dbf9a492cfa9d73e09a095dbf21a)) - Mihir Rabade
+
+### Style
+
+- **(copier)** sync rendered YAML formatting - ([9b8a792](https://github.com/MRDGH2821/copier-mr-mise/commit/9b8a7927c4927c3e75271c29c66064db4114f7d4)) - MRDGH2821
+- **(copier)** sync rendered TOML formatting - ([6661037](https://github.com/MRDGH2821/copier-mr-mise/commit/6661037d31f3c83139e0b81d9b87c21ee49c4788)) - MRDGH2821
+- **(copier)** remove rendered README trailing blank line - ([a1131ce](https://github.com/MRDGH2821/copier-mr-mise/commit/a1131ce3d32dc5f199f469e93f63f96860d80fcb)) - MRDGH2821
+- **(copier)** put Jinja block tags on own lines in capa config - ([ab72f4b](https://github.com/MRDGH2821/copier-mr-mise/commit/ab72f4b2b38bcef91831b435cbbbd00699bf748e)) - MRDGH2821
+- **(copier)** put Jinja block tags on own lines in remaining templates - ([ba65dfa](https://github.com/MRDGH2821/copier-mr-mise/commit/ba65dfaf3f0b1b4b5806f2de97db33c9a7870dde)) - MRDGH2821
+- **(hk)** align rendered hk.pkl import spacing - ([73a6664](https://github.com/MRDGH2821/copier-mr-mise/commit/73a66643a95a3ab65f0b5bc16fa8f62fd3936b9c)) - MRDGH2821
+
+---
+
 ## [0.37.3](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.2..v0.37.3) - 2026-12-18
 
 ### Bug Fixes
