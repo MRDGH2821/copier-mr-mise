@@ -24,9 +24,27 @@ Generated projects use the paths as written.
 Many tooling files exist at the **root** (this repo) **and** under `template/` (generated projects). When you change a shared config, update both copies.
 Keep shared policies in `template/.config/capa/rules/`; the root Capa configuration uses them directly. Keep Copier maintenance instructions in `.config/capa/instructions/repository.md`.
 
-**Jinja templates** (do not break Copier syntax): `template/.config/capa/config.toml.jinja`, `template/.config/hk.pkl.jinja`, `template/.v8rignore.jinja`, `template/Cargo.toml.jinja`, `template/README.md.jinja`, `template/cog.toml.jinja`, `template/package.json.jinja`, `template/pyproject.toml.jinja`, `template/{{_copier_conf.answers_file}}.jinja`.
+**Jinja templates** (do not break Copier syntax):
 
-**Copier answers** (`copier.yml`): `q000_project_name`, `q000_ci` (`github`, `gitlab`, or `forgejo`), `q010_use_ai`, and `q010_use_taste_skill` (available only when `q010_use_ai` is enabled). Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and skills from `.config/capa/config.toml`.
+- `template/.anodizer.yaml.jinja`
+- `template/.config/capa/config.yaml.jinja`
+- `template/.config/hk.pkl.jinja`
+- `template/.config/mise/conf.d/rust.toml.jinja`
+- `template/.forgejo/workflows/rust-cli-release.yml.jinja`
+- `template/.github/workflows/rust-cli-release.yml.jinja`
+- `template/.gitlab/workflows/rust-cli-release.yml.jinja`
+- `template/.v8rignore.jinja`
+- `template/CONTRIBUTING.md.jinja`
+- `template/Cargo.toml.jinja`
+- `template/README.md.jinja`
+- `template/cog.toml.jinja`
+- `template/docs/src/index.md.jinja`
+- `template/package.json.jinja`
+- `template/pyproject.toml.jinja`
+- `template/zensical.toml.jinja`
+- `template/{{_copier_conf.answers_file}}.jinja`
+
+**Copier answers** (`copier.yml`): `q000_project_name`, `q000_ci` (`github`, `gitlab`, or `forgejo`), `q010_use_ai`, and `q010_use_taste_skill` (available only when `q010_use_ai` is enabled). Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and skills from `.config/capa/config.yaml`.
 
 **Template syntax errors:**
 
