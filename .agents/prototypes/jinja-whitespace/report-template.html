@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>PROTOTYPE: Jinja whitespace control</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 1400px;
+        padding: 1.5rem;
+        line-height: 1.4;
+      }
+      header {
+        border-bottom: 1px solid #8884;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+      }
+      .eyebrow {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 0;
+      }
+      h1 {
+        font-size: 1.4rem;
+        margin: 0.4rem 0;
+      }
+      h2 {
+        font-size: 1rem;
+        margin: 0 0 0.5rem;
+      }
+      .summary {
+        font-weight: 700;
+      }
+      .hint,
+      footer {
+        color: #888;
+        font-size: 0.85rem;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      fieldset {
+        border: 1px solid #8885;
+        border-radius: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 0.75rem;
+      }
+      legend {
+        font-weight: 700;
+        padding: 0 0.25rem;
+      }
+      label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .variant-option {
+        border: 1px solid #8885;
+        border-radius: 4px;
+        padding: 0.35rem 0.55rem;
+        cursor: pointer;
+      }
+      .panel {
+        margin-bottom: 1rem;
+      }
+      .snippet,
+      .state,
+      .output {
+        background: #8881;
+        border: 1px solid #8884;
+        border-radius: 6px;
+        padding: 0.75rem;
+        overflow: auto;
+        font-family: ui-monospace, monospace;
+        font-size: 0.8rem;
+        margin: 0;
+      }
+      .snippet,
+      .state {
+        max-height: 180px;
+      }
+      .state {
+        white-space: pre;
+      }
+      .badge {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 0.2rem 0.6rem;
+        font-weight: 700;
+        width: fit-content;
+        margin: 0.5rem 0 0;
+      }
+      .badge.good {
+        background: #1a7f3722;
+        color: #1a7f37;
+      }
+      .badge.bad {
+        background: #cf222e22;
+        color: #cf222e;
+      }
+      .outputs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      @media (max-width: 900px) {
+        .outputs {
+          grid-template-columns: 1fr;
+        }
+      }
+      .output {
+        max-height: 68vh;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0;
+      }
+      .line {
+        display: flex;
+        gap: 0.75rem;
+        white-space: pre;
+        padding: 0 0.75rem;
+      }
+      .line-number {
+        color: #888;
+        min-width: 3ch;
+        text-align: right;
+        user-select: none;
+      }
+      .blank-line {
+        background: #cf222e22;
+      }
+      .stats {
+        color: #888;
+        font-weight: 400;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">PROTOTYPE (throwaway)</p>
+      <h1>
+        Jinja whitespace control for template/.config/capa/config.yaml.jinja
+      </h1>
+      <p>
+        Question: can block tags sit on their own lines without adding blank
+        lines after rendering?
+      </p>
+      <p
+        id="summary"
+        class="summary"
+      ></p>
+      <p class="hint">
+        The left output is always the current inline template. The right output
+        is the selected variant for the selected Copier answers.
+      </p>
+    </header>
+    <main>
+      <section class="controls">
+        <fieldset>
+          <legend>Copier answers</legend>
+          <label
+            >q000_ci
+            <select id="ci">
+              <option value="github">github</option>
+              <option value="gitlab">gitlab</option>
+              <option value="forgejo">forgejo</option>
+            </select></label
+          >
+          <label
+            ><input
+              type="checkbox"
+              id="docs"
+              checked
+            />
+            q001_use_docs</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              id="buildCli"
+              checked
+            />
+            q007_build_cli</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              id="taste"
+              checked
+            />
+            q010_use_taste_skill</label
+          >
+        </fieldset>
+        <fieldset>
+          <legend>Template variant</legend>
+          <div id="variant-options"><!--__VARIANT_OPTIONS__--></div>
+        </fieldset>
+      </section>
+      <section class="panel">
+        <h2>Template syntax around q007_build_cli (selected variant)</h2>
+        <pre
+          id="snippet"
+          class="snippet"
+        ></pre>
+      </section>
+      <section class="panel">
+        <h2>Render state</h2>
+        <pre
+          id="state"
+          class="state"
+        ></pre>
+        <p
+          id="match-badge"
+          class="badge"
+        ></p>
+      </section>
+      <section class="outputs">
+        <article>
+          <h2>
+            Current inline output
+            <span
+              id="current-stats"
+              class="stats"
+            ></span>
+          </h2>
+          <div
+            id="output-current"
+            class="output"
+          ></div>
+        </article>
+        <article>
+          <h2>
+            Selected variant output
+            <span
+              id="selected-label"
+              class="stats"
+            ></span>
+            <span
+              id="selected-stats"
+              class="stats"
+            ></span>
+          </h2>
+          <div
+            id="output-selected"
+            class="output"
+          ></div>
+        </article>
+      </section>
+    </main>
+    <footer>
+      Generated by bun .agents/prototypes/jinja-whitespace/prototype.ts.
+      Prototype only; delete after review.
+    </footer>
+    <script>
+      (function () {
+        const DATA = /*__DATA__*/ null;
+        const results = DATA.results;
+        const variants = DATA.variants;
+        const summary = document.getElementById("summary");
+        const ownLinesSummary = DATA.allOwnLinesMatch
+          ? "Own-line block tags match the current inline output for all " +
+            results.length +
+            " option combinations with 0 blank lines."
+          : "Own-line block tags differ in some option combinations. Check the status panel.";
+        const explicitSummary = DATA.allExplicitMatch
+          ? "Explicit -%} markers also match."
+          : "Explicit -%} markers differ because they strip following indentation.";
+        summary.textContent = ownLinesSummary + " " + explicitSummary;
+        const controls = {
+          ci: document.getElementById("ci"),
+          docs: document.getElementById("docs"),
+          buildCli: document.getElementById("buildCli"),
+          taste: document.getElementById("taste")
+        };
+        const params = new URLSearchParams(window.location.search);
+
+        function findResult(combo) {
+          return results.find(function (result) {
+            return (
+              result.ci === combo.ci &&
+              result.docs === combo.docs &&
+              result.buildCli === combo.buildCli &&
+              result.taste === combo.taste
+            );
+          });
+        }
+
+        function findVariant(key) {
+          return variants.find(function (variant) {
+            return variant.key === key;
+          });
+        }
+
+        function renderLines(container, text) {
+          const lines = (text.endsWith("\n") ? text.slice(0, -1) : text).split(
+            "\n"
+          );
+          const fragment = document.createDocumentFragment();
+          lines.forEach(function (line, index) {
+            const row = document.createElement("div");
+            row.className = "line" + (line.trim() === "" ? " blank-line" : "");
+            const num = document.createElement("span");
+            num.className = "line-number";
+            num.textContent = String(index + 1);
+            const code = document.createElement("code");
+            code.textContent = line.length === 0 ? " " : line;
+            row.appendChild(num);
+            row.appendChild(code);
+            fragment.appendChild(row);
+          });
+          container.replaceChildren(fragment);
+        }
+
+        function render() {
+          const combo = {
+            ci: controls.ci.value,
+            docs: controls.docs.checked,
+            buildCli: controls.buildCli.checked,
+            taste: controls.taste.checked
+          };
+          const checked = document.querySelector(
+            'input[name="variant"]:checked'
+          );
+          const variantKey = checked ? checked.value : "own_lines";
+          const result = findResult(combo);
+          const meta = findVariant(variantKey);
+          const current = result.outputs.inline;
+          const selected = result.outputs[variantKey];
+          document.getElementById("snippet").textContent = meta.snippet;
+          document.getElementById("current-stats").textContent =
+            "(" + current.lines + " lines, " + current.blankLines + " blank)";
+          document.getElementById("selected-label").textContent =
+            "(" + meta.label + ")";
+          document.getElementById("selected-stats").textContent =
+            "(" + selected.lines + " lines, " + selected.blankLines + " blank)";
+          renderLines(document.getElementById("output-current"), current.text);
+          renderLines(
+            document.getElementById("output-selected"),
+            selected.text
+          );
+          const identical = result.matchesInline[variantKey];
+          const status =
+            variantKey === "inline"
+              ? "baseline"
+              : identical
+                ? "identical to current inline"
+                : "DIFFERS from current inline";
+          const badge = document.getElementById("match-badge");
+          badge.textContent = status;
+          badge.className = "badge " + (identical ? "good" : "bad");
+          document.getElementById("state").textContent =
+            "q000_ci=" +
+            combo.ci +
+            "\n" +
+            "q001_use_docs=" +
+            combo.docs +
+            "\n" +
+            "q007_build_cli=" +
+            combo.buildCli +
+            "\n" +
+            "q010_use_taste_skill=" +
+            combo.taste +
+            "\n" +
+            "variant=" +
+            variantKey +
+            "\n" +
+            "matchesCurrentInline=" +
+            (identical ? "yes" : "no") +
+            "\n" +
+            "lines=" +
+            selected.lines +
+            "\n" +
+            "blankLines=" +
+            selected.blankLines +
+            "\n" +
+            "consecutiveBlankLines=" +
+            selected.doubleBlankLines;
+          try {
+            const next = new URLSearchParams();
+            next.set("ci", combo.ci);
+            next.set("docs", String(combo.docs));
+            next.set("buildCli", String(combo.buildCli));
+            next.set("taste", String(combo.taste));
+            next.set("variant", variantKey);
+            window.history.replaceState(null, "", "?" + next.toString());
+          } catch (error) {
+            // Ignore URL update failures on file:// origins.
+          }
+        }
+
+        controls.ci.addEventListener("change", render);
+        controls.docs.addEventListener("change", render);
+        controls.buildCli.addEventListener("change", render);
+        controls.taste.addEventListener("change", render);
+        document
+          .querySelectorAll('input[name="variant"]')
+          .forEach(function (input) {
+            input.addEventListener("change", render);
+          });
+        if (params.get("ci")) controls.ci.value = params.get("ci");
+        if (params.has("docs"))
+          controls.docs.checked = params.get("docs") === "true";
+        if (params.has("buildCli"))
+          controls.buildCli.checked = params.get("buildCli") === "true";
+        if (params.has("taste"))
+          controls.taste.checked = params.get("taste") === "true";
+        if (params.get("variant")) {
+          const target = document.querySelector(
+            'input[name="variant"][value="' + params.get("variant") + '"]'
+          );
+          if (target) target.checked = true;
+        }
+        render();
+      })();
+    </script>
+  </body>
+</html>
