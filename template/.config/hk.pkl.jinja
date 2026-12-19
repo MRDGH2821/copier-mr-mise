@@ -1,11 +1,9 @@
 amends "hk:/Config.pkl"
 
 import "hk:/Builtins.pkl"
-
 // The release pre-bump hook updates this tag pin.
 import "hk:/git/github.com/MRDGH2821/copier-mr-mise@v0.37.3/src/hk-hooks/MrHkHooks.pkl"
 
-{% raw %}
 local sorting = new Group {
   steps {
     ["keep-sorted"] = Builtins.keep_sorted
@@ -21,7 +19,7 @@ local config_files = new Group {
   steps {
     ["hk-validate"] = Builtins.hk_validate
     ["pkl"] = (Builtins.pkl) {
-      check { command = "pkl eval --external-module-reader 'hk=hk read' {{files}} >/dev/null" }
+      check { command = "pkl eval --external-module-reader 'hk=hk read' {{ '{{files}}' }} >/dev/null" }
     }
     ["pkl-format"] = Builtins.pkl_format
     ["tombi-format"] = Builtins.tombi_format
@@ -31,7 +29,7 @@ local config_files = new Group {
   }
 }
 
-{% endraw %}{% if q005_use_python %}{% raw %}
+{% if q005_use_python %}
 local python = new Group {
   steps {
     ["ruff"] = (Builtins.ruff) { depends = "ruff-format" }
@@ -40,9 +38,9 @@ local python = new Group {
     ["uv_lock"] = Builtins.uv_lock
   }
 }
-{% endraw %}{% endif %}{% raw %}
 
-{% endraw %}{% if q005_use_rust %}{% raw %}
+{% endif %}
+{% if q005_use_rust %}
 local rust_linters = new Group {
   steps {
     // Serialize Cargo steps that rewrite sources or share the target directory.
@@ -52,17 +50,17 @@ local rust_linters = new Group {
     ["cargo_test"] = Builtins.cargo_test
   }
 }
-{% endraw %}{% endif %}{% raw %}
 
-{% endraw %}{% if q001_use_typst %}{% raw %}
+{% endif %}
+{% if q001_use_typst %}
 local typst = new Group {
   steps {
     ["tinymist"] = (Builtins.tinymist) { depends = "typstyle" }
     ["typstyle"] = Builtins.typstyle
   }
 }
-{% endraw %}{% endif %}{% raw %}
 
+{% endif %}
 local typescript = new Group {
   steps {
     ["bun-check"] = Builtins.bun_check
@@ -86,12 +84,13 @@ local markdown = new Group {
     ["ryl-markdown-format"] = Builtins.ryl_markdown_format
     ["ryl-markdown"] = (Builtins.ryl_markdown) { depends = List("ryl-markdown-format") }
     ["sort-markdown-tables"] = MrHkHooks.sort_markdown_tables
-{% endraw %}{% if q010_use_taste_skill %}{% raw %}
+{% if q010_use_taste_skill %}
+
     ["design.md"] {
-      check = "designmd lint {{ files }}"
+      check = "designmd lint {{ '{{ files }}' }}"
       glob = List("DESIGN.md", "**/DESIGN.md")
     }
-{% endraw %}{% endif %}{% raw %}
+{% endif %}
   }
 }
 
@@ -149,13 +148,15 @@ exclude =
 steps = new Mapping<String, Step | Group> {
   ["sorting"] = sorting
   ["config-files"] = config_files
-{% endraw %}{% if q005_use_python %}{% raw %}
+{% if q005_use_python %}
   ["python"] = python
-{% endraw %}{% endif %}{% if q005_use_rust %}{% raw %}
+{% endif %}
+{% if q005_use_rust %}
   ["rust"] = rust_linters
-{% endraw %}{% endif %}{% if q001_use_typst %}{% raw %}
+{% endif %}
+{% if q001_use_typst %}
   ["typst"] = typst
-{% endraw %}{% endif %}{% raw %}
+{% endif %}
   ["typescript"] = typescript
   ["text-style"] = text_style
   ["markdown"] = markdown
@@ -186,4 +187,3 @@ hooks {
     }
   }
 }
-{% endraw %}
