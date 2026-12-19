@@ -14,7 +14,7 @@
     "**/node_modules/**",
     "**/report/**",
     "*.lock",
-    ".agents/research/**",
+    ".agents/**",
     "AGENTS.md",
     "CLAUDE.md",
     "go.sum",

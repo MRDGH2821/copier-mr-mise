@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { envWithoutGit, stageTemplate } from "./copier-helpers";
+import { renderCopierProject, stageTemplate } from "./copier-helpers";
 
 test("renders Typst tools and hooks only when enabled", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-typst-"));
@@ -12,25 +12,10 @@ test("renders Typst tools and hooks only when enabled", async () => {
 
     for (const enabled of [false, true]) {
       const project = join(root, `typst-${enabled}`);
-      const result = Bun.spawnSync(
-        [
-          "uvx",
-          "--from",
-          "copier",
-          "copier",
-          "copy",
-          "--defaults",
-          "--skip-tasks",
-          "--data",
-          "q000_project_name=TypstCheck",
-          "--data",
-          `q001_use_typst=${enabled}`,
-          source,
-          project
-        ],
-        { env: envWithoutGit() }
-      );
-      expect(result.exitCode, result.stderr.toString()).toBe(0);
+      renderCopierProject(source, project, [
+        "q000_project_name=TypstCheck",
+        `q001_use_typst=${enabled}`
+      ]);
       const config = Bun.TOML.parse(
         await readFile(join(project, ".config/mise/config.toml"), "utf8")
       ) as { tools: Record<string, string> };
