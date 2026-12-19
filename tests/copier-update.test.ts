@@ -60,9 +60,10 @@ test("updates Python projects without losing custom mise tasks", async () => {
       const project = join(root, `python-${python}-custom-${custom}`);
       run(
         [
-          "uvx",
-          "--from",
-          "copier",
+          "mise",
+          "exec",
+          "copier@latest",
+          "--",
           "copier",
           "copy",
           "--defaults",
@@ -112,9 +113,10 @@ test("updates Python projects without losing custom mise tasks", async () => {
       );
       run(
         [
-          "uvx",
-          "--from",
-          "copier",
+          "mise",
+          "exec",
+          "copier@latest",
+          "--",
           "copier",
           "update",
           "--defaults",
