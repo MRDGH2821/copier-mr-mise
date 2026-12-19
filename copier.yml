@@ -7,6 +7,7 @@ _exclude:
   # keep-sorted start
   - "*.py[co]"
   - "{% if not (q007_build_cli and q005_use_rust) %}.anodizer.yaml{% endif %}"
+  - "{% if not (q007_build_cli and q005_use_rust) %}.config/capa/rules/rust-cli-release.md{% endif %}"
   - "{% if not (q007_build_cli and q005_use_rust) %}.forgejo/workflows/rust-cli-release.yml{% endif %}"
   - "{% if not (q007_build_cli and q005_use_rust) %}.github/workflows/cargo-tests.yml{% endif %}"
   - "{% if not (q007_build_cli and q005_use_rust) %}.github/workflows/rust-cli-release.yml{% endif %}"
@@ -22,7 +23,6 @@ _exclude:
   - "{% if not q005_use_python %}pyproject.toml{% endif %}"
   - "{% if not q005_use_rust %}.config/mise/conf.d/rust.toml{% endif %}"
   - "{% if not q005_use_rust %}Cargo.toml{% endif %}"
-  - "{% if not q007_build_cli %}.config/capa/rules/rust-cli-release.md{% endif %}"
   - "{% if not q010_use_ai %}.config/capa{% endif %}"
   - "{% if not q010_use_ai %}.config/mise/conf.d/ai.toml{% endif %}"
   - "{% if not q010_use_ai %}AGENTS.md{% endif %}"
