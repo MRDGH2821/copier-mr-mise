@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.37.5](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.4..v0.37.5) - 2026-12-19
+
+### Bug Fixes
+
+- **(copier)** gate rust-cli-release rule on Rust and CLI answers - ([1386d08](https://github.com/MRDGH2821/copier-mr-mise/commit/1386d086a2a1b878c45182827aba90e9965f3141)) - MRDGH2821
+- **(mise)** extend tombi schema matches to .config paths - ([c45a463](https://github.com/MRDGH2821/copier-mr-mise/commit/c45a463cde1e8260c13a389a3cf5f27cd89619c5)) - MRDGH2821
+- ignore .agents folder from jscpd - ([a0c2d7a](https://github.com/MRDGH2821/copier-mr-mise/commit/a0c2d7aaf2c69b722a5884c63fe737954fea188f)) - MRDGH2821
+
+### Documentation
+
+- **(copier)** refresh template Jinja list in agent docs - ([9e81336](https://github.com/MRDGH2821/copier-mr-mise/commit/9e81336328dbe5098711a21071f4e2b61eadb5b6)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #113 from MRDGH2821/chore/release-v0.37.4 - ([47d89c1](https://github.com/MRDGH2821/copier-mr-mise/commit/47d89c1cfda33aeb877e242730d12cacbe5c9666)) - Mihir Rabade
+- merge pull request #114 from MRDGH2821/MRDGH2821/fix/cli-release-rule-gating - ([3fe2d40](https://github.com/MRDGH2821/copier-mr-mise/commit/3fe2d406734727b9d8074932c939c247f55a9fb1)) - Mihir Rabade
+
+### Tests
+
+- **(copier)** render remaining Copier tests through mise - ([03dff44](https://github.com/MRDGH2821/copier-mr-mise/commit/03dff4432aa7c028853fcf7b78538c151b8bcaeb)) - MRDGH2821
+
+---
+
 ## [0.37.4](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.3..v0.37.4) - 2026-12-19
 
 ### Bug Fixes
