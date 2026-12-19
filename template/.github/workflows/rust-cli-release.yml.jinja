@@ -15,7 +15,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - env:
-          GITHUB_TOKEN: {% raw %}${{ secrets.GITHUB_TOKEN }}{% endraw %}
+          GITHUB_TOKEN: {{ "${{ secrets.GITHUB_TOKEN }}" }}
         uses: tj-smith47/anodizer-action@09022db0914a6069a7d515e21aee25bc53bdf018 # v1.23.5
         with:
           args: release --clean
@@ -48,7 +48,7 @@ jobs:
         with:
           if-no-files-found: error
           name: packslip-bundle
-          path: {% raw %}${{ steps.packslip.outputs.bundle }}{% endraw %}
+          path: {{ "${{ steps.packslip.outputs.bundle }}" }}
   publish-packslip:
     name: Upload packslip
     needs: packslip
@@ -61,8 +61,8 @@ jobs:
           name: packslip-bundle
           path: packslip
       - env:
-          GH_TOKEN: {% raw %}${{ github.token }}{% endraw %}
-          TAG: {% raw %}${{ github.ref_name }}{% endraw %}
+          GH_TOKEN: {{ "${{ github.token }}" }}
+          TAG: {{ "${{ github.ref_name }}" }}
         name: Upload the signed bundle
         run: |
           set -euo pipefail
