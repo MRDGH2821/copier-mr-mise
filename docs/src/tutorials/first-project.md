@@ -22,8 +22,9 @@ Copier asks these questions, in this order:
 2. `q000_project_name`: the display name. It must start with a letter. It can contain letters, digits, spaces, dots, hyphens, or underscores.
 3. `q001_use_docs` and `q001_use_typst`. Each default is `false`.
 4. `q005_use_python` and `q005_use_rust`. Each default is `false`.
-5. `q010_use_ai` and `q010_use_orca`. Each default is `false`.
-6. `q010_use_taste_skill`, only when `q010_use_ai` is `true`. The default is `false`.
+5. `q007_build_cli`, only when `q005_use_rust` is `true`. The default is `false`.
+6. `q010_use_ai` and `q010_use_orca`. Each default is `false`.
+7. `q010_use_taste_skill`, only when `q010_use_ai` is `true`. The default is `false`.
 
 On a copy, Copier then runs these tasks:
 
