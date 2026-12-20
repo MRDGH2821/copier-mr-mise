@@ -1,6 +1,6 @@
 # Copier Options and Tasks
 
-This page documents every question, conditional exclusion, versioned migration, and post-copy task that Copier applies to this template. All of them are defined in `copier.yml`; the files that get copied are rendered from `template/`, which `copier.yml` selects with `_subdirectory: template`.
+This page documents every question, conditional exclusion, migration, and post-copy task that Copier applies to this template. All of them are defined in `copier.yml`; the files that get copied are rendered from `template/`, which `copier.yml` selects with `_subdirectory: template`.
 
 Copier requires `>= 9.3.0` (`_min_copier_version`). `_envops` keeps trailing newlines and trims block and list margins so Jinja whitespace does not leak into generated files.
 
@@ -18,35 +18,37 @@ Copier requires `>= 9.3.0` (`_min_copier_version`). `_envops` keeps trailing new
 
 `q010_use_taste_skill` is only prompted when `q010_use_ai` is `true` (its `when` condition). Every other option is asked on each copy or update unless a `when` clause suppresses it.
 
-| Option                 | Type   | Default  | Prompted when                     | What it adds to the generated project                                                                                                                                                                                                                                                                                |
-| :--------------------- | :----- | :------- | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `q000_ci`              | `str`  | `github` | Always                            | The CI provider (`github`, `gitlab`, or `forgejo`); selects which forge CI tree Copier keeps.                                                                                                                                                                                                                        |
-| `q000_project_name`    | `str`  | —        | Always                            | Project name. Must start with a letter and contain only letters, digits, spaces, dots, hyphens, or underscores. Copier lowercases it and replaces spaces, dots, and underscores with hyphens for package names; the Cargo package name also trims leading and trailing hyphens.                                      |
-| `q001_use_docs`        | `bool` | `false`  | Always                            | Include the Docs stack: `zensical.toml`, `docs/src/index.md`, `.config/mise/conf.d/zensical-docs.toml`, and the docs workflow for the chosen CI provider.                                                                                                                                                            |
-| `q001_use_typst`       | `bool` | `false`  | Always                            | Include Typst tooling: `.config/mise/conf.d/typst.toml` and the optional `typst` hk group.                                                                                                                                                                                                                           |
-| `q005_use_python`      | `bool` | `false`  | Always                            | Include Python and Ruff tooling: `pyproject.toml` and `.config/mise/conf.d/python.toml`.                                                                                                                                                                                                                             |
-| `q005_use_rust`        | `bool` | `false`  | Always                            | Include Rust and Cargo checks: `Cargo.toml` and `.config/mise/conf.d/rust.toml`. The template has no `src/` directory, so it adds no library, binary, or starter source file.                                                                                                                                        |
-| `q010_use_ai`          | `bool` | `false`  | Always                            | Include Capa-managed agent instructions and skills: `AGENTS.md`, `CLAUDE.md`, `.config/capa/`, and `.config/mise/conf.d/ai.toml`. Copier does not copy `.agents/`; `mise run ai-setup` generates the agent skill and MCP files (see [Agent files are generated, not copied](#agent-files-are-generated-not-copied)). |
-| `q010_use_orca`        | `bool` | `false`  | Always                            | Include `orca.yaml` and `.worktreeinclude` for Orca-managed worktrees.                                                                                                                                                                                                                                               |
-| `q010_use_taste_skill` | `bool` | `false`  | Only when `q010_use_ai` is `true` | Include the Taste Skill bundle: `.config/capa/instructions/ui-design.md`, `.config/mise/conf.d/ui-design.toml`, a `design.md` step in the `markdown` hk group, and the `taste-skill` Capa plugin. It does not create a `DESIGN.md`; that file is optional and user-authored.                                         |
+| Option                 | Type   | Default  | Prompted when                     | What it adds to the generated project                                                                                                                                                                                                                                                                                                                                                 |
+| :--------------------- | :----- | :------- | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `q000_ci`              | `str`  | `github` | Always                            | The CI provider (`github`, `gitlab`, or `forgejo`); selects which forge CI tree Copier keeps.                                                                                                                                                                                                                                                                                         |
+| `q000_project_name`    | `str`  | —        | Always                            | Project name. Must start with a letter and contain only letters, digits, spaces, dots, hyphens, or underscores. Derived package names are lowercased: `package.json` replaces spaces with hyphens; `pyproject.toml` replaces spaces with hyphens and trims `-._`; `Cargo.toml` uses `q000_project_slug`, which replaces spaces, dots, and underscores with hyphens and trims hyphens. |
+| `q001_use_docs`        | `bool` | `false`  | Always                            | Include the Docs stack: `zensical.toml`, `docs/src/index.md`, `.config/mise/conf.d/zensical-docs.toml`, and the docs workflow for the chosen CI provider.                                                                                                                                                                                                                             |
+| `q001_use_typst`       | `bool` | `false`  | Always                            | Include Typst tooling: `.config/mise/conf.d/typst.toml` and the optional `typst` hk group.                                                                                                                                                                                                                                                                                            |
+| `q005_use_python`      | `bool` | `false`  | Always                            | Include Python and Ruff tooling: `pyproject.toml` and `.config/mise/conf.d/python.toml`.                                                                                                                                                                                                                                                                                              |
+| `q005_use_rust`        | `bool` | `false`  | Always                            | Include Rust and Cargo checks: `Cargo.toml` and `.config/mise/conf.d/rust.toml`. The template has no `src/` directory, so it adds no library, binary, or starter source file.                                                                                                                                                                                                         |
+| `q010_use_ai`          | `bool` | `false`  | Always                            | Include Capa-managed agent instructions and skills: `AGENTS.md`, `CLAUDE.md`, `.config/capa/`, and `.config/mise/conf.d/ai.toml`. Copier does not copy `.agents/`; `mise run ai-setup` generates the agent skill and MCP files (see [Agent files are generated, not copied](#agent-files-are-generated-not-copied)).                                                                  |
+| `q010_use_orca`        | `bool` | `false`  | Always                            | Include `orca.yaml` and `.worktreeinclude` for Orca-managed worktrees.                                                                                                                                                                                                                                                                                                                |
+| `q010_use_taste_skill` | `bool` | `false`  | Only when `q010_use_ai` is `true` | Include the Taste Skill bundle: `.config/capa/instructions/ui-design.md`, `.config/mise/conf.d/ui-design.toml`, a `design.md` step in the `markdown` hk group, and the `taste-skill` Capa plugin. It does not create a `DESIGN.md`; that file is optional and user-authored.                                                                                                          |
 
 ### Option details
 
 - `q000_ci` choices are `Forgejo CI` (`forgejo`), `GitHub CI` (`github`), and `GitLab CI` (`gitlab`), with `github` as the default. The help text is "What Continuous Integration service do you want to use?".
 - `q000_project_name` has a validator that rejects an empty value and any name that does not match `^[a-zA-Z][a-zA-Z0-9 ._-]*$`. The error messages are "project_name must not be empty." and "project_name must start with a letter and contain only letters, digits, spaces, dots, hyphens, or underscores.".
-- `q005_use_python` adds `pyproject.toml` (PEP 621 project name and version `0.0.0`) and `.config/mise/conf.d/python.toml`, which pins `python` `3.15.2`, `ruff` `0.17.6`, `ty` `1.3.0`, and `uv` `0.13.13`, with `deps.uv.auto = true`.
-- `q005_use_rust` adds `Cargo.toml` (edition `2024`, normalized package name, version `0.0.0`) and `.config/mise/conf.d/rust.toml`, which pins `rust` `1.100.1` with the `clippy` and `rustfmt` components, `cargo:cargo-edit` `0.13.14`, and `mr-boxington` `2.0.1`.
-- `q001_use_typst` adds `.config/mise/conf.d/typst.toml`, which pins `typst` `0.15.1`, `tinymist` `0.15.14`, and `typstyle` `0.15.4`.
-- `q001_use_docs` adds `.config/mise/conf.d/zensical-docs.toml`, which pins `pypi:zensical` `0.1.5` and defines the `docs` task (`zensical serve`), plus `zensical.toml` with `docs_dir = "docs/src"` and a `site_url` placeholder to replace before deploying, plus `docs/src/index.md`, plus the docs workflow for the chosen CI provider.
+- `q005_use_python` adds `pyproject.toml` (PEP 621 project name and version `0.0.0`) and `.config/mise/conf.d/python.toml`, which pins `python`, `ruff`, `ty`, and `uv`, with `deps.uv.auto = true`.
+- `q005_use_rust` adds `Cargo.toml` (edition `2024`, normalized package name, version `0.0.0`) and `.config/mise/conf.d/rust.toml`, which pins `rust` with the `clippy` and `rustfmt` components, `cargo:cargo-edit`, and `mr-boxington`.
+- `q001_use_typst` adds `.config/mise/conf.d/typst.toml`, which pins `typst`, `tinymist`, and `typstyle`.
+- `q001_use_docs` adds `.config/mise/conf.d/zensical-docs.toml`, which pins `pypi:zensical` and defines the `docs` task (`zensical serve`), plus `zensical.toml` with `docs_dir = "docs/src"` and a `site_url` placeholder to replace before deploying, plus `docs/src/index.md`, plus the docs workflow for the chosen CI provider.
 - `q010_use_orca` adds `orca.yaml` (an Orca setup script and agent startup policy) and `.worktreeinclude` (copies `.env`, `.env.local`, and `.envrc.local` into worktrees).
-- `q010_use_ai` adds `.config/mise/conf.d/ai.toml`, which pins `github:infragate/capa` `2.5.0`, defines the `ai-setup` task (`capa install --yes`), adds a `postinstall` hook that runs `ai-setup`, an `enter` hook that runs `capa start`, and redefines `prepare` to run `ai-setup`.
-- `q010_use_taste_skill` adds `.config/mise/conf.d/ui-design.toml`, which pins `npm:@google/design.md` `0.4.0` for the `design.md` hk step (`designmd lint` on `DESIGN.md` and `**/DESIGN.md`), and the `taste-skill` Capa plugin (`Leonxlnx/taste-skill`).
+- `q010_use_ai` adds `.config/mise/conf.d/ai.toml`, which pins `github:infragate/capa`, defines the `ai-setup` task (`capa install --yes`), declares the `deps.capabilities` provider, adds a `postinstall` hook that runs `ai-setup`, and adds an `enter` hook that runs `capa start`.
+- `q010_use_taste_skill` adds `.config/mise/conf.d/ui-design.toml`, which pins `npm:@google/design.md` for the `design.md` hk step (`designmd lint` on `DESIGN.md` and `**/DESIGN.md`), and the `taste-skill` Capa plugin (`Leonxlnx/taste-skill`).
 
 ### Agent files are generated, not copied
 
 When `q010_use_ai` is `true`, Copier copies `AGENTS.md`, `CLAUDE.md`, the `.config/capa/` directory (configuration, instructions, and rules), and `.config/mise/conf.d/ai.toml`. It does not copy `.agents/`, `.claude/`, or `.codex/`.
 
-Those agent directories are generated by `capa install --yes`, which is the `ai-setup` task. Running it writes `.agents/skills/`, `.claude/`, `.codex/`, `.config/capa/capabilities.lock`, and `.mcp.json`. The `ai.toml` `postinstall` hook runs `ai-setup` when tools are installed, the `enter` hook runs `capa start`, and `prepare` is redefined to run `ai-setup` when `q010_use_ai` is `true`.
+Those agent directories are generated by `capa install --yes`, which is the `ai-setup` task. Running it writes `.agents/skills/`, `.claude/`, `.codex/`, `.config/capa/capabilities.lock`, and `.mcp.json`.
+The `ai.toml` `postinstall` hook runs `ai-setup` when tools are installed, the `enter` hook runs `capa start`, and the `deps.capabilities` provider runs `capa install --yes` when its sources change.
+The `prepare` task still runs `bun install`; run `mise run ai-setup` to set up the agent files.
 
 ## Conditional Exclusions (`_exclude`)
 
@@ -69,11 +71,12 @@ Those agent directories are generated by `capa install --yes`, which is the `ai-
 | `q001_use_typst == true`                           | `.config/mise/conf.d/typst.toml`                                                                                |
 | `q010_use_taste_skill == true`                     | `.config/capa/instructions/ui-design.md`, `.config/mise/conf.d/ui-design.toml`                                  |
 
-Because `q010_use_taste_skill` is only prompted when `q010_use_ai` is `true`, its exclusion is reachable only together with the `q010_use_ai` row. The `q001_use_docs` docs-workflow rows are the only entries that depend on both `q001_use_docs` and the CI provider; the whole CI directory is already excluded when a different provider is selected.
+Because `q010_use_taste_skill` is only prompted when `q010_use_ai` is `true`, its exclusion is reachable only together with the `q010_use_ai` row.
+The `q001_use_docs` docs-workflow rows are the only entries that depend on both `q001_use_docs` and the CI provider; the whole CI directory is already excluded when a different provider is selected.
 
 ## Migrations (`_migrations`)
 
-`_migrations` runs commands during every `copier update` between tagged template versions. Entries are unversioned and gated by `when` (`before` or `after`; omitting `when` defaults to `after`). The table lists every entry in `copier.yml`, in order.
+`_migrations` runs commands during every `copier update`. Entries are unversioned and gated by `when` (`before` or `after`; omitting `when` defaults to `after`). The table lists every entry in `copier.yml`, in order.
 
 | When     | Action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | :------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -85,7 +88,7 @@ File-move migrations stage legacy files to `.copier-migration-*` names in `befor
 
 ## Post-Copy Tasks (`_tasks`)
 
-These are Copier tasks that run during `copier copy`; they are not `mise` tasks in the generated project. They run in the order listed.
+These Copier tasks are not `mise` tasks in the generated project. Tasks 1 and 2 run during `copier copy`; task 3 runs on copy and update whenever the selected CI provider is not GitHub. They run in the order listed.
 
 |  #  | Task                               | Runs when             |
 | :-: | :--------------------------------- | :-------------------- |
@@ -100,7 +103,7 @@ The exact commands are:
 command -v mise > /dev/null 2>&1 && echo "✓ mise is installed" || echo "✗ mise not found! Please install from here - https://mise.jdx.dev/"
 
 # 2. Generate the license (copy)
-uvx --from lic-cli lic
+mise exec --no-deps pypi:lic-cli -- lic
 
 # 3. Localize the mise install script (q000_ci != 'github')
 mise generate install-script --localize --write

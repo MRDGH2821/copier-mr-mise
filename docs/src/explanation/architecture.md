@@ -42,7 +42,7 @@ Local `hk` checks are fast and targeted; MegaLinter is broader and slower. Toget
 
 ## How Copier keeps the project aligned
 
-When you scaffold a repository, Copier records your answers in `.copier-answers.yml`, along with the template commit it used. Later, `copier update` re-renders the template at a newer version with those answers, runs the versioned `_migrations` defined in `copier.yml`, and writes the changed files. Your own edits are preserved where they do not conflict; conflicts are yours to resolve.
+When you scaffold a repository, Copier records your answers in `.copier-answers.yml`, along with the template commit it used. Later, `copier update` re-renders the template at a newer version with those answers, runs the `_migrations` defined in `copier.yml`, and writes the changed files. Your own edits are preserved where they do not conflict; conflicts are yours to resolve.
 
 That is the main reason the template stays a single source of truth: the root repository and
 `template/` are two views of the same configuration. Changes tested in the root flow to new

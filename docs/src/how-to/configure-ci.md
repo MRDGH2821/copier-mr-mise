@@ -30,7 +30,7 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
         - `.gitlab/workflows/megalinter.yml`
         - `.gitlab/workflows/copier-template-update.yml`
         - `.gitlab/workflows/docs.yml` only when `q001_use_docs` is true
-    - On `copier copy`, runs `mise generate install-script --localize --write`. Jobs that run mise call `./bin/mise`.
+    - Runs `mise generate install-script --localize --write` on copy and update. Jobs that run mise call `./bin/mise`.
 
 === "Forgejo (`forgejo`)"
 
@@ -41,7 +41,7 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
         - `.forgejo/workflows/mega-linter.yml`
         - `.forgejo/workflows/copier-template-update.yml`
         - `.forgejo/workflows/docs.yml` only when `q001_use_docs` is true
-    - On `copier copy`, runs `mise generate install-script --localize --write`.
+    - Runs `mise generate install-script --localize --write` on copy and update.
 
 ## Scaffolded Workflows
 
@@ -142,7 +142,7 @@ Copier copies the Docs workflow only when `q001_use_docs` is true. Each workflow
     Workflow name `Docs`, file `.github/workflows/docs.yml`.
 
     1. In the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-    2. Push to `main` or `master`, or run the workflow with `workflow_dispatch` from `refs/heads/main` or `refs/heads/master`.
+    2. Push to `main` or `master`, or run the workflow with `workflow_dispatch`. The upload and deploy steps run only for `refs/heads/main` or `refs/heads/master`.
 
     Path filters for `pull_request` and `push`:
 

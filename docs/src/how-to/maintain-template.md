@@ -23,8 +23,8 @@ Validate Jinja syntax and conditional exclusions by rendering into temporary dir
 <!-- jscpd:ignore-start -->
 
 ```sh
-mise exec -- uvx --from copier copier copy --defaults --skip-tasks --vcs-ref=HEAD \
-  --data q000_project_name=TemplateCheck --data ci=github \
+mise exec copier -- copier copy --defaults --skip-tasks --vcs-ref=HEAD \
+  --data q000_project_name=TemplateCheck --data q000_ci=github \
   --data q010_use_ai=true --data q010_use_taste_skill=true \
   . ../copier-template-check-github
 ```

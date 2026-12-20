@@ -89,23 +89,23 @@ Run these commands from the repository root. Use new directories outside the
 repository for the generated output:
 
 ```sh
-mise exec -- uvx --from copier copier copy --defaults --skip-tasks --vcs-ref=HEAD \
-  --data q000_project_name=TemplateCheck --data ci=github \
+mise exec copier -- copier copy --defaults --skip-tasks --vcs-ref=HEAD \
+  --data q000_project_name=TemplateCheck --data q000_ci=github \
   --data q010_use_ai=true --data q010_use_taste_skill=true \
   . ../copier-template-check-github
 
-mise exec -- uvx --from copier copier copy --defaults --skip-tasks --vcs-ref=HEAD \
-  --data q000_project_name=TemplateCheck --data ci=gitlab \
+mise exec copier -- copier copy --defaults --skip-tasks --vcs-ref=HEAD \
+  --data q000_project_name=TemplateCheck --data q000_ci=gitlab \
   --data q010_use_ai=false \
   . ../copier-template-check-gitlab
 
-mise exec -- uvx --from copier copier copy --defaults --skip-tasks --vcs-ref=HEAD \
-  --data q000_project_name=TemplateCheck --data ci=forgejo \
+mise exec copier -- copier copy --defaults --skip-tasks --vcs-ref=HEAD \
+  --data q000_project_name=TemplateCheck --data q000_ci=forgejo \
   --data q010_use_ai=true --data q010_use_taste_skill=false \
   . ../copier-template-check-forgejo
 ```
 
-`uvx` runs Copier without adding it as a project dependency.
+`mise exec copier` runs Copier through mise without adding it as a project dependency.
 `--vcs-ref=HEAD` selects the current revision rather than the latest release tag.
 `--skip-tasks` skips post-copy commands, including license generation.
 These commands check rendering. They do not test post-copy commands or migrations.
@@ -141,7 +141,7 @@ The `fmt` task formats the repository. Review its diff before committing.
 The `check` task verifies generated Pkl, runs the hook tests and hk checks,
 and validates commit history with cocogitto. The hk checks include Bun type
 checking and tests. To run just the Bun tests, use `mise run test`.
-The Copier update test uses Git and `uvx` to run Copier; the first run may need
+The Copier update test uses Git and `mise exec copier@latest` to run Copier; the first run may need
 network access to install Copier. The test uses a temporary template and projects.
 These tasks are defined in `.config/mise/config.toml`.
 

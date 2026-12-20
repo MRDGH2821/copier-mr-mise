@@ -8,14 +8,14 @@ Task definitions live in `.config/mise/config.toml` (both this repository and `t
 
 These are the tasks a generated project exposes. They come from `template/.config/mise/config.toml` and the optional `template/.config/mise/conf.d/*.toml` files.
 
-| Task                   | Command                            | Notes                                                                                                                                                                                                                           |
-| :--------------------- | :--------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `check`                | `hk check --all`, then `cog check` | Runs every `hk` group and validates commit messages with Cocogitto. Defined in `.config/mise/config.toml`.                                                                                                                      |
-| `format` (alias `fmt`) | `hk fix --all`                     | Applies `hk` fixers across the project. `mise run fmt` is the alias.                                                                                                                                                            |
-| `prepare`              | `bun install` (interactive)        | Installs Bun dependencies. When `q010_use_ai` is `true`, `.config/mise/conf.d/ai.toml` redefines `prepare` to run `ai-setup` instead.                                                                                           |
-| `prepare-ci`           | `bun ci`                           | Installs dependencies from the lockfile in CI mode.                                                                                                                                                                             |
-| `ai-setup`             | `capa install --yes`               | Optional: requires `q010_use_ai`. Defined in `.config/mise/conf.d/ai.toml`; installs or refreshes agent skills and MCP configuration. It also runs from the `postinstall` hook and from `prepare` when `q010_use_ai` is `true`. |
-| `docs`                 | `zensical serve`                   | Optional: requires `q001_use_docs`. Defined in `.config/mise/conf.d/zensical-docs.toml`; serves the Docs site with live reload.                                                                                                 |
+| Task                   | Command                            | Notes                                                                                                                                                                           |
+| :--------------------- | :--------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `check`                | `hk check --all`, then `cog check` | Runs every `hk` group and validates commit messages with Cocogitto. Defined in `.config/mise/config.toml`.                                                                      |
+| `format` (alias `fmt`) | `hk fix --all`                     | Applies `hk` fixers across the project. `mise run fmt` is the alias.                                                                                                            |
+| `prepare`              | `bun install` (interactive)        | Installs Bun dependencies. `q010_use_ai` does not change `prepare`; run `mise run ai-setup` separately when needed.                                                             |
+| `prepare-ci`           | `bun ci`                           | Installs dependencies from the lockfile in CI mode.                                                                                                                             |
+| `ai-setup`             | `capa install --yes`               | Optional: requires `q010_use_ai`. Defined in `.config/mise/conf.d/ai.toml`; installs or refreshes agent skills and MCP configuration. It also runs from the `postinstall` hook. |
+| `docs`                 | `zensical serve`                   | Optional: requires `q001_use_docs`. Defined in `.config/mise/conf.d/zensical-docs.toml`; serves the Docs site with live reload.                                                 |
 
 Generated projects do not define `test`, `diff:template`, `pkl:*`, or `sync:mise`; those are maintainer tasks in the next section.
 
@@ -92,7 +92,7 @@ It enforces a single newline at the end of each file. Because it is declared wit
 
 The repository includes an agent plugin under `plugins/copier-mr-mise/` (`plugin.json` and `skills/`) providing workflow skills for `copier-mr-mise` projects. Capa installs it as the `copier-mr-mise` plugin from `MRDGH2821/copier-mr-mise::plugins/copier-mr-mise`.
 
-- **`prepare-release`** — Guides release preparation checks and prerequisites.
+- **`prepare-release`** — Prepares a release or pre-release branch, tag message, version bump, and PR.
 - **`tag-message`** — Drafts annotated SemVer tag messages from commits since the previous release tag.
 
 Its version in `plugins/copier-mr-mise/plugin.json` is kept in sync by `cog bump` via `bun run bump:plugin`. The `hk` template pin is updated by `bun run bump:hk-template`.

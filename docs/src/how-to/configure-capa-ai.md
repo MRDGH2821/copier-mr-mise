@@ -28,7 +28,7 @@ When `q010_use_ai` is `false`, these files are absent. See [Enable or Toggle Opt
 
 ## Run the setup
 
-From the project root, run `mise run ai-setup`. The `ai-setup` task runs `capa install --yes`. `mise run prepare` is an interactive task that runs `ai-setup`.
+From the project root, run `mise run ai-setup`. The `ai-setup` task runs `capa install --yes`. `mise run prepare` is an interactive task that runs `bun install`; run `mise run ai-setup` separately for Capa setup.
 
 Then restart your agent session so the installed skills, rules, plugins, MCP servers, and hooks are loaded.
 
@@ -95,7 +95,9 @@ The base instruction set names the policies to read before a task:
 | `ai-reviews`          | `./rules/ai-reviews.md`                                                       | AI-assisted reviews.                                                   |
 | `tooling`             | `./rules/tooling.md`                                                          | mise, hk, checks, CSpell, and formatting.                              |
 
-Only `karpathy-guidelines`, `engineering`, `commits`, `ai-artifacts`, and `config-directory` are listed under the `rules` key of `.config/capa/config.yaml`; `commits`, `ai-artifacts`, and `config-directory` are marked `alwaysApply: true`. The other four policies are not installed as rules: `.config/capa/instructions/project.md` names them for the agent to read before the action they cover.
+Only `karpathy-guidelines`, `engineering`, `commits`, `ai-artifacts`, and `config-directory` are listed under the `rules` key of `.config/capa/config.yaml` by default;
+`commits`, `ai-artifacts`, and `config-directory` are marked `alwaysApply: true`.
+The other four policies are not installed as rules: `.config/capa/instructions/project.md` names them for the agent to read before the action they cover.
 
 ### MCP servers
 
@@ -134,7 +136,9 @@ All entries below are part of the `q010_use_ai=true` stack.
 | `documentation-writer` | `documentation-writer` | `github/awesome-copilot@documentation-writer` | `q001_use_docs`           |
 | `docs-guard`           | `docs-guard`           | `amelnagdy/guard-skills@docs-guard`           | `q001_use_docs`           |
 
-The `CI provider` values Copier accepts are `github`, `gitlab`, and `forgejo`. On Forgejo, no `gh`, `glab`, or `gitlab-pipeline-watch` skill or plugin is added, so the stack keeps its always-included set. With `q010_use_ai=true` and `q001_use_docs=true`, the `Docs stack` is independent of the AI stack and adds `documentation-writer` and `docs-guard` regardless of the `CI provider`.
+The `CI provider` values Copier accepts are `github`, `gitlab`, and `forgejo`.
+On Forgejo, no `gh`, `glab`, or `gitlab-pipeline-watch` skill or plugin is added, so the stack keeps its always-included set.
+With `q010_use_ai=true` and `q001_use_docs=true`, the `Docs stack` is independent of the AI stack and adds `documentation-writer` and `docs-guard` regardless of the `CI provider`.
 
 ## Use the optional taste skill
 
