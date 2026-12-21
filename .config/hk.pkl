@@ -110,6 +110,7 @@ local template_checks = new Group {
           ".config/mise/conf.d/*.toml",
           "template/.config/mise/config.toml",
           "template/.config/mise/conf.d/*.toml",
+          "template/.config/mise/conf.d/*.toml.jinja",
         )
       check = new CommandSpec {
         command = "bun run sync:mise --check"
