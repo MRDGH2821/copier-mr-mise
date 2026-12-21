@@ -3,13 +3,20 @@ import { join, relative, resolve } from "node:path";
 
 type ToolSpec = string | { version: string };
 
-async function listMiseConfigs(dir: string): Promise<string[]> {
+async function listMiseConfigs(
+  dir: string,
+  includeJinja = false
+): Promise<string[]> {
   const files = [join(dir, "config.toml")];
   const confDir = join(dir, "conf.d");
   try {
     const entries = await readdir(confDir, { withFileTypes: true });
     for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
-      if (entry.isFile() && entry.name.endsWith(".toml")) {
+      if (
+        entry.isFile() &&
+        (entry.name.endsWith(".toml") ||
+          (includeJinja && entry.name.endsWith(".toml.jinja")))
+      ) {
         files.push(join(confDir, entry.name));
       }
     }
@@ -36,7 +43,8 @@ for (const file of await listMiseConfigs(resolve(root, ".config/mise"))) {
 const missing = new Set(versions.keys());
 const outdated: string[] = [];
 const templateFiles = await listMiseConfigs(
-  resolve(root, "template/.config/mise")
+  resolve(root, "template/.config/mise"),
+  true
 );
 
 for (const templatePath of templateFiles) {

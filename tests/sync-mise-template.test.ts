@@ -9,7 +9,10 @@ test("syncs root pins and pins template-only tools and latest requests by defaul
   const template = join(root, "template/.config/mise/config.toml");
   const templateGithub = join(root, "template/.config/mise/conf.d/github.toml");
   const templatePython = join(root, "template/.config/mise/conf.d/python.toml");
-  const templateRust = join(root, "template/.config/mise/conf.d/rust.toml");
+  const templateRust = join(
+    root,
+    "template/.config/mise/conf.d/rust.toml.jinja"
+  );
 
   try {
     await mkdir(join(root, "src/scripts"), { recursive: true });
@@ -41,11 +44,11 @@ test("syncs root pins and pins template-only tools and latest requests by defaul
     );
     await writeFile(
       templateRust,
-      '[tools]\n"cargo:cargo-edit" = "0.1.0"\nrust = { components = ["clippy", "rustfmt"], version = "1.0.0" }\n'
+      '[tools]\n"cargo:cargo-edit" = "0.1.0"\n{% if q007_build_cli %}\n"github:tj-smith47/anodizer" = "0.31.0"\n{% endif %}\nrust = { components = ["clippy", "rustfmt"], version = "1.0.0" }\n'
     );
     await writeFile(
       join(root, "bin/mise"),
-      '#!/bin/sh\ncase "$2" in\n  ruff) printf "3.0.0\\n";;\n  cargo:cargo-edit) printf "0.2.0\\n";;\n  rust) printf "1.100.1\\n";;\n  node) printf "24.0.0\\n";;\n  *) exit 1;;\nesac\n',
+      '#!/bin/sh\ncase "$2" in\n  ruff) printf "3.0.0\\n";;\n  cargo:cargo-edit) printf "0.2.0\\n";;\n  "github:tj-smith47/anodizer") printf "0.31.2\\n";;\n  rust) printf "1.100.1\\n";;\n  node) printf "24.0.0\\n";;\n  *) exit 1;;\nesac\n',
       { mode: 0o755 }
     );
 
@@ -64,6 +67,7 @@ test("syncs root pins and pins template-only tools and latest requests by defaul
     expect(outdatedStderr).toContain("gh");
     expect(outdatedStderr).toContain("ruff");
     expect(outdatedStderr).toContain("cargo:cargo-edit");
+    expect(outdatedStderr).toContain("github:tj-smith47/anodizer");
     expect(outdatedStderr).toContain("rust");
     expect(await readFile(template, "utf8")).toContain('bun = "1.0.0"');
     expect(await readFile(template, "utf8")).toContain('node = "latest"');
@@ -84,6 +88,9 @@ test("syncs root pins and pins template-only tools and latest requests by defaul
     expect(syncedPython).toContain('ruff = "3.0.0"');
     const syncedRust = await readFile(templateRust, "utf8");
     expect(syncedRust).toContain('"cargo:cargo-edit" = "0.2.0"');
+    expect(syncedRust).toContain("{% if q007_build_cli %}");
+    expect(syncedRust).toContain('"github:tj-smith47/anodizer" = "0.31.2"');
+    expect(syncedRust).toContain("{% endif %}");
     expect(syncedRust).toContain(
       'rust = { components = ["clippy", "rustfmt"], version = "1.100.1" }'
     );
