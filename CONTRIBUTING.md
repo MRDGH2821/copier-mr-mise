@@ -122,11 +122,11 @@ previous template version and inspect the resulting changes.
 Include the tested answers and starting version in your pull request.
 
 To update template tool pins, run `mise upgrade --bump` for the root tools, then
-`mise run sync:mise`. The sync uses root pins for shared tools and resolves the
-latest versions of template-only pinned tools. It leaves `latest` requests
-unchanged unless the root config pins that tool. Run `mise run sync:mise --pin`
-to resolve and pin remaining `latest` requests in the template. If a version
-cannot be resolved, the command warns and keeps that `latest` request.
+`mise run sync:mise`. The sync uses root pins for shared tools and resolves and
+pins the latest versions of template-only tools and remaining `latest` requests.
+If a `latest` request cannot be resolved, the command warns and keeps that
+`latest` request. Run `mise run sync:mise --check` (or the `sync-pins` step in
+`hk`) to check whether pins are up to date without modifying files.
 
 ## Format and check your changes
 
