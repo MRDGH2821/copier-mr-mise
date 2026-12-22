@@ -47,6 +47,12 @@ run = 'dst="$(mktemp -d)" && cp -r src/hk-hooks/. "$dst" && hk test --cd "$dst";
 interactive = true
 run = ["bun install"]
 
+[tasks.update-ci-refs]
+alias = "uci"
+interactive = true
+run = "refpinner update --write"
+tools = { "github:MRDGH2821/refpinner" = "latest" }
+
 [tools]
 "aqua:google/keep-sorted" = "0.11.1"
 "aqua:owenlamont/ryl" = "0.30.1"

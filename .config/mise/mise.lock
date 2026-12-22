@@ -627,6 +627,77 @@ checksum_source = "mise-versions"
 url = "https://github.com/MRDGH2821/Sort-Markdown-Tables/releases/download/v0.6.0/smt-x86_64-pc-windows-gnullvm.exe"
 url_api = "https://api.github.com/repos/MRDGH2821/Sort-Markdown-Tables/releases/assets/638572241"
 
+[[tools."github:MRDGH2821/refpinner"]]
+version = "0.3.0"
+backend = "github:MRDGH2821/refpinner"
+specifiers = ["latest"]
+
+[tools."github:MRDGH2821/refpinner"."platforms.linux-arm64"]
+checksum = "sha256:ee66961e68b628600bccac2021914220d3907f3144c7d423416bb4a12028b93c"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183158"
+provenance = "github-attestations"
+
+[tools."github:MRDGH2821/refpinner"."platforms.linux-arm64-musl"]
+checksum = "sha256:edbe64c08139f7e4274e5c31f5a385d047f8c2c2a4d2c6283ba9093917c6b2b3"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-aarch64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183200"
+provenance = "github-attestations"
+
+[tools."github:MRDGH2821/refpinner"."platforms.linux-x64"]
+checksum = "sha256:8527fadf2f33663e9654f2b5431c042e622a44735d99f78d279eec13a17c05d7"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183267"
+provenance = "github-attestations"
+
+[tools."github:MRDGH2821/refpinner"."platforms.linux-x64-baseline"]
+checksum = "sha256:8527fadf2f33663e9654f2b5431c042e622a44735d99f78d279eec13a17c05d7"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183267"
+provenance = "github-attestations"
+
+[tools."github:MRDGH2821/refpinner"."platforms.linux-x64-musl"]
+checksum = "sha256:5e08f42d672c0df1bfc862b5e692427b02b78ffb81985af87926c434f726b3f4"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-x86_64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183296"
+provenance = "github-attestations"
+
+[tools."github:MRDGH2821/refpinner"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:5e08f42d672c0df1bfc862b5e692427b02b78ffb81985af87926c434f726b3f4"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-x86_64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183296"
+provenance = "github-attestations"
+
+[tools."github:MRDGH2821/refpinner"."platforms.macos-arm64"]
+checksum = "sha256:f9e334d190a7cc0a1ce755d7a4d8d0412f51e0c0e53459b75fe10e0f468dd1c7"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183146"
+provenance = "github-attestations"
+
+[tools."github:MRDGH2821/refpinner"."platforms.macos-x64"]
+checksum = "sha256:04f166ba9472b83f6098d02e9343e6b2ece6ecad9c4056969502a6eee3fec71a"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-x86_64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183239"
+provenance = "github-attestations"
+
+[tools."github:MRDGH2821/refpinner"."platforms.macos-x64-baseline"]
+checksum = "sha256:04f166ba9472b83f6098d02e9343e6b2ece6ecad9c4056969502a6eee3fec71a"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-x86_64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183239"
+provenance = "github-attestations"
+
+[tools."github:MRDGH2821/refpinner"."platforms.windows-x64"]
+checksum = "sha256:0b47dd41749253264e0611da69d21280c0e32fc0e22d97999eefed1aef28e779"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183264"
+provenance = "github-attestations"
+
+[tools."github:MRDGH2821/refpinner"."platforms.windows-x64-baseline"]
+checksum = "sha256:0b47dd41749253264e0611da69d21280c0e32fc0e22d97999eefed1aef28e779"
+url = "https://github.com/MRDGH2821/refpinner/releases/download/v0.3.0/refpinner-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/843183264"
+provenance = "github-attestations"
+
 [[tools."github:infragate/capa"]]
 version = "3.1.0"
 backend = "github:infragate/capa"
