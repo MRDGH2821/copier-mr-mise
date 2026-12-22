@@ -3,74 +3,75 @@
 lockfile_version = 5
 
 [[tools."aqua:google/keep-sorted"]]
-version = "0.11.1"
+version = "0.12.0"
 backend = "aqua:google/keep-sorted"
-specifiers = ["0.11.1"]
+specifiers = ["0.12.0"]
 
 [tools."aqua:google/keep-sorted"."platforms.linux-arm64"]
-checksum = "sha256:bfde11968a7558eec27d1a979313d5129f10ebb45622a58a563078aabbfd11bf"
+checksum = "sha256:e4a9ca0a75d253dd2c3ff87e7904ae643892050eb385539aaff6ea0d99e4fdfe"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_arm64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846897205"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_linux_arm64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912130565"
 
 [tools."aqua:google/keep-sorted"."platforms.linux-arm64-musl"]
-checksum = "sha256:bfde11968a7558eec27d1a979313d5129f10ebb45622a58a563078aabbfd11bf"
+checksum = "sha256:e4a9ca0a75d253dd2c3ff87e7904ae643892050eb385539aaff6ea0d99e4fdfe"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_arm64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846897205"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_linux_arm64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912130565"
 
 [tools."aqua:google/keep-sorted"."platforms.linux-x64"]
-checksum = "sha256:9ce147d9383368930a55a0cd69c0c16ddc09aac5d4f71800988da172aba7f4f1"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846893797"
+checksum = "sha256:7ee6258121689254519ef7443aaefbd7dc940dd09762ddd2d0f8dbb957b7b9b0"
+checksum_source = "mise-versions"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_linux_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912130080"
 
 [tools."aqua:google/keep-sorted"."platforms.linux-x64-baseline"]
-checksum = "sha256:9ce147d9383368930a55a0cd69c0c16ddc09aac5d4f71800988da172aba7f4f1"
+checksum = "sha256:7ee6258121689254519ef7443aaefbd7dc940dd09762ddd2d0f8dbb957b7b9b0"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846893797"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_linux_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912130080"
 
 [tools."aqua:google/keep-sorted"."platforms.linux-x64-musl"]
-checksum = "sha256:9ce147d9383368930a55a0cd69c0c16ddc09aac5d4f71800988da172aba7f4f1"
+checksum = "sha256:7ee6258121689254519ef7443aaefbd7dc940dd09762ddd2d0f8dbb957b7b9b0"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846893797"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_linux_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912130080"
 
 [tools."aqua:google/keep-sorted"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:9ce147d9383368930a55a0cd69c0c16ddc09aac5d4f71800988da172aba7f4f1"
+checksum = "sha256:7ee6258121689254519ef7443aaefbd7dc940dd09762ddd2d0f8dbb957b7b9b0"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_linux_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846893797"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_linux_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912130080"
 
 [tools."aqua:google/keep-sorted"."platforms.macos-arm64"]
-checksum = "sha256:3c8507cb03a174fd39aa81b5a55773c960d673ebbcc66115857c25e0d743d92a"
+checksum = "sha256:85a1314c793e267e1e55011b4c3444fff58b573573631824a80019f1ef070d47"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_darwin_arm64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846891529"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_darwin_arm64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912131409"
 
 [tools."aqua:google/keep-sorted"."platforms.macos-x64"]
-checksum = "sha256:abd37df2f8677312afc954237fdea51dc2ec6bf14724e52be9b5e9c0b00d25fd"
+checksum = "sha256:91a444a2f65213f6ce4a607cbef22a0ecd23526be85857606a7892f1599da363"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_darwin_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846890108"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_darwin_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912131470"
 
 [tools."aqua:google/keep-sorted"."platforms.macos-x64-baseline"]
-checksum = "sha256:abd37df2f8677312afc954237fdea51dc2ec6bf14724e52be9b5e9c0b00d25fd"
+checksum = "sha256:91a444a2f65213f6ce4a607cbef22a0ecd23526be85857606a7892f1599da363"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_darwin_amd64"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846890108"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_darwin_amd64"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912131470"
 
 [tools."aqua:google/keep-sorted"."platforms.windows-x64"]
-checksum = "sha256:d2f6123db73c1fe408e220a074dd240b0076116567fa2df31f2f2f4f4febbc40"
+checksum = "sha256:0a4a1ab8b12d55d95956299098d78fe51acbdf9c9c4d2b3d82f79c7ca937b881"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_windows_amd64.exe"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846901269"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_windows_amd64.exe"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912132993"
 
 [tools."aqua:google/keep-sorted"."platforms.windows-x64-baseline"]
-checksum = "sha256:d2f6123db73c1fe408e220a074dd240b0076116567fa2df31f2f2f4f4febbc40"
+checksum = "sha256:0a4a1ab8b12d55d95956299098d78fe51acbdf9c9c4d2b3d82f79c7ca937b881"
 checksum_source = "mise-versions"
-url = "https://github.com/google/keep-sorted/releases/download/v0.11.1/keep-sorted_windows_amd64.exe"
-url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/846901269"
+url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_windows_amd64.exe"
+url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912132993"
 
 [[tools."aqua:owenlamont/ryl"]]
 version = "0.30.1"
@@ -1042,74 +1043,74 @@ url = "https://github.com/astral-sh/python-build-standalone/releases/download/20
 provenance = "github-attestations"
 
 [[tools.rumdl]]
-version = "0.4.2"
+version = "0.4.3"
 backend = "aqua:rvben/rumdl"
-specifiers = ["0.4.2"]
+specifiers = ["0.4.3"]
 
 [tools.rumdl."platforms.linux-arm64"]
-checksum = "sha256:3e5ba8a7dca71787cb3e1154e13957bc115f07e2254c7b1f755ac0bf37216291"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681910"
+checksum = "sha256:e36c7b60619cffade798fffa6deb19178f7e47ea635348edef90c5c1ffa38515"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591471"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-arm64-musl"]
-checksum = "sha256:a38b39d67e650c1e8133df66a0eed2406a7ed441aec0cd12e4e1381ef8b4c810"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681781"
+checksum = "sha256:117b1350cd8ca846ebf93160c88940acbbbc2e6d7d7b4b69d92ef1b275ed468c"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591474"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64"]
-checksum = "sha256:7aca5b15811abc34ce1a235d73b0936900a37dd09b639604f874f7d350610a92"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681790"
+checksum = "sha256:324f025216ca806d52e7e72cd82651f6794a4c083d1908cd93457f13fbb8e756"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591463"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64-baseline"]
-checksum = "sha256:7aca5b15811abc34ce1a235d73b0936900a37dd09b639604f874f7d350610a92"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681790"
+checksum = "sha256:324f025216ca806d52e7e72cd82651f6794a4c083d1908cd93457f13fbb8e756"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591463"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64-musl"]
-checksum = "sha256:0e095a6c1f26f59fb9afbd5e330ace2fb6a389f8b04faa808d562d02bd95ea35"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681787"
+checksum = "sha256:e414f025a8577a63c4b635ecce610a40a28f3de7dc6a378f6ee08af5ae321431"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591469"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:0e095a6c1f26f59fb9afbd5e330ace2fb6a389f8b04faa808d562d02bd95ea35"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681787"
+checksum = "sha256:e414f025a8577a63c4b635ecce610a40a28f3de7dc6a378f6ee08af5ae321431"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591469"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-arm64"]
-checksum = "sha256:955132f6a20e44fcfb1bac4b1ae53996e463b00679ee27fb752f4f70c70531b6"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681794"
+checksum = "sha256:86e9f88c5790d9569b60808532c972774b19a7231435871f63a0bfefc8890fe6"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591473"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-x64"]
-checksum = "sha256:d3791b32dfd07b471e38d2a560a520009e641e074adc84960ae999efba75093d"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681783"
+checksum = "sha256:27a943b7cf315b14e51465149217817dafb3d745b891779bba1ede5317396576"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591466"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-x64-baseline"]
-checksum = "sha256:d3791b32dfd07b471e38d2a560a520009e641e074adc84960ae999efba75093d"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681783"
+checksum = "sha256:27a943b7cf315b14e51465149217817dafb3d745b891779bba1ede5317396576"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591466"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.windows-x64"]
-checksum = "sha256:c11b9f638c954cdc8701276519f95d8eee8a753cfb243c824e108e14d3a4915c"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681795"
+checksum = "sha256:065f8f8a1cbe8f08880c621bb4c96944ee393260e808fec836ff0e383b204057"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591465"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.windows-x64-baseline"]
-checksum = "sha256:c11b9f638c954cdc8701276519f95d8eee8a753cfb243c824e108e14d3a4915c"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681795"
+checksum = "sha256:065f8f8a1cbe8f08880c621bb4c96944ee393260e808fec836ff0e383b204057"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591465"
 provenance = "github-attestations"
 
 [[tools.tombi]]
