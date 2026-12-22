@@ -21,7 +21,6 @@ url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/91213
 
 [tools."aqua:google/keep-sorted"."platforms.linux-x64"]
 checksum = "sha256:7ee6258121689254519ef7443aaefbd7dc940dd09762ddd2d0f8dbb957b7b9b0"
-checksum_source = "mise-versions"
 url = "https://github.com/google/keep-sorted/releases/download/v0.12.0/keep-sorted_linux_amd64"
 url_api = "https://api.github.com/repos/google/keep-sorted/releases/assets/912130080"
 
@@ -718,7 +717,6 @@ url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990757
 
 [tools."github:infragate/capa"."platforms.linux-x64"]
 checksum = "sha256:9ba23892dffe6cf1d99713f78192f3eab993d49b8d7ecf7c76c0544c6c9e482f"
-checksum_source = "mise-versions"
 url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-unknown-linux-gnu"
 url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990755"
 
@@ -998,8 +996,8 @@ url = "https://github.com/astral-sh/python-build-standalone/releases/download/20
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64"]
-checksum = "blake3:0caed2d50b447f24c36feef4bcfecaf8908e5121a35d684dd77afae19fa5423c"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3+20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "blake3:05c62d9fe58d25427a021158f6c689e867992656859024df48f3ce2301b1a278"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64-baseline"]
