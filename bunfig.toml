@@ -20,5 +20,12 @@ tabWidth = 2
 trailingComma = "none"
 useTabs = false
 
+[lint.categories]
+correctness = "error"
+pedantic = "warn"
+perf = "warn"
+style = "warn"
+suspicious = "warn"
+
 [test]
 root = "tests"

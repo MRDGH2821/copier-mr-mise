@@ -23,15 +23,15 @@ Validate Jinja syntax and conditional exclusions by rendering into temporary dir
 <!-- jscpd:ignore-start -->
 
 ```sh
-mise exec -- uvx --from copier copier copy --defaults --skip-tasks --vcs-ref=HEAD \
-  --data q000_project_name=TemplateCheck --data ci=github \
+mise exec copier -- copier copy --defaults --skip-tasks --vcs-ref=HEAD \
+  --data q000_project_name=TemplateCheck --data q000_ci=github \
   --data q010_use_ai=true --data q010_use_taste_skill=true \
   . ../copier-template-check-github
 ```
 
 <!-- jscpd:ignore-end -->
 
-Repeat with the affected combinations of `q000_ci`, `q001_use_docs`, `q005_use_python`, `q005_use_rust`, `q001_use_typst`, `q010_use_ai`, `q010_use_taste_skill`, and `q010_use_orca`.
+Repeat with the affected combinations of `q000_ci`, `q001_use_docs`, `q005_use_python`, `q005_use_rust`, `q007_build_cli`, `q001_use_typst`, `q010_use_ai`, `q010_use_taste_skill`, and `q010_use_orca`.
 
 ## Run Repository Checks
 

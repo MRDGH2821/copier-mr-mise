@@ -19,6 +19,7 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
         - `.github/workflows/mega-linter.yml`
         - `.github/workflows/copier-template-update.yml`
         - `.github/workflows/docs.yml` only when `q001_use_docs` is true
+        - `.github/workflows/cargo-tests.yml` and `.github/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
 
 === "GitLab (`gitlab`)"
 
@@ -30,7 +31,8 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
         - `.gitlab/workflows/megalinter.yml`
         - `.gitlab/workflows/copier-template-update.yml`
         - `.gitlab/workflows/docs.yml` only when `q001_use_docs` is true
-    - On `copier copy`, runs `mise generate install-script --localize --write`. Jobs that run mise call `./bin/mise`.
+        - `.gitlab/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
+    - Runs `mise generate install-script --localize --write` on copy and update. Jobs that run mise call `./bin/mise`.
 
 === "Forgejo (`forgejo`)"
 
@@ -41,7 +43,8 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
         - `.forgejo/workflows/mega-linter.yml`
         - `.forgejo/workflows/copier-template-update.yml`
         - `.forgejo/workflows/docs.yml` only when `q001_use_docs` is true
-    - On `copier copy`, runs `mise generate install-script --localize --write`.
+        - `.forgejo/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
+    - Runs `mise generate install-script --localize --write` on copy and update.
 
 ## Scaffolded Workflows
 
@@ -71,6 +74,16 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
 
     - Jobs `preview` (`Preview Copier update`) and `issue` (`Open or refresh update issue`).
     - Setup is in [Check for Copier Template Updates](#check-for-copier-template-updates).
+
+    **Rust CLI Release** (`.github/workflows/rust-cli-release.yml`)
+
+    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Rust CLI Release`; runs on pushes of `v*` tags.
+    - Jobs `release` (`Release`) runs the anodizer action and uploads `anodizer-dist`; `packslip` (`Sign packslip`) signs the archives with `jdx/packslip`; `publish-packslip` (`Upload packslip`) uploads `packslip/packslip.sigstore.json` to the release.
+
+    **Cargo Multiplatform Test** (`.github/workflows/cargo-tests.yml`)
+
+    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Cargo Multiplatform Test`; runs on pull requests to `main`, `master`, or `dev` and on every push.
+    - Job `cargo-test` (`Test (<os>)`) runs `cargo test --locked` on macOS, Ubuntu, and Windows.
 
 === "GitLab (`gitlab`)"
 
@@ -103,6 +116,11 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
     - Runs only when `CI_PIPELINE_SOURCE` is `schedule`. Every other pipeline skips it with `when: never`.
     - Setup is in [Check for Copier Template Updates](#check-for-copier-template-updates).
 
+    **`rust-cli-release`** (`.gitlab/workflows/rust-cli-release.yml`)
+
+    - Present only when `q007_build_cli` and `q005_use_rust` are true. Stage `deploy`; needs `detect-arch`; runs only for `v*` tag pipelines (`CI_COMMIT_TAG =~ /^v/`).
+    - Runs `./bin/mise install`, `./bin/mise exec -- anodizer release --clean`, creates the packslip bundle, and uploads `packslip/packslip.sigstore.json` with `glab release upload`.
+
 === "Forgejo (`forgejo`)"
 
     <!-- jscpd:ignore-start -->
@@ -131,6 +149,11 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
     - Jobs `preview` (`Preview Copier update`) and `issue` (`Open or refresh update issue`).
     - Setup is in [Check for Copier Template Updates](#check-for-copier-template-updates).
 
+    **Rust CLI Release** (`.forgejo/workflows/rust-cli-release.yml`)
+
+    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Rust CLI Release`; runs on pushes of `v*` tags.
+    - Job `release` (`Release`) runs the anodizer action with `GITEA_TOKEN: forge.token`.
+
     <!-- jscpd:ignore-end -->
 
 ## Publish the Docs Site
@@ -142,7 +165,7 @@ Copier copies the Docs workflow only when `q001_use_docs` is true. Each workflow
     Workflow name `Docs`, file `.github/workflows/docs.yml`.
 
     1. In the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-    2. Push to `main` or `master`, or run the workflow with `workflow_dispatch` from `refs/heads/main` or `refs/heads/master`.
+    2. Push to `main` or `master`, or run the workflow with `workflow_dispatch`. The upload and deploy steps run only for `refs/heads/main` or `refs/heads/master`.
 
     Path filters for `pull_request` and `push`:
 

@@ -156,7 +156,7 @@ Markdown is linted and formatted by [rumdl](https://rumdl.dev/) using `.config/r
 
 The 400-character limit is deliberate: it lets prose lines stay long without being wrapped at 80. A 300-character line passes; a 500-character line fails with `[MD013] Line length 500 exceeds 400 characters`. Wrap or restructure the sentence, or change the MD013 setting in `.config/rumdl.toml` if the whole project genuinely needs a different limit.
 
-Every Markdown file should start with a level-1 heading; rumdl's MD041 flags a file that does not. Apply the automatic fixes with:
+Markdown files should start with the heading level expected by MD041 (level 1 by default; `.config/capa/rules/.rumdl.toml` and `.config/capa/instructions/.rumdl.toml` override it to level 2), and rumdl flags a file that does not. Apply the automatic fixes with:
 
 ```sh
 hk fix --step rumdl
@@ -189,7 +189,7 @@ The workflow runs on pull requests to `main` and `master` and on pushes. It sets
 
 ### Which linters are disabled, and why
 
-The `DISABLE_LINTERS` list in `.config/mega-linter.yml` contains exactly these seven linters (there is no separate `DISABLE` list):
+The `DISABLE_LINTERS` list in `.config/mega-linter.yml` contains exactly these six linters (there is no separate `DISABLE` list):
 
 ```text
 JAVASCRIPT_STANDARD
@@ -218,7 +218,7 @@ The workflow sets `APPLY_FIXES: all`, `APPLY_FIXES_EVENT: pull_request`, and `AP
 
 The bot pull request:
 
-- is created by `peter-evans/create-pull-request` with the title and commit message `chore(megalinter): apply linter automatic fixes`, the label `bot`, and signed commits;
+- is created by `peter-evans/create-pull-request` with the title and commit message `chore(megalinter): apply linters automatic fixes`, the label `bot`, and signed commits;
 - runs only when MegaLinter reports updated sources, the event matches `APPLY_FIXES_EVENT`, the pull request comes from this repository (not a fork), and the head commit message does not contain `skip fix`.
 
 Reports are uploaded as the artifact **MegaLinter reports**, containing `megalinter-reports/` and `mega-linter.log`. Read the job summary or annotations and download the artifact when you need the full output. If a bot PR appears, review the diff as any other change; the commits belong to the bot, not to you.

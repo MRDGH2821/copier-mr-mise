@@ -140,7 +140,7 @@ _migrations:
       fi
       for f in .copier-migration-capabilities.yaml .copier-migration-capa-config.yaml; do
         if [ -e "$f" ]; then
-          mise exec aqua:owenlamont/ryl -- ryl format "$f"
+          mise exec --no-deps aqua:owenlamont/ryl -- ryl format "$f"
         fi
       done
       restore .copier-migration-capabilities.yaml .config/capa/config.yaml
@@ -152,7 +152,7 @@ _subdirectory: template
 _tasks:
   - command: command -v mise > /dev/null 2>&1 && echo "✓ mise is installed" || echo "✗ mise not found! Please install from here - https://mise.jdx.dev/"
     when: "{{ _copier_operation == 'copy' }}"
-  - command: mise exec pypi:lic-cli -- lic
+  - command: mise exec --no-deps pypi:lic-cli -- lic
     when: "{{ _copier_operation == 'copy' }}"
   - command: mise generate install-script --localize --write
     when: "{{ q000_ci != 'github' }}"

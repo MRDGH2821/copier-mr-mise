@@ -5,7 +5,7 @@ This tutorial scaffolds a repository from `copier-mr-mise`, installs its mise to
 ## Prerequisites
 
 - [mise](https://mise.jdx.dev/getting-started.html) is installed and is on your `PATH`.
-- `uvx` is on your `PATH`. On copy, Copier runs `uvx --from lic-cli lic` to generate the license. That task fails when `uvx` is missing.
+- Network access is available on copy: Copier runs `mise exec --no-deps pypi:lic-cli -- lic` to generate the license.
 - Git has your name and email.
 
 ## 1. Scaffold the repository
@@ -22,13 +22,14 @@ Copier asks these questions, in this order:
 2. `q000_project_name`: the display name. It must start with a letter. It can contain letters, digits, spaces, dots, hyphens, or underscores.
 3. `q001_use_docs` and `q001_use_typst`. Each default is `false`.
 4. `q005_use_python` and `q005_use_rust`. Each default is `false`.
-5. `q010_use_ai` and `q010_use_orca`. Each default is `false`.
-6. `q010_use_taste_skill`, only when `q010_use_ai` is `true`. The default is `false`.
+5. `q007_build_cli`, only when `q005_use_rust` is `true`. The default is `false`.
+6. `q010_use_ai` and `q010_use_orca`. Each default is `false`.
+7. `q010_use_taste_skill`, only when `q010_use_ai` is `true`. The default is `false`.
 
 On a copy, Copier then runs these tasks:
 
 1. It prints whether `mise` is on your `PATH`.
-2. It runs `uvx --from lic-cli lic` to generate the license.
+2. It runs `mise exec --no-deps pypi:lic-cli -- lic` to generate the license.
 
 When the CI provider is not GitHub, Copier runs `mise generate install-script --localize --write`. That task is not limited to the copy operation.
 

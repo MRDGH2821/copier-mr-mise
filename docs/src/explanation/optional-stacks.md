@@ -4,28 +4,30 @@ Every optional capability in `copier-mr-mise` is a self-contained bundle: a ques
 
 ## How bundles work
 
-`copier.yml` defines the questions (`q005_use_python`, `q005_use_rust`, `q001_use_typst`, `q001_use_docs`, `q010_use_ai`, `q010_use_taste_skill`, `q010_use_orca`, and `q000_ci`). Its `_exclude` list drops the files for any answer that is `false` or that does not match the chosen `CI provider`.
+`copier.yml` defines the questions (`q000_project_name`, `q000_ci`, `q001_use_docs`, `q001_use_typst`, `q005_use_python`, `q005_use_rust`, `q007_build_cli`, `q010_use_ai`, `q010_use_taste_skill`, `q010_use_orca`). Its `_exclude` list drops the files for any answer that is `false` or that does not match the chosen `CI provider`.
 
 In `template/.config/mise/conf.d/`, each stack has its own TOML fragment (`python.toml`, `rust.toml`, `typst.toml`, `zensical-docs.toml`, `ai.toml`, `ui-design.toml`, plus one per `CI provider`). `mise` merges those fragments into the project's tool configuration.
 
 - Disabling a stack leaves zero unused tool pins or workflows in the generated project.
 - Enabling a stack later with `copier update` cleanly adds its fragment and starter manifests without rewriting `.config/mise/config.toml`.
 
-| Option                 | Default  | What it adds                                                                                                            |
-| :--------------------- | :------- | :---------------------------------------------------------------------------------------------------------------------- |
-| `q000_ci`              | `github` | The `CI provider` tree Copier keeps: `.github/`, `.gitlab/`, or `.forgejo/`                                             |
-| `q005_use_python`      | `false`  | `python`, `ruff`, `ty`, and `uv`; `pyproject.toml`; Ruff checks                                                         |
-| `q005_use_rust`        | `false`  | `rust` (`clippy`, `rustfmt`), `cargo:cargo-edit`, and `mr-boxington`; `Cargo.toml` and `src/lib.rs`                     |
-| `q001_use_typst`       | `false`  | `typst`, `tinymist`, and `typstyle`; Typst lint and format checks                                                       |
-| `q001_use_docs`        | `false`  | The Docs stack: `zensical.toml`, `docs/src/`, `zensical-docs.toml`, and the docs workflow                               |
-| `q010_use_ai`          | `false`  | Capa-managed agent instructions and skills: `AGENTS.md`, `CLAUDE.md`, `.config/capa/`, `.agents/skills/`, and `ai.toml` |
-| `q010_use_taste_skill` | `false`  | The taste skill: `ui-design.md` and `ui-design.toml` (only prompted when `q010_use_ai` is `true`)                       |
-| `q010_use_orca`        | `false`  | `orca.yaml` and `.worktreeinclude` for Orca-managed worktrees                                                           |
+| Option                 | Default  | What it adds                                                                                                                                                                                                                              |
+| :--------------------- | :------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `q000_ci`              | `github` | The `CI provider` tree Copier keeps: `.github/`, `.gitlab/`, or `.forgejo/`                                                                                                                                                               |
+| `q005_use_python`      | `false`  | `python`, `ruff`, `ty`, and `uv`; `pyproject.toml`; Ruff checks                                                                                                                                                                           |
+| `q005_use_rust`        | `false`  | `rust` (`clippy`, `rustfmt`), `cargo:cargo-edit`, and `mr-boxington`; `Cargo.toml`                                                                                                                                                        |
+| `q007_build_cli`       | `false`  | The Rust CLI release stack: `.anodizer.yaml`, the Rust CLI Release workflows, `.github/workflows/cargo-tests.yml` on GitHub, the `anodizer` pin, and a `CONTRIBUTING.md` Releasing section (only prompted when `q005_use_rust` is `true`) |
+| `q001_use_typst`       | `false`  | `typst`, `tinymist`, and `typstyle`; Typst lint and format checks                                                                                                                                                                         |
+| `q001_use_docs`        | `false`  | The Docs stack: `zensical.toml`, `docs/src/`, `zensical-docs.toml`, and the docs workflow                                                                                                                                                 |
+| `q010_use_ai`          | `false`  | Capa-managed agent instructions: `AGENTS.md`, `CLAUDE.md`, `.config/capa/`, and `ai.toml` (skills are generated by `mise run ai-setup`)                                                                                                   |
+| `q010_use_taste_skill` | `false`  | The taste skill: `ui-design.md` and `ui-design.toml` (only prompted when `q010_use_ai` is `true`)                                                                                                                                         |
+| `q010_use_orca`        | `false`  | `orca.yaml` and `.worktreeinclude` for Orca-managed worktrees                                                                                                                                                                             |
 
 ## Language stacks
 
 - **Python (`q005_use_python`)** adds `.config/mise/conf.d/python.toml` with `python`, `ruff`, `ty`, and `uv` (with `deps.uv.auto = true`), plus `pyproject.toml` and Ruff checks in `.config/hk.pkl`.
-- **Rust (`q005_use_rust`)** adds `.config/mise/conf.d/rust.toml` with `rust` (`clippy` and `rustfmt`), `cargo:cargo-edit`, and `mr-boxington`, plus `Cargo.toml`, `src/lib.rs`, and Cargo checks.
+- **Rust (`q005_use_rust`)** adds `.config/mise/conf.d/rust.toml` with `rust` (`clippy` and `rustfmt`), `cargo:cargo-edit`, and `mr-boxington`, plus `Cargo.toml` and Cargo checks.
+- **Rust CLI (`q007_build_cli`)** is available only when `q005_use_rust` is `true`. It adds `.anodizer.yaml`, the Rust CLI Release workflows for the chosen `CI provider`, `.github/workflows/cargo-tests.yml` on GitHub, the `anodizer` pin in `.config/mise/conf.d/rust.toml`, and a Releasing section in `CONTRIBUTING.md`.
 - **Typst (`q001_use_typst`)** adds `.config/mise/conf.d/typst.toml` with `typst`, `tinymist`, and `typstyle`, and Typst lint and format checks.
 
 ## Docs stack (`q001_use_docs`)
@@ -38,7 +40,7 @@ Enable with `-d q001_use_docs=true` (default is `false`) to add a Zensical Docs 
 
 ## AI and Orca stacks
 
-- **Capa AI (`q010_use_ai`)** adds `AGENTS.md`, `CLAUDE.md`, `.config/capa/`, `.agents/skills/`, and `.config/mise/conf.d/ai.toml` (pins `capa` and provides `mise run ai-setup`).
+- **Capa AI (`q010_use_ai`)** adds `AGENTS.md`, `CLAUDE.md`, `.config/capa/`, and `.config/mise/conf.d/ai.toml` (pins `capa` and provides `mise run ai-setup`, which generates `.agents/skills/`).
 - **Taste skill (`q010_use_taste_skill`)** is available when `q010_use_ai=true`. It adds `.config/capa/instructions/ui-design.md` and `.config/mise/conf.d/ui-design.toml`.
 - **Orca (`q010_use_orca`)** adds `orca.yaml` and `.worktreeinclude` for Orca-managed worktrees.
 

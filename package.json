@@ -13,10 +13,10 @@
     "test": "bun test"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5"
+    "@types/bun": "^1.5.0"
   },
   "engines": {
-    "bun": "^1.4.5"
+    "bun": "^1.5.0"
   },
   "engineStrict": true
 }

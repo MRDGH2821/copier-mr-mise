@@ -17,4 +17,4 @@ This Docs site follows the [Diátaxis](https://diataxis.fr/) framework so you ca
 mise exec copier -- copier copy gh:MRDGH2821/copier-mr-mise "/path/to/folder"
 ```
 
-> **Prerequisites:** Install [mise](https://mise.jdx.dev/getting-started.html) before running Copier. The post-copy tasks also use `uvx` (for `lic`) and `mise` to localize install scripts for non-GitHub CI providers.
+> **Prerequisites:** Install [mise](https://mise.jdx.dev/getting-started.html) before running Copier. The post-copy tasks also run `mise` (for `lic` and to localize install scripts for non-GitHub CI providers).
