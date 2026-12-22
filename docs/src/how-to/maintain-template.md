@@ -33,6 +33,28 @@ mise exec copier -- copier copy --defaults --skip-tasks --vcs-ref=HEAD \
 
 Repeat with the affected combinations of `q000_ci`, `q001_use_docs`, `q005_use_python`, `q005_use_rust`, `q007_build_cli`, `q001_use_typst`, `q010_use_ai`, `q010_use_taste_skill`, and `q010_use_orca`.
 
+## Update Pinned CI References
+
+Update pinned CI action SHAs and container image digests in both root and `template/` workflows with the maintainer task:
+
+```sh
+mise run update-ci-refs
+```
+
+`mise run uci` is an alias for the same task. It runs `refpinner update --write`, which edits matching workflow files in place and stays within the current major version by default (`--minor`).
+
+To pass flags to `refpinner update` (such as `--major`, `--patch`, or `--help`), place them after `--`:
+
+```sh
+mise run update-ci-refs -- --help
+```
+
+The command requires network access; when offline (or passed `--offline`), it exits with status `2` and reports:
+
+```text
+refpinner: update needs network access and cannot run offline
+```
+
 ## Run Repository Checks
 
 Before committing, run the full check suite:

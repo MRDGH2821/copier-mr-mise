@@ -25,7 +25,7 @@ Which forge CI tree Copier keeps (`github`, `gitlab`, or `forgejo`).
 _Avoid_: forge (ambiguous with Forgejo), platform
 
 **refpinner**:
-The CLI used to pin and update CI action/workflow SHAs in this repository's workflows.
+The CLI used to pin and update CI action/workflow SHAs and container image digests in this repository's root and `template/` workflows.
 _Avoid_: manual SHA bump, pinact
 
 **q007_build_cli**:
