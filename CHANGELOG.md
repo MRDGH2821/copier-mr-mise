@@ -4,6 +4,48 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.38.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.5..v0.38.0) - 2026-12-22
+
+### Bug Fixes
+
+- **(copier)** add --no-deps to mise exec commands - ([6450c42](https://github.com/MRDGH2821/copier-mr-mise/commit/6450c42b3373610ecd216738555513ce7697d0bd)) - MRDGH2821
+- **(mise)** drop shadowed prepare task from ai.toml - ([e9f6014](https://github.com/MRDGH2821/copier-mr-mise/commit/e9f60140a7ef092df026c3b925721d47b0557b4f)) - MRDGH2821
+- fix file list in tombi - ([6870633](https://github.com/MRDGH2821/copier-mr-mise/commit/6870633ccd076f818ec02accb25cfa99b806f097)) - MRDGH2821
+
+### Documentation
+
+- **(copier)** correct stale claims and version pins in docs - ([717d4d0](https://github.com/MRDGH2821/copier-mr-mise/commit/717d4d023b1bff575dbe4ba24a55cc3944895eac)) - MRDGH2821
+- **(copier)** document the Rust CLI stack - ([38eec72](https://github.com/MRDGH2821/copier-mr-mise/commit/38eec72e6f8603a7108ec8081eddf635ef6058f2)) - MRDGH2821
+- **(mise)** document default pinning and check mode - ([7b65a08](https://github.com/MRDGH2821/copier-mr-mise/commit/7b65a0814b92b811674aac5c561f5aa2e84b89ab)) - MRDGH2821
+- **(mise)** document update-ci-refs task and refpinner scope - ([21288bb](https://github.com/MRDGH2821/copier-mr-mise/commit/21288bbbcdc800968bdca9a22fa35404b67334ad)) - MRDGH2821
+
+### Features
+
+- **(hk)** add sync-pins step in template_checks group - ([f1bbaf0](https://github.com/MRDGH2821/copier-mr-mise/commit/f1bbaf06c82cab95a80b23f8557c62b87cab9510)) - MRDGH2821
+- **(hk)** match jinja templates in sync-pins step - ([098c64f](https://github.com/MRDGH2821/copier-mr-mise/commit/098c64f224a296c366341261faf841d7e881136e)) - MRDGH2821
+- **(mise)** pin tools by default and add check mode - ([5eb56e5](https://github.com/MRDGH2821/copier-mr-mise/commit/5eb56e503d9685922ac7ad0b2aa331366012b6e0)) - MRDGH2821
+- **(mise)** include jinja templates in tool pin sync - ([b51ac7e](https://github.com/MRDGH2821/copier-mr-mise/commit/b51ac7e2777e0c22b88a75a7e3e1b7eb4461cad0)) - MRDGH2821
+- **(mise)** add update-ci-refs task using refpinner - ([1e480b3](https://github.com/MRDGH2821/copier-mr-mise/commit/1e480b3761fc60c43c01589008ba42af87b4bad7)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #115 from MRDGH2821/chore/release-v0.37.5 - ([30e1d15](https://github.com/MRDGH2821/copier-mr-mise/commit/30e1d15fe110a55072ead4fa875f2d21aef3dd68)) - Mihir Rabade
+- add linter config - ([23068d4](https://github.com/MRDGH2821/copier-mr-mise/commit/23068d4424f3129043ddf504b25326d735a66e0d)) - MRDGH2821
+
+### Build
+
+- **(mise)** update versions - ([2ca7b9c](https://github.com/MRDGH2821/copier-mr-mise/commit/2ca7b9c3a01f40043f979db71f7ba136f1ce53cb)) - MRDGH2821
+- **(mise)** update template rust tool pins - ([4942191](https://github.com/MRDGH2821/copier-mr-mise/commit/494219158399861ca3e5d140de0040b3b0f8b8b1)) - MRDGH2821
+- **(mise)** update pins - ([cc227f3](https://github.com/MRDGH2821/copier-mr-mise/commit/cc227f3dbfd9415320aafd552ec73fc2294ea509)) - MRDGH2821
+- update engine version - ([b6c3dd8](https://github.com/MRDGH2821/copier-mr-mise/commit/b6c3dd803c63d09e3156154b69ecc28672977cac)) - MRDGH2821
+
+### Ci
+
+- update refs - ([f2014f3](https://github.com/MRDGH2821/copier-mr-mise/commit/f2014f3875bacb4f4d6a58804fe1aa8667b716b6)) - MRDGH2821
+- update refs - ([00dd5b1](https://github.com/MRDGH2821/copier-mr-mise/commit/00dd5b1882bb59d9192e4cd8f2414d31cfdc001d)) - MRDGH2821
+
+---
+
 ## [0.37.5](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.37.4..v0.37.5) - 2026-12-19
 
 ### Bug Fixes
