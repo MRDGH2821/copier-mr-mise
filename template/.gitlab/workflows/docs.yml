@@ -15,7 +15,7 @@ docs-build:
     paths:
       - .mise/installs/
       - .mise/cache/
-  image: jdxcode/mise:2026.12.10@sha256:0749d41c00102a3ae7030fd96789974dab72838b69d013541c651a77b38045ed
+  image: jdxcode/mise:2026.12.14@sha256:68ceb7211167d149314203a33d18f004085412d61b0187b2923b564b43586ea7
   needs:
     - artifacts: true
       job: detect-arch

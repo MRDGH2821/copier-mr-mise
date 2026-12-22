@@ -1,15 +1,22 @@
 import { readdir } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 
 type ToolSpec = string | { version: string };
 
-async function listMiseConfigs(dir: string): Promise<string[]> {
+async function listMiseConfigs(
+  dir: string,
+  includeJinja = false
+): Promise<string[]> {
   const files = [join(dir, "config.toml")];
   const confDir = join(dir, "conf.d");
   try {
     const entries = await readdir(confDir, { withFileTypes: true });
     for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
-      if (entry.isFile() && entry.name.endsWith(".toml")) {
+      if (
+        entry.isFile() &&
+        (entry.name.endsWith(".toml") ||
+          (includeJinja && entry.name.endsWith(".toml.jinja")))
+      ) {
         files.push(join(confDir, entry.name));
       }
     }
@@ -19,7 +26,7 @@ async function listMiseConfigs(dir: string): Promise<string[]> {
   return files;
 }
 
-const pin = process.argv.slice(2).includes("--pin");
+const check = process.argv.slice(2).includes("--check");
 const root = resolve(import.meta.dir, "../..");
 const versions = new Map<string, string>();
 
@@ -34,13 +41,16 @@ for (const file of await listMiseConfigs(resolve(root, ".config/mise"))) {
 }
 
 const missing = new Set(versions.keys());
+const outdated: string[] = [];
 const templateFiles = await listMiseConfigs(
-  resolve(root, "template/.config/mise")
+  resolve(root, "template/.config/mise"),
+  true
 );
 
 for (const templatePath of templateFiles) {
   const lines = (await Bun.file(templatePath).text()).split(/(?<=\n)/);
   let inTools = false;
+  let changed = false;
   const seen = new Set<string>();
 
   for (let index = 0; index < lines.length; index++) {
@@ -69,7 +79,7 @@ for (const templatePath of templateFiles) {
     }
     seen.add(name);
     const current = match[3] ?? match[4];
-    if (current === "latest" && !versions.has(name) && !pin) continue;
+    missing.delete(name);
 
     let version = versions.get(name);
     if (!version) {
@@ -94,14 +104,34 @@ for (const templatePath of templateFiles) {
       }
     }
 
-    const pattern = match[4] ? /(\bversion\s*=\s*)"[^"]+"/ : /(=\s*)"[^"]+"/;
-    lines[index] = line.replace(pattern, `$1"${version}"`);
-    missing.delete(name);
+    if (current !== version) {
+      outdated.push(
+        `${relative(root, templatePath)}: ${name} ${current} -> ${version}`
+      );
+      if (!check) {
+        const pattern = match[4]
+          ? /(\bversion\s*=\s*)"[^"]+"/
+          : /(=\s*)"[^"]+"/;
+        lines[index] = line.replace(pattern, `$1"${version}"`);
+        changed = true;
+      }
+    }
   }
 
-  await Bun.write(templatePath, lines.join(""));
+  if (!check && changed) {
+    await Bun.write(templatePath, lines.join(""));
+  }
 }
 
 if (missing.size) {
   throw new Error(`Missing template declarations: ${[...missing].join(", ")}`);
+}
+
+if (check && outdated.length) {
+  console.error("Outdated template mise pins:");
+  for (const entry of outdated) {
+    console.error(`  ${entry}`);
+  }
+  console.error("Run `mise run sync:mise` to update.");
+  process.exit(1);
 }

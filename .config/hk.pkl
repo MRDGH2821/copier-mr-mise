@@ -101,6 +101,29 @@ local formatting = new Group {
   }
 }
 
+local template_checks = new Group {
+  steps {
+    ["sync-pins"] = new Step {
+      glob =
+        List(
+          ".config/mise/config.toml",
+          ".config/mise/conf.d/*.toml",
+          "template/.config/mise/config.toml",
+          "template/.config/mise/conf.d/*.toml",
+          "template/.config/mise/conf.d/*.toml.jinja",
+        )
+      check = new CommandSpec {
+        command = "bun run sync:mise --check"
+        effect = "read"
+      }
+      fix = new CommandSpec {
+        command = "bun run sync:mise"
+        effect = "write"
+      }
+    }
+  }
+}
+
 exclude =
   List(
     // keep-sorted start
@@ -127,6 +150,7 @@ steps = new Mapping<String, Step | Group> {
   ["secrets"] = secrets
   ["spelling"] = spelling
   ["formatting"] = formatting
+  ["template_checks"] = template_checks
   ["newlines"] = (Builtins.newlines) { exclusive = true }
 }
 
