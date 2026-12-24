@@ -10,20 +10,21 @@ Run `mise install` after generating or updating a project. Its `postinstall` hoo
 
 | Command                               | What it does                                                          |
 | ------------------------------------- | --------------------------------------------------------------------- |
-| `mise run check`                      | Runs `hk check --all`, then `cog check`.                              |
+| `mise run check`                      | Runs `hk check --all --quiet`, then `cog check`.                      |
 | `hk check`                            | Checks tracked changes in the working tree (staged and unstaged).     |
 | `hk check --all`                      | Checks all tracked files plus eligible untracked files.               |
 | `hk check path/to/file`               | Checks only the named files.                                          |
 | `hk check --step rumdl`               | Runs one step; repeat `--step` to run several.                        |
 | `hk check --plan`                     | Prints the steps and files that would run, without changing anything. |
 | `hk check --why`                      | Shows why each step was included or excluded.                         |
-| `mise run fmt` (or `mise run format`) | Runs `hk fix --all`.                                                  |
+| `mise run fmt` (or `mise run format`) | Runs `hk fix --all --quiet`.                                          |
 | `hk fix`                              | Applies fixes to the files hk selected.                               |
 | `hk fix --all`                        | Applies fixes to all tracked and eligible untracked files.            |
 | `hk fix --stage`                      | Stages the fixed files.                                               |
 | `hk fix --no-stage`                   | Keeps fixed files unstaged.                                           |
 
 - By default hk works on tracked changes; an untracked file is not checked until you stage it or pass `--all`.
+- `mise run check` and `mise run fmt` pass `--quiet`, so successful runs print nothing; failed-step diagnostics are still shown. Running `hk` directly keeps the interactive progress output.
 - `hk check` never modifies files. `hk fix` writes to the working tree; a manual run does not stage the result, so review the diff and commit it. Use `--stage` to stage the fixes, or `--no-stage` to keep them out of the index.
 - `--plan` and `--why` are read-only. When a hook fails, start there to see which step and files are involved before changing anything.
 - Step names are the keys in `.config/hk.pkl` (`rumdl`, `cspell`, `typos`, `ls-lint`, `check-placeholders`, and so on). `--step` accepts one or more names.

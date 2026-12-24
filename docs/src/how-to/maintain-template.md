@@ -63,4 +63,4 @@ Before committing, run the full check suite:
 mise run check
 ```
 
-This regenerates and verifies `src/hk-hooks/MrHkHooks.pkl`, runs `hk test`, checks all files with `hk check --all`, and validates commit history with `cog check`.
+This regenerates and verifies `src/hk-hooks/MrHkHooks.pkl`, runs `hk test`, checks all files with `hk check --all --quiet`, and validates commit history with `cog check`.

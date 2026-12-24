@@ -21,7 +21,7 @@ use_git_credentials = true
 check = [
   "mise run pkl:gen && git diff --exit-code -- src/hk-hooks/MrHkHooks.pkl",
   "mise run pkl:test",
-  "hk check --all",
+  "hk check --all --quiet",
   "cog check"
 ]
 "diff:template" = "bun run diff:template"
@@ -31,7 +31,7 @@ test = "bun run test"
 
 [tasks.format]
 alias = "fmt"
-run = ["hk fix --all"]
+run = ["hk fix --all --quiet"]
 
 [tasks."pkl:dist"]
 depends = ["pkl:gen"]
