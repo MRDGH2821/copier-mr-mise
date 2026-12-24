@@ -18,12 +18,12 @@ lockfile_auto_prune = true
 use_git_credentials = true
 
 [tasks]
-check = ["hk check --all", "cog check"]
+check = ["hk check --all --quiet", "cog check"]
 prepare-ci = ["bun ci"]
 
 [tasks.format]
 alias = "fmt"
-run = ["hk fix --all"]
+run = ["hk fix --all --quiet"]
 
 [tasks.prepare]
 interactive = true

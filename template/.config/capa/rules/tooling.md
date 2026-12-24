@@ -40,6 +40,10 @@ files with `--files0-from` and select the project root with `--cd`. Prefer
 `--safe`; review command effects and require approval for unknown or destructive
 commands.
 
+The `mise run check` and `mise run fmt` tasks pass `--quiet`. When calling `hk`
+directly, pass `--quiet` or set `HK_QUIET=1` for that invocation so progress
+output does not bury diagnostics; failed-step diagnostics are still printed.
+
 Use `--no-stage` when formatting and `--stash none` when checking explicit
 working-tree files.
 
@@ -55,9 +59,9 @@ the check.
 
 ### Formatting and hooks
 
-Before committing, format affected files with `hk fix --no-stage` and run
-`hk run pre-commit --check` on the same files. Resolve failures and retry
-without skipping hooks. `mise run fmt` formats the full repository; review its
-scope before running it.
+Before committing, format affected files with `hk fix --no-stage --quiet` and
+run `hk run pre-commit --check --quiet` on the same files. Resolve failures and
+retry without skipping hooks. `mise run fmt` formats the full repository; review
+its scope before running it.
 
 If a hook fails, follow its diagnostic, fix the cause, and retry.
