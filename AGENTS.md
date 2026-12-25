@@ -232,14 +232,24 @@ Keep shared policies in `template/.config/capa/rules/`; the root Capa configurat
 - `template/CONTRIBUTING.md.jinja`
 - `template/Cargo.toml.jinja`
 - `template/README.md.jinja`
+- `template/astro.config.mjs.jinja`
 - `template/cog.toml.jinja`
+- `template/docs/content.config.ts.jinja`
+- `template/docs/content/docs/index.mdx.jinja`
 - `template/docs/src/index.md.jinja`
 - `template/package.json.jinja`
 - `template/pyproject.toml.jinja`
+- `template/tests/docs.test.ts.jinja`
+- `template/tsconfig.json.jinja`
 - `template/zensical.toml.jinja`
 - `template/{{_copier_conf.answers_file}}.jinja`
 
-**Copier answers** (`copier.yml`): `q000_project_name`, `q000_ci` (`github`, `gitlab`, or `forgejo`), `q010_use_ai`, and `q010_use_taste_skill` (available only when `q010_use_ai` is enabled). Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and skills from `.config/capa/config.yaml`.
+**Copier answers** (`copier.yml`): `q000_project_name`, `q000_ci` (`github`,
+`gitlab`, or `forgejo`), `q001_use_docs`, `q001_docs_engine` (`starlight` default
+or `zensical`, available only when `q001_use_docs` is enabled), `q010_use_ai`,
+and `q010_use_taste_skill` (available only when `q010_use_ai` is enabled).
+Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and
+skills from `.config/capa/config.yaml`.
 
 **Template syntax errors:**
 

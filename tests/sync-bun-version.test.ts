@@ -18,20 +18,36 @@ test("syncs both package engines from the mise Bun pin", async () => {
       join(root, ".config/mise/config.toml"),
       '[tools]\nbun = "2.3.4"\n'
     );
-    const original =
-      '{"name":"{{ q000_project_name }}","engines":{"bun":"^1.0.0","node":">=20"}}';
-    for (const path of ["package.json", "template/package.json.jinja"]) {
-      await writeFile(join(root, path), original);
-    }
+    await writeFile(
+      join(root, "package.json"),
+      '{"name":"{{ q000_project_name }}","engines":{"bun":"^1.0.0","node":">=20"}}'
+    );
+    const template = [
+      "{",
+      '  "name": "{{ q000_project_name }}",',
+      "{% if q001_use_docs %}",
+      '  "scripts": {},',
+      "{% endif %}",
+      '  "engines": {',
+      '    "bun": "^1.0.0"',
+      "  },",
+      '  "engineStrict": true',
+      "}",
+      ""
+    ].join("\n");
+    await writeFile(join(root, "template/package.json.jinja"), template);
 
     const result = Bun.spawnSync(["bun", script]);
     expect(result.exitCode).toBe(0);
-    for (const path of ["package.json", "template/package.json.jinja"]) {
-      expect(JSON.parse(await readFile(join(root, path), "utf8"))).toEqual({
-        name: "{{ q000_project_name }}",
-        engines: { bun: "^2.3.4", node: ">=20" }
-      });
-    }
+    expect(
+      JSON.parse(await readFile(join(root, "package.json"), "utf8"))
+    ).toEqual({
+      name: "{{ q000_project_name }}",
+      engines: { bun: "^2.3.4", node: ">=20" }
+    });
+    expect(
+      await readFile(join(root, "template/package.json.jinja"), "utf8")
+    ).toBe(template.replace('"bun": "^1.0.0"', '"bun": "^2.3.4"'));
   } finally {
     await rm(root, { recursive: true, force: true });
   }

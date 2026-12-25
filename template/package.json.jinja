@@ -1,6 +1,25 @@
 {
   "name": "{{ q000_project_name | lower | replace(' ', '-') }}",
   "version": "0.0.0",
+{% if q001_use_docs and q001_docs_engine == 'starlight' %}
+  "type": "module",
+  "scripts": {
+    "astro": "astro",
+    "docs:build": "astro build",
+    "docs:dev": "astro dev",
+    "docs:preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.3.6",
+    "sharp": "^0.35.3"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
+  },
+{% endif %}
   "engines": {
     "bun": "^1.5.0"
   },

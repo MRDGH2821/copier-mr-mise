@@ -13,9 +13,9 @@ These are the tasks a generated project exposes. They come from `template/.confi
 | `check`                | `hk check --all --quiet`, then `cog check` | Runs every `hk` group and validates commit messages with Cocogitto. Defined in `.config/mise/config.toml`.                                                                      |
 | `format` (alias `fmt`) | `hk fix --all --quiet`                     | Applies `hk` fixers across the project. `mise run fmt` is the alias.                                                                                                            |
 | `prepare`              | `bun install` (interactive)                | Installs Bun dependencies. `q010_use_ai` does not change `prepare`; run `mise run ai-setup` separately when needed.                                                             |
-| `prepare-ci`           | `bun ci`                                   | Installs dependencies from the lockfile in CI mode.                                                                                                                             |
+| `prepare-ci`           | `bun ci`                                   | Installs dependencies from the committed lockfile in CI mode. Generated projects create `bun.lock` by running `mise run prepare`; commit it before CI.                          |
 | `ai-setup`             | `capa install --yes`                       | Optional: requires `q010_use_ai`. Defined in `.config/mise/conf.d/ai.toml`; installs or refreshes agent skills and MCP configuration. It also runs from the `postinstall` hook. |
-| `docs`                 | `zensical serve`                           | Optional: requires `q001_use_docs`. Defined in `.config/mise/conf.d/zensical-docs.toml`; serves the Docs site with live reload.                                                 |
+| `docs`                 | `zensical serve` or `bun run docs:dev`     | Optional: requires `q001_use_docs`. Defined in `.config/mise/conf.d/zensical-docs.toml` or `starlight-docs.toml`; serves the Docs site with live reload.                        |
 
 Generated projects do not define `test`, `diff:template`, `pkl:*`, `sync:mise`, or `update-ci-refs`; those are maintainer tasks in the next section.
 
@@ -88,6 +88,8 @@ It enforces a single newline at the end of each file. Because it is declared wit
 | `toml_sort`            | Checks and fixes TOML key and table order with `toml-sort`.                                                                                   | Uses `--check --sort-table-keys --sort-inline-tables` for checks and `--in-place` for fixes; applies to TOML only. Excludes `**/tombi.toml`, `**/pyproject.toml`, and `**/Cargo.toml`.                                                                                                        |
 
 `check_placeholders`, `cspell_sort`, `gitignore_tidy`, `jscpd_sort`, `key_sort`, `sort_markdown_tables`, and `toml_sort` are the complete set of custom builtins. The `sorting` and `repository-checks` groups combine them with `hk` builtins such as `keep-sorted` and `ls-lint`; other groups use builtins such as `pkl`, `tombi`, `ryl`, and `rumdl`.
+
+In this repository, `.config/hk.pkl` adds `docs/src/explanation/optional-stacks.md`, `docs/src/reference/copier-options.md`, and `tests/copier-docs.test.ts` to the `check-placeholders` exclusions because they intentionally mention the placeholder marker.
 
 ## Agent Plugin (`plugins/copier-mr-mise/`)
 

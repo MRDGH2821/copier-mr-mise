@@ -70,10 +70,13 @@ local repository_checks = new Group {
         MrHkHooks.check_placeholders.exclude
           + List(
             // keep-sorted start
+            "docs/src/explanation/optional-stacks.md",
             "docs/src/how-to/enable-optional-stacks.md",
             "docs/src/how-to/hk-and-megalinter.md",
+            "docs/src/reference/copier-options.md",
             "docs/src/reference/tooling-and-tasks.md",
-            "docs/src/tutorials/first-project.md"
+            "docs/src/tutorials/first-project.md",
+            "tests/copier-docs.test.ts"
             // keep-sorted end
           )
     }

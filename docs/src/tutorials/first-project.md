@@ -21,10 +21,11 @@ Copier asks these questions, in this order:
 1. `q000_ci`: your CI provider (`github`, `gitlab`, or `forgejo`). The default is `github`.
 2. `q000_project_name`: the display name. It must start with a letter. It can contain letters, digits, spaces, dots, hyphens, or underscores.
 3. `q001_use_docs` and `q001_use_typst`. Each default is `false`.
-4. `q005_use_python` and `q005_use_rust`. Each default is `false`.
-5. `q007_build_cli`, only when `q005_use_rust` is `true`. The default is `false`.
-6. `q010_use_ai` and `q010_use_orca`. Each default is `false`.
-7. `q010_use_taste_skill`, only when `q010_use_ai` is `true`. The default is `false`.
+4. `q001_docs_engine`, only when `q001_use_docs` is `true`. The default is `starlight`; choose `zensical` for a Zensical Docs site.
+5. `q005_use_python` and `q005_use_rust`. Each default is `false`.
+6. `q007_build_cli`, only when `q005_use_rust` is `true`. The default is `false`.
+7. `q010_use_ai` and `q010_use_orca`. Each default is `false`.
+8. `q010_use_taste_skill`, only when `q010_use_ai` is `true`. The default is `false`.
 
 On a copy, Copier then runs these tasks:
 
@@ -52,10 +53,11 @@ Set each `owner` and `repo` to the account and repository name on that Git host.
 
 These files use the same marker:
 
-| File            | Field                                                    |
-| :-------------- | :------------------------------------------------------- |
-| `cog.toml`      | `remote` under `[changelog]` (for example, `github.com`) |
-| `zensical.toml` | `site_url`, only when `q001_use_docs` is `true`          |
+| File               | Field                                                                           |
+| :----------------- | :------------------------------------------------------------------------------ |
+| `cog.toml`         | `remote` under `[changelog]` (for example, `github.com`)                        |
+| `astro.config.mjs` | `site`, only when `q001_use_docs` is `true` and `q001_docs_engine=starlight`    |
+| `zensical.toml`    | `site_url`, only when `q001_use_docs` is `true` and `q001_docs_engine=zensical` |
 
 If the step fails, replace the reported marker and run `hk check --all` again.
 
@@ -68,9 +70,12 @@ cd my-project
 git init
 mise trust
 mise install
+mise run prepare
 ```
 
 `mise install` downloads the pinned tools. The `postinstall` hook then runs `hk install --mise`, which installs the Git hooks.
+
+`mise run prepare` runs `bun install` and generates `bun.lock`. Run it and commit `bun.lock` when the project has Bun dependencies (for example the Starlight Docs stack); CI's `mise run prepare-ci` runs `bun ci` from that lockfile.
 
 ## 4. Run hk on the scaffold
 

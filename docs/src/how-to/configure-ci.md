@@ -2,11 +2,16 @@
 
 `copier-mr-mise` keeps one CI tree for the CI provider you choose. The CI provider is the Copier answer `q000_ci`: `github`, `gitlab`, or `forgejo`.
 
-Pass `-d q000_ci=<provider>` when you copy or update the template. Pass `-d q001_use_docs=true` when you want the Docs stack.
+Pass `-d q000_ci=<provider>` when you copy or update the template. Pass `-d q001_use_docs=true` and `-d q001_docs_engine=starlight` (default) or `zensical` when you want the Docs stack.
 
-The Docs stack is the Zensical pin, `zensical.toml`, the Docs source, and the Pages workflow for that CI provider. The Docs source is the Markdown and assets under `docs/src`. `q001_use_docs` includes or excludes that bundle. `q010_use_ai` does not add or remove CI workflow files.
+The Docs stack is the selected Docs engine's dependencies and config, the Docs
+source, and the docs workflow for that CI provider. Starlight keeps its Docs
+source under `docs/content/docs/` with Astro configuration at the repository
+root; Zensical keeps its Docs source under `docs/src/`. `q001_use_docs` includes
+or excludes the bundle, and `q001_docs_engine` chooses the engine.
+`q010_use_ai` does not add or remove CI workflow files.
 
-To change `q001_use_docs` on a project you already copied, follow [Enable or Toggle Optional Stacks](enable-optional-stacks.md).
+To change `q001_use_docs` or `q001_docs_engine` on a project you already copied, follow [Enable or Toggle Optional Stacks](enable-optional-stacks.md). Existing Zensical projects should answer `q001_docs_engine=zensical` on `copier update`.
 
 ## Choose a CI Provider
 
@@ -18,7 +23,7 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
         - `.github/workflows/mise-check.yml`
         - `.github/workflows/mega-linter.yml`
         - `.github/workflows/copier-template-update.yml`
-        - `.github/workflows/docs.yml` only when `q001_use_docs` is true
+        - `.github/workflows/starlight-docs.yml` or `.github/workflows/zensical-docs.yml` (per `q001_docs_engine`) only when `q001_use_docs` is true
         - `.github/workflows/cargo-tests.yml` and `.github/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
 
 === "GitLab (`gitlab`)"
@@ -30,7 +35,7 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
         - `.gitlab/workflows/mise-check.yml`
         - `.gitlab/workflows/megalinter.yml`
         - `.gitlab/workflows/copier-template-update.yml`
-        - `.gitlab/workflows/docs.yml` only when `q001_use_docs` is true
+        - `.gitlab/workflows/starlight-docs.yml` or `.gitlab/workflows/zensical-docs.yml` (per `q001_docs_engine`) only when `q001_use_docs` is true
         - `.gitlab/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
     - Runs `mise generate install-script --localize --write` on copy and update. Jobs that run mise call `./bin/mise`.
 
@@ -42,7 +47,7 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
         - `.forgejo/workflows/mise-check.yml`
         - `.forgejo/workflows/mega-linter.yml`
         - `.forgejo/workflows/copier-template-update.yml`
-        - `.forgejo/workflows/docs.yml` only when `q001_use_docs` is true
+        - `.forgejo/workflows/starlight-docs.yml` or `.forgejo/workflows/zensical-docs.yml` (per `q001_docs_engine`) only when `q001_use_docs` is true
         - `.forgejo/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
     - Runs `mise generate install-script --localize --write` on copy and update.
 
@@ -66,9 +71,9 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
     - The checkout step uses `secrets.PAT` when that secret exists, and `secrets.GITHUB_TOKEN` when it does not. The workflow comments say not to define `secrets.PAT` unless you accept the trade-off they describe.
     - The job sets `contents: write`, `issues: write`, and `pull-requests: write`.
 
-    **Docs** (`.github/workflows/docs.yml`)
+    **Docs** (`.github/workflows/<engine>-docs.yml`, where `<engine>` is `starlight` or `zensical`)
 
-    - Present only when `q001_use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+    - Present only when `q001_use_docs` is true; the file matches `q001_docs_engine`. Setup is in [Publish the Docs Site](#publish-the-docs-site).
 
     **Copier Template Update** (`.github/workflows/copier-template-update.yml`)
 
@@ -106,9 +111,9 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
     - Runs the `ghcr.io/oxsecurity/megalinter:v10.2.0` image pinned in the job.
     - Stores `megalinter-reports` as artifacts for one week.
 
-    **`docs-build` and `pages`** (`.gitlab/workflows/docs.yml`)
+    **`docs-build` and `pages`** (`.gitlab/workflows/<engine>-docs.yml`)
 
-    - Present only when `q001_use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+    - Present only when `q001_use_docs` is true; the file matches `q001_docs_engine`. Setup is in [Publish the Docs Site](#publish-the-docs-site).
 
     **`copier-template-version`** (`.gitlab/workflows/copier-template-update.yml`)
 
@@ -140,9 +145,9 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
     - On a pull request from the same repository, the job can push a branch named `megalinter/fixes/` plus the pull request number, and open or refresh a pull request titled `chore(megalinter): apply linters automatic fixes`.
     - That step uses `forgejo.token`. The workflow does not read a personal access token secret for this.
 
-    **Docs** (`.forgejo/workflows/docs.yml`)
+    **Docs** (`.forgejo/workflows/<engine>-docs.yml`)
 
-    - Present only when `q001_use_docs` is true. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+    - Present only when `q001_use_docs` is true; the file matches `q001_docs_engine`. Setup is in [Publish the Docs Site](#publish-the-docs-site).
 
     **Copier Template Update** (`.forgejo/workflows/copier-template-update.yml`)
 
@@ -158,81 +163,84 @@ To change `q001_use_docs` on a project you already copied, follow [Enable or Tog
 
 ## Publish the Docs Site
 
-Copier copies the Docs workflow only when `q001_use_docs` is true. Each workflow writes the Docs site to `site`.
+Copier copies one Docs workflow only when `q001_use_docs` is true. The file is named `<engine>-docs.yml` for the selected `q001_docs_engine`. Starlight writes the site to `dist`; Zensical writes it to `site`.
 
 === "GitHub (`github`)"
 
-    Workflow name `Docs`, file `.github/workflows/docs.yml`.
+    Workflow name `Docs`, file `.github/workflows/starlight-docs.yml` or `.github/workflows/zensical-docs.yml`.
 
     1. In the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
     2. Push to `main` or `master`, or run the workflow with `workflow_dispatch`. The upload and deploy steps run only for `refs/heads/main` or `refs/heads/master`.
 
-    Path filters for `pull_request` and `push`:
+    The Starlight workflow (`.github/workflows/starlight-docs.yml`) has these path filters for `pull_request` and `push`:
 
-    - `.config/mise/conf.d/zensical-docs.toml`
-    - `.github/workflows/docs.yml`
-    - `docs/src/**`
-    - `zensical.toml`
+    - `.config/mise/conf.d/starlight-docs.toml`
+    - `.github/workflows/starlight-docs.yml`
+    - `astro.config.mjs`
+    - `bun.lock`
+    - `docs/assets/**`
+    - `docs/content/**`
+    - `docs/content.config.ts`
+    - `docs/public/**`
+    - `package.json`
+    - `tsconfig.json`
 
-    Pull requests run when the target branch is `main`, `master`, or `dev`. Pushes run only for `main` and `master`.
+    Its `build` job checks out the repository and uses `withastro/action` with `build-cmd: bun run docs:build`; commit `bun.lock` before relying on it. Its `deploy` job uses `actions/deploy-pages` with the same ref condition, environment `github-pages`, and `id-token`/`pages` permissions.
 
-    Job `build` (`Build docs`) checks out the repository, runs `jdx/mise-action`, and runs:
+    The Zensical workflow (`.github/workflows/zensical-docs.yml`) has these path filters: `.config/mise/conf.d/zensical-docs.toml`, `.github/workflows/zensical-docs.yml`, `docs/src/**`, and `zensical.toml`. Its `build` job runs `jdx/mise-action` and:
 
     ```sh
     mise exec pypi:zensical -- zensical build --clean --strict
     ```
 
-    The same job uploads `site` with `actions/upload-pages-artifact` only when the event is not `pull_request` and the ref is `refs/heads/main` or `refs/heads/master`. The job sets `contents: read`.
+    It uploads `site` with `actions/upload-pages-artifact` outside pull requests, and its `deploy` job uses `actions/configure-pages` and `actions/deploy-pages`.
 
-    Job `deploy` (`Deploy docs`) needs `build`. It uses the same ref condition, environment `github-pages`, and permissions `id-token: write` and `pages: write`. It runs `actions/configure-pages` and `actions/deploy-pages`.
-
-    A pull request that touches the paths above runs the strict build and does not deploy.
+    Pull requests run when the target branch is `main`, `master`, or `dev`. Pushes run only for `main` and `master`. A pull request that touches a workflow's paths runs the build and does not deploy. Both workflows set `contents: read` on build and `id-token: write` and `pages: write` on deploy.
 
 === "GitLab (`gitlab`)"
 
-    File `.gitlab/workflows/docs.yml`, included by `.gitlab-ci.yml`.
-
-    Job `docs-build` (stage `build`) needs `detect-arch`. It runs when either rule matches:
+    Files `.gitlab/workflows/starlight-docs.yml` and `.gitlab/workflows/zensical-docs.yml` are included by `.gitlab-ci.yml`; only the selected engine's file is present. Each `docs-build` job (stage `build`) needs `detect-arch` and runs when either rule matches:
 
     - The pipeline is a merge request (`CI_PIPELINE_SOURCE` is `merge_request_event`) and one of the paths below changed.
     - `CI_COMMIT_BRANCH` is `CI_DEFAULT_BRANCH` and one of the paths below changed.
 
-    Paths:
+    Starlight paths: `.config/mise/conf.d/starlight-docs.toml`,
+    `.gitlab/workflows/starlight-docs.yml`, `astro.config.mjs`, `bun.lock`,
+    `docs/assets/**/*`, `docs/content/**/*`, `docs/content.config.ts`,
+    `docs/public/**/*`, `package.json`, `tsconfig.json`. Its script runs
+    `./bin/mise install`, `./bin/mise run prepare-ci`, and
+    `./bin/mise exec -- bun run docs:build`, stores `dist/` for one week, and
+    its `pages` job runs `test -d dist` with `pages.publish: dist`.
 
-    - `.config/mise/conf.d/zensical-docs.toml`
-    - `.gitlab/workflows/docs.yml`
-    - `docs/src/**/*`
-    - `zensical.toml`
-
-    The job runs:
+    Zensical paths: `.config/mise/conf.d/zensical-docs.toml`, `.gitlab/workflows/zensical-docs.yml`, `docs/src/**/*`, `zensical.toml`. Its script runs `./bin/mise install` and:
 
     ```sh
-    ./bin/mise install
     ./bin/mise exec pypi:zensical -- zensical build --clean --strict
     ```
 
-    It stores `site/` as an artifact for one week.
-
-    Job `pages` (stage `deploy`) needs `docs-build` and runs `test -d site`. It sets `pages.publish` to `site`. GitLab Pages publishes that directory when this job runs. The job runs only for the default-branch rule above, so a merge request builds the Docs site and does not publish it.
+    It stores `site/` for one week, and its `pages` job runs `test -d site` with `pages.publish: site`. The `pages` job needs `docs-build` and runs only on the default-branch rule, so a merge request builds the Docs site and does not publish it.
 
 === "Forgejo (`forgejo`)"
 
-    Workflow name `Docs`, file `.forgejo/workflows/docs.yml`. Job `docs`, display name `Build and publish docs`.
+    Workflow name `Docs`, file `.forgejo/workflows/starlight-docs.yml` or `.forgejo/workflows/zensical-docs.yml`. Job `docs`, display name `Build and publish docs`.
 
-    The file does not declare `workflow_dispatch`. A push to `main` or `master`, or a pull request to `main`, `master`, or `dev`, runs the workflow when one of these paths changes:
+    The files do not declare `workflow_dispatch`. A push to `main` or `master`,
+    or a pull request to `main`, `master`, or `dev`, runs the workflow when one
+    of these paths changes. Starlight paths:
+    `.config/mise/conf.d/starlight-docs.toml`,
+    `.forgejo/workflows/starlight-docs.yml`, `astro.config.mjs`, `bun.lock`,
+    `docs/assets/**`, `docs/content/**`, `docs/content.config.ts`,
+    `docs/public/**`, `package.json`, `tsconfig.json`. Zensical paths:
+    `.config/mise/conf.d/zensical-docs.toml`,
+    `.forgejo/workflows/zensical-docs.yml`, `docs/src/**`, `zensical.toml`.
 
-    - `.config/mise/conf.d/zensical-docs.toml`
-    - `.forgejo/workflows/docs.yml`
-    - `docs/src/**`
-    - `zensical.toml`
-
-    The job runs:
+    The Starlight job runs `mise run prepare-ci` and `mise exec -- bun run docs:build` and publishes `dist/`. The Zensical job runs:
 
     ```sh
     mise exec pypi:zensical -- zensical build --clean --strict
     ```
 
-    Publishing uses `https://codeberg.org/git-pages/action`. The step runs only when the event is `push` and `forge.ref` is `refs/heads/main` or `refs/heads/master`. A pull request runs the strict build and skips publish. You do not add a secret for the token. The action input `token` is `forge.token`, and `source` is `site/`.
+    and publishes `site/`. Publishing uses `https://codeberg.org/git-pages/action` only when the event is `push` and `forge.ref` is `refs/heads/main` or `refs/heads/master`; a pull request runs the build and skips publish. You do not add a secret: `token` is `forge.token`.
 
     The site URL depends on the repository name:
 

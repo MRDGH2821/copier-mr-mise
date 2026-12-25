@@ -13,18 +13,19 @@ jobs:
       - uses: https://github.com/jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2, 2026-11-15
         with:
           cache: true
-      - run: mise exec pypi:zensical -- zensical build --clean --strict
+      - run: mise run prepare-ci
+      - run: mise exec -- bun run docs:build
       - if: forgejo.event_name == 'push' && (forge.ref == 'refs/heads/main' || forge.ref == 'refs/heads/master') && forgejo.event.repository.name == 'pages'
         uses: https://codeberg.org/git-pages/action@2b24bbb7ff943d3c8fe1df91326adec66daea6dd # v2.2.0
         with:
           site: https://${{ forge.repository_owner }}.codeberg.page/
-          source: site/
+          source: dist/
           token: ${{ forge.token }}
       - if: forgejo.event_name == 'push' && (forge.ref == 'refs/heads/main' || forge.ref == 'refs/heads/master') && forgejo.event.repository.name != 'pages'
         uses: https://codeberg.org/git-pages/action@2b24bbb7ff943d3c8fe1df91326adec66daea6dd # v2.2.0
         with:
           site: https://${{ forge.repository_owner }}.codeberg.page/${{ forgejo.event.repository.name }}/
-          source: site/
+          source: dist/
           token: ${{ forge.token }}
 name: Docs
 on: # ryl disable-line rule:truthy
@@ -34,17 +35,29 @@ on: # ryl disable-line rule:truthy
       - master
       - dev
     paths:
-      - .config/mise/conf.d/zensical-docs.toml
-      - .forgejo/workflows/docs.yml
-      - docs/src/**
-      - zensical.toml
+      - .config/mise/conf.d/starlight-docs.toml
+      - .forgejo/workflows/starlight-docs.yml
+      - astro.config.mjs
+      - bun.lock
+      - docs/assets/**
+      - docs/content/**
+      - docs/content.config.ts
+      - docs/public/**
+      - package.json
+      - tsconfig.json
   push:
     branches:
       - main
       - master
     paths:
-      - .config/mise/conf.d/zensical-docs.toml
-      - .forgejo/workflows/docs.yml
-      - docs/src/**
-      - zensical.toml
+      - .config/mise/conf.d/starlight-docs.toml
+      - .forgejo/workflows/starlight-docs.yml
+      - astro.config.mjs
+      - bun.lock
+      - docs/assets/**
+      - docs/content/**
+      - docs/content.config.ts
+      - docs/public/**
+      - package.json
+      - tsconfig.json
 permissions: {}

@@ -47,7 +47,7 @@ on: # ryl disable-line rule:truthy
       - .config/mise/config.toml
       - .config/mise/locks/pypi-zensical/**
       - .config/mise/mise.lock
-      - .github/workflows/docs.yml
+      - .github/workflows/zensical-docs.yml
       - docs/src/**
       - zensical.toml
   push:
@@ -59,7 +59,7 @@ on: # ryl disable-line rule:truthy
       - .config/mise/config.toml
       - .config/mise/locks/pypi-zensical/**
       - .config/mise/mise.lock
-      - .github/workflows/docs.yml
+      - .github/workflows/zensical-docs.yml
       - docs/src/**
       - zensical.toml
   workflow_dispatch: {}

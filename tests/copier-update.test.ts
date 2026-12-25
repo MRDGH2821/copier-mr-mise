@@ -152,3 +152,114 @@ test("updates Python projects without losing custom mise tasks", async () => {
     await rm(root, { recursive: true, force: true });
   }
 }, 120_000);
+
+test("keeps an existing Zensical docs project when q001_docs_engine=zensical is supplied on update", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-update-docs-"));
+  const source = join(root, "source");
+
+  try {
+    await mkdir(source);
+    await mkdir(join(root, "empty-hooks"));
+    await cp(join(repo, "copier.yml"), join(source, "copier.yml"));
+    await cp(join(repo, "template"), join(source, "template"), {
+      recursive: true
+    });
+    run(["git", "init", "-q"], source);
+    run(["git", "config", "core.hooksPath", join(root, "empty-hooks")], source);
+    run(["git", "config", "user.name", "Test"], source);
+    run(["git", "config", "user.email", "test@example.invalid"], source);
+    run(["git", "config", "commit.gpgsign", "false"], source);
+    run(["git", "add", "-A"], source);
+    run(["git", "commit", "-qm", "baseline"], source);
+    run(["git", "-c", "tag.gpgSign=false", "tag", "v0.38.0"], source);
+    const readme = join(source, "template/README.md.jinja");
+    await writeFile(readme, `${await readFile(readme, "utf8")}\n`);
+    run(["git", "add", "-A"], source);
+    run(["git", "commit", "-qm", "current template"], source);
+
+    const project = join(root, "docs");
+    run(
+      [
+        "mise",
+        "exec",
+        "copier@latest",
+        "--",
+        "copier",
+        "copy",
+        "--defaults",
+        "--skip-tasks",
+        "--vcs-ref",
+        "v0.38.0",
+        "--data",
+        "q000_project_name=DocsUpdate",
+        "--data",
+        "q000_ci=github",
+        "--data",
+        "q001_use_docs=true",
+        "--data",
+        "q001_docs_engine=zensical",
+        source,
+        project
+      ],
+      root
+    );
+    const answersPath = join(project, ".copier-answers.yml");
+    const answers = await readFile(answersPath, "utf8");
+    await writeFile(
+      answersPath,
+      answers.replace(/^q001_docs_engine:.*\n/m, "")
+    );
+    run(["git", "init", "-q"], project);
+    run(
+      ["git", "config", "core.hooksPath", join(root, "empty-hooks")],
+      project
+    );
+    run(["git", "add", "-A"], project);
+    run(
+      [
+        "git",
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        "initial"
+      ],
+      project
+    );
+    run(
+      [
+        "mise",
+        "exec",
+        "copier@latest",
+        "--",
+        "copier",
+        "update",
+        "--defaults",
+        "--skip-tasks",
+        "--trust",
+        "--vcs-ref",
+        "HEAD",
+        "--data",
+        "q001_docs_engine=zensical",
+        project
+      ],
+      root
+    );
+    expect(await Bun.file(join(project, "zensical.toml")).exists()).toBe(true);
+    expect(await Bun.file(join(project, "astro.config.mjs")).exists()).toBe(
+      false
+    );
+    expect(await Bun.file(join(project, "docs/src/index.md")).exists()).toBe(
+      true
+    );
+    expect(await readFile(answersPath, "utf8")).toContain(
+      "q001_docs_engine: zensical"
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
