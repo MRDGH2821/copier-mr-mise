@@ -3,7 +3,11 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { renderCopierProject, stageTemplate } from "./copier-helpers";
+import {
+  providers,
+  renderCopierProject,
+  stageTemplate
+} from "./copier-helpers";
 
 type CapaAgent = { id: string; path?: string; type: string };
 type CapaPlugin = { id: string; type: string; def?: { repo?: string } };
@@ -19,8 +23,6 @@ type CapaConfig = {
   rules: CapaRule[];
   skills: CapaSkill[];
 };
-
-const providers = ["github", "gitlab", "forgejo"] as const;
 
 function renderProject(source: string, project: string, data: string[]) {
   renderCopierProject(source, project, [

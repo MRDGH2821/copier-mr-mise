@@ -1,0 +1,74 @@
+---
+docs-build:
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - dist/
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends curl ca-certificates tar libatomic1 git
+  cache:
+    key:
+      files:
+        - bin/mise
+        - .config/mise/config.toml
+      prefix: mise-debian13-${MISE_ARCH}
+    paths:
+      - .mise/installs/
+      - .mise/cache/
+  image: jdxcode/mise:2026.12.15@sha256:a91c955b883f6ea1f24d595685e2e5d5b59e5c664b90fa9145f309e596ce16e2
+  needs:
+    - artifacts: true
+      job: detect-arch
+  rules:
+    - changes:
+        - .config/mise/conf.d/starlight-docs.toml
+        - .gitlab/workflows/starlight-docs.yml
+        - astro.config.mjs
+        - bun.lock
+        - docs/assets/**/*
+        - docs/content/**/*
+        - docs/content.config.ts
+        - docs/public/**/*
+        - package.json
+        - tsconfig.json
+      if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - changes:
+        - .config/mise/conf.d/starlight-docs.toml
+        - .gitlab/workflows/starlight-docs.yml
+        - astro.config.mjs
+        - bun.lock
+        - docs/assets/**/*
+        - docs/content/**/*
+        - docs/content.config.ts
+        - docs/public/**/*
+        - package.json
+        - tsconfig.json
+      if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+  script:
+    - ./bin/mise install
+    - ./bin/mise run prepare-ci
+    - ./bin/mise exec -- bun run docs:build
+  stage: build
+
+pages:
+  needs:
+    - artifacts: true
+      job: docs-build
+  pages:
+    publish: dist
+  rules:
+    - changes:
+        - .config/mise/conf.d/starlight-docs.toml
+        - .gitlab/workflows/starlight-docs.yml
+        - astro.config.mjs
+        - bun.lock
+        - docs/assets/**/*
+        - docs/content/**/*
+        - docs/content.config.ts
+        - docs/public/**/*
+        - package.json
+        - tsconfig.json
+      if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+  script:
+    - test -d dist
+  stage: deploy

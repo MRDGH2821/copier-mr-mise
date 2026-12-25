@@ -38,11 +38,26 @@ Pass `-d` (`--data`) on the Copier command. Each `use_*` question defaults to `f
 
 ## Docs stack (`q001_use_docs`)
 
-Enable with `-d q001_use_docs=true` to add a Docs stack to the generated repository:
+Enable with `-d q001_use_docs=true` to add a Docs stack to the generated repository.
 
-- Adds `.config/mise/conf.d/zensical-docs.toml`. That file pins `pypi:zensical` and defines `mise run docs` as `zensical serve`.
-- Adds `zensical.toml` with `docs_dir = "docs/src"` and a starter `docs/src/index.md`. Set `site_url` in place of `__FILL_ME_IN__`.
-- Adds the docs workflow for the CI provider you chose: `.github/workflows/docs.yml`, `.gitlab/workflows/docs.yml`, or `.forgejo/workflows/docs.yml`.
+### Starlight (`starlight`)
+
+Choose with `-d q001_docs_engine=starlight` (default). It adds:
+
+- `.config/mise/conf.d/starlight-docs.toml`, with `mise run docs` as `bun run docs:dev` and `node_modules/.bin` on `PATH`.
+- Astro configuration at the root (`astro.config.mjs`, `tsconfig.json`, and Starlight scripts and dependencies in `package.json`), `docs/content.config.ts`, `docs/content/docs/index.mdx`, `docs/assets/`, `docs/public/favicon.svg`, and `tests/docs.test.ts`. Set `site` in place of `__FILL_ME_IN__` in `astro.config.mjs`.
+- The Starlight docs workflow for the CI provider you chose: `.github/workflows/starlight-docs.yml`, `.gitlab/workflows/starlight-docs.yml`, or `.forgejo/workflows/starlight-docs.yml`.
+- Run `mise run prepare` after copying to install dependencies and generate `bun.lock`, then commit `bun.lock`.
+
+### Zensical (`zensical`)
+
+Choose with `-d q001_docs_engine=zensical`. It adds:
+
+- `.config/mise/conf.d/zensical-docs.toml`. That file pins `pypi:zensical` and defines `mise run docs` as `zensical serve`.
+- `zensical.toml` with `docs_dir = "docs/src"` and a starter `docs/src/index.md`. Set `site_url` in place of `__FILL_ME_IN__`.
+- The Zensical docs workflow for the CI provider you chose: `.github/workflows/zensical-docs.yml`, `.gitlab/workflows/zensical-docs.yml`, or `.forgejo/workflows/zensical-docs.yml`.
+
+Existing Zensical projects updating with Copier answer `q001_docs_engine=zensical` to keep their current Docs engine.
 
 ## Capa (`q010_use_ai`)
 
@@ -107,8 +122,10 @@ When Orca creates a worktree, it copies each listed file that exists in the prim
 
 ## Toggle a stack on an existing repository
 
-Run `copier update` and answer the questions, or pass `-d` for one stack:
+Run `copier update` and answer the questions, or pass `-d` for one stack. Choose the Docs engine explicitly when enabling or keeping the Docs stack:
 
 ```sh
-mise exec copier -- copier update -d q001_use_docs=true
+mise exec copier -- copier update -d q001_use_docs=true -d q001_docs_engine=starlight
 ```
+
+Existing Zensical projects should pass `-d q001_docs_engine=zensical` (or answer `zensical` interactively). `copier update --defaults` applies the `starlight` default to the new engine question, so do not use `--defaults` on a Zensical project that should stay on Zensical.

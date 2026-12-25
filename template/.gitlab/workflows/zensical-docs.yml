@@ -22,13 +22,13 @@ docs-build:
   rules:
     - changes:
         - .config/mise/conf.d/zensical-docs.toml
-        - .gitlab/workflows/docs.yml
+        - .gitlab/workflows/zensical-docs.yml
         - docs/src/**/*
         - zensical.toml
       if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - changes:
         - .config/mise/conf.d/zensical-docs.toml
-        - .gitlab/workflows/docs.yml
+        - .gitlab/workflows/zensical-docs.yml
         - docs/src/**/*
         - zensical.toml
       if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
@@ -46,7 +46,7 @@ pages:
   rules:
     - changes:
         - .config/mise/conf.d/zensical-docs.toml
-        - .gitlab/workflows/docs.yml
+        - .gitlab/workflows/zensical-docs.yml
         - docs/src/**/*
         - zensical.toml
       if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"

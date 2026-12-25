@@ -31,7 +31,7 @@ mise exec copier -- copier copy --defaults --skip-tasks --vcs-ref=HEAD \
 
 <!-- jscpd:ignore-end -->
 
-Repeat with the affected combinations of `q000_ci`, `q001_use_docs`, `q005_use_python`, `q005_use_rust`, `q007_build_cli`, `q001_use_typst`, `q010_use_ai`, `q010_use_taste_skill`, and `q010_use_orca`.
+Repeat with the affected combinations of `q000_ci`, `q001_use_docs`, `q001_docs_engine`, `q005_use_python`, `q005_use_rust`, `q007_build_cli`, `q001_use_typst`, `q010_use_ai`, `q010_use_taste_skill`, and `q010_use_orca`.
 
 ## Update Pinned CI References
 

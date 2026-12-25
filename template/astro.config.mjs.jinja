@@ -1,0 +1,23 @@
+// @ts-check
+import starlight from "@astrojs/starlight";
+import { defineConfig } from "astro/config";
+
+// https://astro.build/config
+export default defineConfig({
+  srcDir: "./docs",
+  publicDir: "./docs/public",
+  outDir: "./dist",
+  // Replace __FILL_ME_IN__ with the host origin for your Pages site:
+  //   GitHub: https://<owner>.github.io
+  //   GitLab: https://<namespace>.gitlab.io
+  //   Forgejo: https://<owner>.codeberg.page
+  site: "https://__FILL_ME_IN__",
+  // For a Forgejo repository named "pages", use "/" as the base instead.
+  base: "/{{ q000_project_slug }}",
+  integrations: [
+    starlight({
+      title: "{{ q000_project_name }}",
+      sidebar: [{ label: "Home", slug: "index" }]
+    })
+  ]
+});

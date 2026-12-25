@@ -21,6 +21,8 @@ To accept your existing answers without re-prompting:
 mise exec copier -- copier update --defaults
 ```
 
+> **New questions and `--defaults`:** When a template update adds a question, `--defaults` uses the template default for it. For example, `q001_docs_engine` defaults to `starlight`; existing Zensical projects must pass `-d q001_docs_engine=zensical` or run the update interactively.
+>
 > **Automatic migrations:** `copier.yml` defines unversioned `_migrations` gated by `when` (`before` or `after`). Copier runs them automatically during `copier update` (for example, moving legacy root config files into `.config/` or migrating `mise.toml` to `.config/mise/config.toml`).
 
 ## Re-install Tools and Hooks

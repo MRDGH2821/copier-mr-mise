@@ -2,6 +2,8 @@ import { expect } from "bun:test";
 import { cp, mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
+export const providers = ["github", "gitlab", "forgejo"] as const;
+
 /**
  * Drop hook-injected GIT_* so Copier/git in temp dirs do not touch this
  * worktree.

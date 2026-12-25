@@ -1,24 +1,32 @@
 # Copier mr-mise
 
-Language for this Copier template and the repository that owns it: optional project stacks, mise-managed tools, and the Zensical documentation site.
+Language for this Copier template and the repository that owns it: optional project stacks, mise-managed tools, and the Docs site.
 
 ## Language
 
 **Docs site**:
-The Zensical-built static documentation site published to Pages. Distinct from other files that happen to live under `docs/`.
+The static documentation site built by the selected Docs engine and published to Pages. Distinct from other files that happen to live under `docs/`.
 _Avoid_: Project docs (when meaning agent notes)
 
+**Docs engine**:
+The tool that builds a Docs site: `zensical` or `starlight`, selected by `q001_docs_engine`.
+_Avoid_: Docs builder, docs generator
+
 **Docs source**:
-Markdown and assets that feed the Docs site. Their directory is the Zensical `docs_dir`.
+Markdown, MDX, and assets that feed the Docs site. Each Docs engine defines where its Docs source lives.
 _Avoid_: docs folder (ambiguous with non-site content under `docs/`)
 
 **Docs stack**:
-The optional Copier bundle for a Docs site: mise Zensical pin, `zensical.toml`, Docs source, and platform docs workflows.
+The optional Copier bundle for a Docs site: the selected Docs engine's dependencies and config, Docs source, tooling, and docs CI workflows.
 _Avoid_: Documentation feature, zensical option
 
 **q001_use_docs**:
 Copier boolean that includes or excludes the Docs stack in a generated project.
 _Avoid_: enable_docs, with_docs
+
+**q001_docs_engine**:
+Copier choice that selects the Docs engine when `q001_use_docs` is enabled: `starlight` (default) or `zensical`.
+_Avoid_: docs builder, docs provider
 
 **CI provider**:
 Which forge CI tree Copier keeps (`github`, `gitlab`, or `forgejo`).
