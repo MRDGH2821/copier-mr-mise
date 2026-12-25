@@ -50,7 +50,7 @@ Keep shared policies in `template/.config/capa/rules/`; the root Capa configurat
 - `template/{{_copier_conf.answers_file}}.jinja`
 
 **Copier answers** (`copier.yml`): `q000_project_name`, `q000_ci` (`github`,
-`gitlab`, or `forgejo`), `q001_use_docs`, `q001_docs_engine` (`starlight` default
+`gitlab`, or `forgejo`), `q001_use_docs`, `q002_docs_engine` (`starlight` default
 or `zensical`, available only when `q001_use_docs` is enabled), `q010_use_ai`,
 and `q010_use_taste_skill` (available only when `q010_use_ai` is enabled).
 Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and

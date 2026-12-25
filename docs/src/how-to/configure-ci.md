@@ -2,16 +2,16 @@
 
 `copier-mr-mise` keeps one CI tree for the CI provider you choose. The CI provider is the Copier answer `q000_ci`: `github`, `gitlab`, or `forgejo`.
 
-Pass `-d q000_ci=<provider>` when you copy or update the template. Pass `-d q001_use_docs=true` and `-d q001_docs_engine=starlight` (default) or `zensical` when you want the Docs stack.
+Pass `-d q000_ci=<provider>` when you copy or update the template. Pass `-d q001_use_docs=true` and `-d q002_docs_engine=starlight` (default) or `zensical` when you want the Docs stack.
 
 The Docs stack is the selected Docs engine's dependencies and config, the Docs
 source, and the docs workflow for that CI provider. Starlight keeps its Docs
 source under `docs/content/docs/` with Astro configuration at the repository
 root; Zensical keeps its Docs source under `docs/src/`. `q001_use_docs` includes
-or excludes the bundle, and `q001_docs_engine` chooses the engine.
+or excludes the bundle, and `q002_docs_engine` chooses the engine.
 `q010_use_ai` does not add or remove CI workflow files.
 
-To change `q001_use_docs` or `q001_docs_engine` on a project you already copied, follow [Enable or Toggle Optional Stacks](enable-optional-stacks.md). Existing Zensical projects should answer `q001_docs_engine=zensical` on `copier update`.
+To change `q001_use_docs` or `q002_docs_engine` on a project you already copied, follow [Enable or Toggle Optional Stacks](enable-optional-stacks.md). Existing Zensical projects should answer `q002_docs_engine=zensical` on `copier update`.
 
 ## Choose a CI Provider
 
@@ -23,7 +23,7 @@ To change `q001_use_docs` or `q001_docs_engine` on a project you already copied,
         - `.github/workflows/mise-check.yml`
         - `.github/workflows/mega-linter.yml`
         - `.github/workflows/copier-template-update.yml`
-        - `.github/workflows/starlight-docs.yml` or `.github/workflows/zensical-docs.yml` (per `q001_docs_engine`) only when `q001_use_docs` is true
+        - `.github/workflows/starlight-docs.yml` or `.github/workflows/zensical-docs.yml` (per `q002_docs_engine`) only when `q001_use_docs` is true
         - `.github/workflows/cargo-tests.yml` and `.github/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
 
 === "GitLab (`gitlab`)"
@@ -35,7 +35,7 @@ To change `q001_use_docs` or `q001_docs_engine` on a project you already copied,
         - `.gitlab/workflows/mise-check.yml`
         - `.gitlab/workflows/megalinter.yml`
         - `.gitlab/workflows/copier-template-update.yml`
-        - `.gitlab/workflows/starlight-docs.yml` or `.gitlab/workflows/zensical-docs.yml` (per `q001_docs_engine`) only when `q001_use_docs` is true
+        - `.gitlab/workflows/starlight-docs.yml` or `.gitlab/workflows/zensical-docs.yml` (per `q002_docs_engine`) only when `q001_use_docs` is true
         - `.gitlab/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
     - Runs `mise generate install-script --localize --write` on copy and update. Jobs that run mise call `./bin/mise`.
 
@@ -47,7 +47,7 @@ To change `q001_use_docs` or `q001_docs_engine` on a project you already copied,
         - `.forgejo/workflows/mise-check.yml`
         - `.forgejo/workflows/mega-linter.yml`
         - `.forgejo/workflows/copier-template-update.yml`
-        - `.forgejo/workflows/starlight-docs.yml` or `.forgejo/workflows/zensical-docs.yml` (per `q001_docs_engine`) only when `q001_use_docs` is true
+        - `.forgejo/workflows/starlight-docs.yml` or `.forgejo/workflows/zensical-docs.yml` (per `q002_docs_engine`) only when `q001_use_docs` is true
         - `.forgejo/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
     - Runs `mise generate install-script --localize --write` on copy and update.
 
@@ -73,7 +73,7 @@ To change `q001_use_docs` or `q001_docs_engine` on a project you already copied,
 
     **Docs** (`.github/workflows/<engine>-docs.yml`, where `<engine>` is `starlight` or `zensical`)
 
-    - Present only when `q001_use_docs` is true; the file matches `q001_docs_engine`. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+    - Present only when `q001_use_docs` is true; the file matches `q002_docs_engine`. Setup is in [Publish the Docs Site](#publish-the-docs-site).
 
     **Copier Template Update** (`.github/workflows/copier-template-update.yml`)
 
@@ -113,7 +113,7 @@ To change `q001_use_docs` or `q001_docs_engine` on a project you already copied,
 
     **`docs-build` and `pages`** (`.gitlab/workflows/<engine>-docs.yml`)
 
-    - Present only when `q001_use_docs` is true; the file matches `q001_docs_engine`. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+    - Present only when `q001_use_docs` is true; the file matches `q002_docs_engine`. Setup is in [Publish the Docs Site](#publish-the-docs-site).
 
     **`copier-template-version`** (`.gitlab/workflows/copier-template-update.yml`)
 
@@ -147,7 +147,7 @@ To change `q001_use_docs` or `q001_docs_engine` on a project you already copied,
 
     **Docs** (`.forgejo/workflows/<engine>-docs.yml`)
 
-    - Present only when `q001_use_docs` is true; the file matches `q001_docs_engine`. Setup is in [Publish the Docs Site](#publish-the-docs-site).
+    - Present only when `q001_use_docs` is true; the file matches `q002_docs_engine`. Setup is in [Publish the Docs Site](#publish-the-docs-site).
 
     **Copier Template Update** (`.forgejo/workflows/copier-template-update.yml`)
 
@@ -163,7 +163,7 @@ To change `q001_use_docs` or `q001_docs_engine` on a project you already copied,
 
 ## Publish the Docs Site
 
-Copier copies one Docs workflow only when `q001_use_docs` is true. The file is named `<engine>-docs.yml` for the selected `q001_docs_engine`. Starlight writes the site to `dist`; Zensical writes it to `site`.
+Copier copies one Docs workflow only when `q001_use_docs` is true. The file is named `<engine>-docs.yml` for the selected `q002_docs_engine`. Starlight writes the site to `dist`; Zensical writes it to `site`.
 
 === "GitHub (`github`)"
 

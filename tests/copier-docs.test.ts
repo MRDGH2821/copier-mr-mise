@@ -42,7 +42,7 @@ test("renders both docs engines across providers and keeps them mutually exclusi
           "q000_project_name=Docs Check",
           `q000_ci=${ci}`,
           "q001_use_docs=true",
-          `q001_docs_engine=${engine}`
+          `q002_docs_engine=${engine}`
         ]);
 
         const pkg = JSON.parse(
@@ -203,7 +203,7 @@ test("omits all docs files when q001_use_docs is disabled", async () => {
       "q000_project_name=No Docs",
       "q000_ci=github",
       "q001_use_docs=false",
-      "q001_docs_engine=starlight"
+      "q002_docs_engine=starlight"
     ]);
     for (const absent of [
       "astro.config.mjs",

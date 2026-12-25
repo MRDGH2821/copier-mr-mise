@@ -153,7 +153,7 @@ test("updates Python projects without losing custom mise tasks", async () => {
   }
 }, 120_000);
 
-test("keeps an existing Zensical docs project when q001_docs_engine=zensical is supplied on update", async () => {
+test("keeps an existing Zensical docs project when q002_docs_engine=zensical is supplied on update", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-update-docs-"));
   const source = join(root, "source");
 
@@ -197,7 +197,7 @@ test("keeps an existing Zensical docs project when q001_docs_engine=zensical is 
         "--data",
         "q001_use_docs=true",
         "--data",
-        "q001_docs_engine=zensical",
+        "q002_docs_engine=zensical",
         source,
         project
       ],
@@ -207,7 +207,7 @@ test("keeps an existing Zensical docs project when q001_docs_engine=zensical is 
     const answers = await readFile(answersPath, "utf8");
     await writeFile(
       answersPath,
-      answers.replace(/^q001_docs_engine:.*\n/m, "")
+      answers.replace(/^q002_docs_engine:.*\n/m, "")
     );
     run(["git", "init", "-q"], project);
     run(
@@ -244,7 +244,7 @@ test("keeps an existing Zensical docs project when q001_docs_engine=zensical is 
         "--vcs-ref",
         "HEAD",
         "--data",
-        "q001_docs_engine=zensical",
+        "q002_docs_engine=zensical",
         project
       ],
       root
@@ -257,7 +257,7 @@ test("keeps an existing Zensical docs project when q001_docs_engine=zensical is 
       true
     );
     expect(await readFile(answersPath, "utf8")).toContain(
-      "q001_docs_engine: zensical"
+      "q002_docs_engine: zensical"
     );
   } finally {
     await rm(root, { recursive: true, force: true });

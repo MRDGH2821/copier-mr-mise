@@ -9,7 +9,7 @@ The static documentation site built by the selected Docs engine and published to
 _Avoid_: Project docs (when meaning agent notes)
 
 **Docs engine**:
-The tool that builds a Docs site: `zensical` or `starlight`, selected by `q001_docs_engine`.
+The tool that builds a Docs site: `zensical` or `starlight`, selected by `q002_docs_engine`.
 _Avoid_: Docs builder, docs generator
 
 **Docs source**:
@@ -24,7 +24,7 @@ _Avoid_: Documentation feature, zensical option
 Copier boolean that includes or excludes the Docs stack in a generated project.
 _Avoid_: enable_docs, with_docs
 
-**q001_docs_engine**:
+**q002_docs_engine**:
 Copier choice that selects the Docs engine when `q001_use_docs` is enabled: `starlight` (default) or `zensical`.
 _Avoid_: docs builder, docs provider
 

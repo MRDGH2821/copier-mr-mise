@@ -14,7 +14,7 @@ test("renders Typst tools and hooks only when enabled", async () => {
       const project = join(root, `typst-${enabled}`);
       renderCopierProject(source, project, [
         "q000_project_name=TypstCheck",
-        `q001_use_typst=${enabled}`
+        `q004_use_typst=${enabled}`
       ]);
       const config = Bun.TOML.parse(
         await readFile(join(project, ".config/mise/config.toml"), "utf8")

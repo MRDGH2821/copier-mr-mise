@@ -52,7 +52,7 @@ local rust_linters = new Group {
 }
 
 {% endif %}
-{% if q001_use_typst %}
+{% if q004_use_typst %}
 local typst = new Group {
   steps {
     ["tinymist"] = (Builtins.tinymist) { depends = "typstyle" }
@@ -154,7 +154,7 @@ steps = new Mapping<String, Step | Group> {
 {% if q005_use_rust %}
   ["rust"] = rust_linters
 {% endif %}
-{% if q001_use_typst %}
+{% if q004_use_typst %}
   ["typst"] = typst
 {% endif %}
   ["typescript"] = typescript
