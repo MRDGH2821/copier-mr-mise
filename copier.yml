@@ -187,8 +187,7 @@ q001_use_docs:
   default: false
   help: Include a Docs site stack (Starlight or Zensical, docs scaffold, and Pages workflows)?
   type: bool
-# Must follow q001_use_docs so its when condition sees the answer.
-q001_docs_engine: # ryl disable-line rule:key-ordering
+q002_docs_engine:
   choices:
     Starlight: starlight
     Zensical: zensical
@@ -196,7 +195,7 @@ q001_docs_engine: # ryl disable-line rule:key-ordering
   help: Which Docs engine should the Docs stack use?
   type: str
   when: "{{ q001_use_docs }}"
-q001_use_typst:
+q004_use_typst:
   default: false
   help: Include Typst, Tinymist, and Typstyle for this project?
   type: bool
