@@ -21,12 +21,12 @@ instructions.
 ### Docs site
 
 When `.config/mise/conf.d/zensical-docs.toml` is present (`q001_use_docs` with
-`q001_docs_engine=zensical` in Copier), preview with `mise run docs` and build
+`q002_docs_engine=zensical` in Copier), preview with `mise run docs` and build
 with `mise exec pypi:zensical -- zensical build --clean --strict`. Docs source
 lives under `docs/src/`; other trees under `docs/` are not part of the site.
 
 When `.config/mise/conf.d/starlight-docs.toml` is present (`q001_use_docs` with
-`q001_docs_engine=starlight` in Copier), preview with `mise run docs` and build
+`q002_docs_engine=starlight` in Copier), preview with `mise run docs` and build
 with `bun run docs:build`. Docs source lives under `docs/content/docs/`, Astro
 configuration lives at the repository root, and other trees under `docs/` are
 not part of the site.
