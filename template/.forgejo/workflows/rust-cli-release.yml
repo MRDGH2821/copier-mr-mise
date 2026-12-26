@@ -1,11 +1,11 @@
 ---
 concurrency:
-  cancel-in-progress: false
-  group: rust-cli-release
+  cancel-in-progress: ${{ !startsWith(forge.ref, 'refs/tags/v') }}
+  group: ${{ github.workflow }}-${{ startsWith(forge.ref, 'refs/tags/v') && 'release' || forge.ref }}
 jobs:
-  release:
-    name: Release
-    runs-on: ubuntu-latest
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -13,13 +13,73 @@ jobs:
           persist-credentials: false
       - env:
           GITEA_TOKEN: ${{ forge.token }}
+        if: ${{ startsWith(forge.ref, 'refs/tags/v') }}
+        name: Build release shard
         uses: https://github.com/tj-smith47/anodizer-action@09022db0914a6069a7d515e21aee25bc53bdf018 # v1.23.5
         with:
-          args: release --clean
+          args: release --split --targets ${{ matrix.targets }}
+          auto-install: true
+      - if: ${{ !startsWith(forge.ref, 'refs/tags/v') }}
+        name: Build snapshot shard
+        uses: https://github.com/tj-smith47/anodizer-action@09022db0914a6069a7d515e21aee25bc53bdf018 # v1.23.5
+        with:
+          args: release --split --snapshot --targets ${{ matrix.targets }}
+          auto-install: true
+      - if: ${{ startsWith(forge.ref, 'refs/tags/v') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          if-no-files-found: error
+          name: anodizer-dist-${{ matrix.os }}
+          path: dist/
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: linux
+            runner: ubuntu-latest
+            targets: x86_64-unknown-linux-gnu,aarch64-unknown-linux-gnu
+          - os: macos
+            runner: macos-latest
+            targets: x86_64-apple-darwin,aarch64-apple-darwin
+          - os: windows
+            runner: windows-latest
+            targets: x86_64-pc-windows-msvc,aarch64-pc-windows-msvc
+  release:
+    if: ${{ startsWith(forge.ref, 'refs/tags/v') }}
+    name: Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: anodizer-dist-linux
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: anodizer-dist-macos
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: anodizer-dist-windows
+          path: dist
+      - env:
+          GITEA_TOKEN: ${{ forge.token }}
+        uses: https://github.com/tj-smith47/anodizer-action@09022db0914a6069a7d515e21aee25bc53bdf018 # v1.23.5
+        with:
+          args: release --merge
           auto-install: true
 name: Rust CLI Release
 on: # ryl disable-line rule:truthy
+  pull_request:
   push:
+    branches:
+      - main
+      - master
+      - dev
     tags:
       - v*
 permissions: {}
