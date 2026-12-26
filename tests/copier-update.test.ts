@@ -3,7 +3,7 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-import { envWithoutGit } from "./copier-helpers";
+import { asRecord, envWithoutGit, isRecord } from "./copier-helpers";
 
 const repo = resolve(import.meta.dir, "..");
 
@@ -51,103 +51,116 @@ test("updates Python projects without losing custom mise tasks", async () => {
     run(["git", "add", "-A"], source);
     run(["git", "commit", "-qm", "current template", "--allow-empty"], source);
 
-    for (const [python, custom] of [
-      [false, false],
-      [false, true],
-      [true, false],
-      [true, true]
-    ]) {
-      const project = join(root, `python-${python}-custom-${custom}`);
-      run(
+    await Promise.all(
+      (
         [
-          "mise",
-          "exec",
-          "copier@latest",
-          "--",
-          "copier",
-          "copy",
-          "--defaults",
-          "--skip-tasks",
-          "--vcs-ref",
-          "v0.31.1",
-          "--data",
-          "q000_project_name=UpdateCheck",
-          "--data",
-          "q000_ci=github",
-          "--data",
-          "q010_use_ai=false",
-          "--data",
-          `q005_use_python=${python}`,
-          source,
-          project
-        ],
-        root
-      );
-      const config = join(project, ".config/mise/config.toml");
-      if (custom) {
-        await Bun.write(
-          config,
-          `${await readFile(config, "utf8")}\n[tasks.custom-check]\nrun = "custom-command"\n`
+          [false, false],
+          [false, true],
+          [true, false],
+          [true, true]
+        ] as const
+      ).map(async ([python, custom]) => {
+        const project = join(root, `python-${python}-custom-${custom}`);
+        run(
+          [
+            "mise",
+            "exec",
+            "copier@latest",
+            "--",
+            "copier",
+            "copy",
+            "--defaults",
+            "--skip-tasks",
+            "--vcs-ref",
+            "v0.31.1",
+            "--data",
+            "q000_project_name=UpdateCheck",
+            "--data",
+            "q000_ci=github",
+            "--data",
+            "q010_use_ai=false",
+            "--data",
+            `q005_use_python=${python}`,
+            source,
+            project
+          ],
+          root
         );
-      }
-      run(["git", "init", "-q"], project);
-      run(
-        ["git", "config", "core.hooksPath", join(root, "empty-hooks")],
-        project
-      );
-      run(["git", "add", "-A"], project);
-      run(
-        [
-          "git",
-          "-c",
-          "user.name=Test",
-          "-c",
-          "user.email=test@example.invalid",
-          "-c",
-          "commit.gpgsign=false",
-          "commit",
-          "-qm",
-          "initial"
-        ],
-        project
-      );
-      run(
-        [
-          "mise",
-          "exec",
-          "copier@latest",
-          "--",
-          "copier",
-          "update",
-          "--defaults",
-          "--skip-tasks",
-          "--trust",
-          "--vcs-ref",
-          "HEAD",
+        const config = join(project, ".config/mise/config.toml");
+        if (custom) {
+          await Bun.write(
+            config,
+            `${await readFile(config, "utf8")}\n[tasks.custom-check]\nrun = "custom-command"\n`
+          );
+        }
+        run(["git", "init", "-q"], project);
+        run(
+          ["git", "config", "core.hooksPath", join(root, "empty-hooks")],
           project
-        ],
-        root
-      );
-      const updated = Bun.TOML.parse(await readFile(config, "utf8")) as {
-        tasks: { "custom-check"?: { run: string } };
-      };
-      const pythonConfigPath = join(project, ".config/mise/conf.d/python.toml");
-      expect(await Bun.file(pythonConfigPath).exists()).toBe(python);
-      if (python) {
-        const updatedPython = Bun.TOML.parse(
-          await readFile(pythonConfigPath, "utf8")
-        ) as {
-          deps: { uv?: { auto: boolean } };
-        };
-        expect(updatedPython.deps.uv?.auto).toBe(true);
-      }
-      expect(updated.tasks["custom-check"]?.run === "custom-command").toBe(
-        custom
-      );
-      expect(await Bun.file(join(project, "pyproject.toml")).exists()).toBe(
-        python
-      );
-    }
+        );
+        run(["git", "add", "-A"], project);
+        run(
+          [
+            "git",
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "-qm",
+            "initial"
+          ],
+          project
+        );
+        run(
+          [
+            "mise",
+            "exec",
+            "copier@latest",
+            "--",
+            "copier",
+            "update",
+            "--defaults",
+            "--skip-tasks",
+            "--trust",
+            "--vcs-ref",
+            "HEAD",
+            project
+          ],
+          root
+        );
+        const updated = asRecord(
+          Bun.TOML.parse(await readFile(config, "utf8")),
+          "updated mise config"
+        );
+        const tasks = isRecord(updated.tasks) ? updated.tasks : {};
+        const customCheck = isRecord(tasks["custom-check"])
+          ? tasks["custom-check"]
+          : undefined;
+        const pythonConfigPath = join(
+          project,
+          ".config/mise/conf.d/python.toml"
+        );
+        const [pythonExists, pyprojectExists] = await Promise.all([
+          Bun.file(pythonConfigPath).exists(),
+          Bun.file(join(project, "pyproject.toml")).exists()
+        ]);
+        expect(pythonExists).toBe(python);
+        if (python) {
+          const updatedPython = asRecord(
+            Bun.TOML.parse(await readFile(pythonConfigPath, "utf8")),
+            "python.toml"
+          );
+          const deps = isRecord(updatedPython.deps) ? updatedPython.deps : {};
+          const uv = isRecord(deps.uv) ? deps.uv : undefined;
+          expect(uv?.auto).toBe(true);
+        }
+        expect(customCheck?.run === "custom-command").toBe(custom);
+        expect(pyprojectExists).toBe(python);
+      })
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }
