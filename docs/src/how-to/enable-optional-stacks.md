@@ -21,11 +21,11 @@ Pass `-d` (`--data`) on the Copier command. Each `use_*` question defaults to `f
     Enable with `-d q005_use_rust=true`:
 
     - Adds `.config/mise/conf.d/rust.toml`. That file pins `rust` with the `clippy` and `rustfmt` components, `cargo:cargo-edit`, and `mr-boxington`.
-    - Adds `Cargo.toml` (package name, edition `2024`, version `0.0.0`). Copier does not add Rust source files. There is no `src/lib.rs`.
+    - Adds `Cargo.toml` (package name, edition `2024`, version `0.0.0`) and a starter hello-world binary at `src/main.rs`. There is no `src/lib.rs`.
     - Adds an hk `rust` group: `cargo_fmt`, `cargo_check` (it depends on `cargo_fmt`), `cargo_clippy` (it depends on `cargo_check`), and `cargo_test`.
     - On release, `cog bump` runs `cargo set-version {{version}}` when this stack is on.
 
-    The manifest does not declare a library target or a binary target. Add your Rust sources before those Cargo steps can pass.
+    With `q007_build_cli=true`, Copier also adds `.anodizer.yaml` with a top-level `crates:` entry for `q000_project_slug` at `path: "."`.
 
 === "Typst"
 
