@@ -82,8 +82,9 @@ To change `q001_use_docs` or `q002_docs_engine` on a project you already copied,
 
     **Rust CLI Release** (`.github/workflows/rust-cli-release.yml`)
 
-    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Rust CLI Release`; runs on pushes of `v*` tags.
-    - Jobs `release` (`Release`) runs the anodizer action and uploads `anodizer-dist`; `packslip` (`Sign packslip`) signs the archives with `jdx/packslip`; `publish-packslip` (`Upload packslip`) uploads `packslip/packslip.sigstore.json` to the release.
+    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Rust CLI Release`; triggers on `push` to `main`, `master`, `dev`, and `v*` tags, plus `pull_request`.
+    - Job `build` (`Build (<os>)`) fans out across `ubuntu-latest`, `macos-latest`, and `windows-latest` using `partial: { by: os }`, running `anodizer release --split --targets <os-triples>` on `v*` tags (uploading `anodizer-dist-<os>`) and adding `--snapshot` on non-tag events.
+    - Jobs `release` (`Release`, `anodizer release --merge`), `packslip` (`Sign packslip`), and `publish-packslip` (`Upload packslip`) run only on `v*` tag pushes. Tag releases keep `cancel-in-progress: false` in their own concurrency group.
 
     **Cargo Multiplatform Test** (`.github/workflows/cargo-tests.yml`)
 
@@ -123,7 +124,7 @@ To change `q001_use_docs` or `q002_docs_engine` on a project you already copied,
 
     **`rust-cli-release`** (`.gitlab/workflows/rust-cli-release.yml`)
 
-    - Present only when `q007_build_cli` and `q005_use_rust` are true. Stage `deploy`; needs `detect-arch`; runs only for `v*` tag pipelines (`CI_COMMIT_TAG =~ /^v/`).
+    - Present only when `q007_build_cli` and `q005_use_rust` are true. Stage `deploy`; needs `detect-arch`; stays single-job and runs only for `v*` tag pipelines (`CI_COMMIT_TAG =~ /^v/`).
     - Runs `./bin/mise install`, `./bin/mise exec -- anodizer release --clean`, creates the packslip bundle, and uploads `packslip/packslip.sigstore.json` with `glab release upload`.
 
 === "Forgejo (`forgejo`)"
@@ -156,8 +157,9 @@ To change `q001_use_docs` or `q002_docs_engine` on a project you already copied,
 
     **Rust CLI Release** (`.forgejo/workflows/rust-cli-release.yml`)
 
-    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Rust CLI Release`; runs on pushes of `v*` tags.
-    - Job `release` (`Release`) runs the anodizer action with `GITEA_TOKEN: forge.token`.
+    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Rust CLI Release`; triggers on `push` to `main`, `master`, `dev`, and `v*` tags, plus `pull_request`.
+    - Job `build` (`Build (<os>)`) uses the same native OS matrix (`ubuntu-latest`, `macos-latest`, `windows-latest`) and `--split` / `--split --snapshot` flags as GitHub; your Forgejo instance must provide runners matching the `macos-latest` and `windows-latest` labels.
+    - Job `release` (`Release`) downloads all three shards, runs `anodizer release --merge` with `GITEA_TOKEN: forge.token`, and runs only on `v*` tag pushes (no `packslip` job).
 
     <!-- jscpd:ignore-end -->
 
