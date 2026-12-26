@@ -95,6 +95,7 @@ In this repository, `.config/hk.pkl` adds `docs/src/explanation/optional-stacks.
 
 The repository includes an agent plugin under `plugins/copier-mr-mise/` (`plugin.json` and `skills/`) providing workflow skills for `copier-mr-mise` projects. Capa installs it as the `copier-mr-mise` plugin from `MRDGH2821/copier-mr-mise::plugins/copier-mr-mise`.
 
+- **`file-copier-mr-mise-feedback`** — Explicitly invoked (`/file-copier-mr-mise-feedback`, `disable-model-invocation: true`); drafts and files scrubbed feedback issues to `MRDGH2821/copier-mr-mise` via `gh`, or prints ready-to-paste drafts and suggested `gh issue create --body-file` commands when `gh` is unavailable or unauthenticated.
 - **`prepare-release`** — Prepares a release or pre-release branch, tag message, version bump, and PR.
 - **`tag-message`** — Drafts annotated SemVer tag messages from commits since the previous release tag.
 
