@@ -177,20 +177,32 @@ test("omits the Capa stack when q010_use_ai is disabled", async () => {
   }
 }, 120_000);
 
-test("q005_use_rust renders the Cargo manifest without a starter library", async () => {
+test("q005_use_rust renders Cargo.toml and starter src/main.rs without src/lib.rs", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-rust-"));
   try {
     const source = await stageTemplate(root);
-    for (const enabled of [false, true]) {
-      const project = join(root, `rust-${enabled}`);
-      renderProject(source, project, [
-        `q005_use_rust=${enabled}`,
-        "q010_use_ai=false"
-      ]);
-      expect(await Bun.file(join(project, "Cargo.toml")).exists()).toBe(
-        enabled
-      );
-      expect(await Bun.file(join(project, "src/lib.rs")).exists()).toBe(false);
+    for (const useRust of [false, true]) {
+      for (const buildCli of [false, true]) {
+        const project = join(root, `rust-${useRust}-cli-${buildCli}`);
+        renderProject(source, project, [
+          `q005_use_rust=${useRust}`,
+          `q007_build_cli=${buildCli}`,
+          "q010_use_ai=false"
+        ]);
+        expect(await Bun.file(join(project, "Cargo.toml")).exists()).toBe(
+          useRust
+        );
+        const mainPath = join(project, "src/main.rs");
+        expect(await Bun.file(mainPath).exists()).toBe(useRust);
+        if (useRust) {
+          const mainSource = await readFile(mainPath, "utf8");
+          expect(mainSource).toContain("fn main()");
+          expect(mainSource).toContain("println!");
+        }
+        expect(await Bun.file(join(project, "src/lib.rs")).exists()).toBe(
+          false
+        );
+      }
     }
   } finally {
     await rm(root, { recursive: true, force: true });

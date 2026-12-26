@@ -22,6 +22,15 @@ async function readRustTools(project: string) {
   return Bun.TOML.parse(contents) as { tools: Record<string, unknown> };
 }
 
+function expectAnodizerCrate(anodizer: string) {
+  const parsed = Bun.YAML.parse(anodizer) as {
+    crates?: { name: string; path: string }[];
+    defaults?: { crates?: { tag_template?: string } };
+  };
+  expect(parsed.crates).toEqual([{ name: expectedSlug, path: "." }]);
+  expect(parsed.defaults?.crates?.tag_template).toBe("v{{ Version }}");
+}
+
 const expectedSlug = "my-cool-cli-app";
 
 const cliArtifacts = [
@@ -62,6 +71,7 @@ test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", asyn
     }
 
     const anodizer = await readFile(join(project, ".anodizer.yaml"), "utf8");
+    expectAnodizerCrate(anodizer);
     expect(anodizer).toContain(`project_name: ${expectedSlug}`);
     expect(anodizer).toContain(
       `${expectedSlug}-{{ Version }}-{{ Os }}-{{ Arch }}`
@@ -185,6 +195,7 @@ test("Forgejo CLI on ships anodizer-only Rust CLI Release without packslip", asy
     expect(workflow).toContain("anodizer-action@");
 
     const anodizer = await readFile(join(project, ".anodizer.yaml"), "utf8");
+    expectAnodizerCrate(anodizer);
     expect(anodizer).toMatch(/provider:\s*gitea/);
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -247,6 +258,7 @@ test("GitLab CLI on ships Rust CLI Release with packslip OIDC", async () => {
     expect(workflow).toContain("anodizer release");
 
     const anodizer = await readFile(join(project, ".anodizer.yaml"), "utf8");
+    expectAnodizerCrate(anodizer);
     expect(anodizer).toMatch(/provider:\s*gitlab/);
     expect(anodizer).toMatch(/use_job_token:\s*true/);
   } finally {

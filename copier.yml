@@ -34,6 +34,7 @@ _exclude:
   - "{% if not q005_use_python %}pyproject.toml{% endif %}"
   - "{% if not q005_use_rust %}.config/mise/conf.d/rust.toml{% endif %}"
   - "{% if not q005_use_rust %}Cargo.toml{% endif %}"
+  - "{% if not q005_use_rust %}src/main.rs{% endif %}"
   - "{% if not q010_use_ai %}.config/capa{% endif %}"
   - "{% if not q010_use_ai %}.config/mise/conf.d/ai.toml{% endif %}"
   - "{% if not q010_use_ai %}AGENTS.md{% endif %}"
