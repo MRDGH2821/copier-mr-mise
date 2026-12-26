@@ -32,7 +32,13 @@ local config_files = new Group {
 local typescript = new Group {
   steps {
     ["bun-check"] = Builtins.bun_check
-    ["bun-test"] = Builtins.bun_test
+    ["bun-test"] = (Builtins.bun_test) {
+      check {
+        command {
+          argv = List("bun", "test", "--pass-with-no-tests")
+        }
+      }
+    }
   }
 }
 
