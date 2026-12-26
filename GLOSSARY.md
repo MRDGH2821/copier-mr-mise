@@ -41,7 +41,7 @@ Copier boolean that includes or excludes the optional CLI release stack for a ge
 _Avoid_: enable_cli, with_cli, build_cli
 
 **Rust CLI Release**:
-The CI workflow that builds, publishes, and signs a Rust CLI when a version tag is pushed.
+The CI workflow that runs split Rust CLI build checks on `main`, `master`, or `dev` pushes and pull requests, and merges, publishes, and signs release assets when a `v*` version tag is pushed.
 _Avoid_: release.yml, cargo-dist release, packslip workflow (as a separate release job)
 
 **Cargo Multiplatform Test**:

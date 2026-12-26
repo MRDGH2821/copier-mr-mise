@@ -1,0 +1,20 @@
+# Anodizer split builds by OS on GitHub and Forgejo
+
+Generated **Rust CLI Release** workflows previously ran a single
+`anodizer release --clean` job on Linux for `v*` tags only, which required
+cross-compiling macOS and Windows targets from Linux and gave no build check on
+pull requests or default-branch pushes.
+
+GitHub and Forgejo workflows now explicitly set `partial: { by: os }` in
+`.anodizer.yaml` and split builds across a native OS matrix (`ubuntu-latest`,
+`macos-latest`, `windows-latest`), passing `--targets` for each OS architecture
+pair and keeping `defaults.cross: auto` for cross-architecture builds within
+each OS. On `main`, `master`, or `dev` pushes and pull requests, the matrix runs
+`anodizer release --split --snapshot`; only `v*` tag pushes run
+`anodizer release --merge` and any downstream `packslip` signing and upload
+jobs.
+
+Forgejo uses the same native runner labels (`ubuntu-latest`, `macos-latest`,
+`windows-latest`), so Forgejo deployments must provide runners matching those
+labels. GitLab stays on a single-job `v*` tag-only workflow for now until GitLab
+runner topology for native macOS and Windows builds is decided.
