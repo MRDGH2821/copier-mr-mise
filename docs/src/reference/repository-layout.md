@@ -4,19 +4,19 @@ This repository is the Copier template itself. Files copied into generated proje
 
 ## Top-Level Structure
 
-| Path                 | Purpose                                                                                                               |
-| :------------------- | :-------------------------------------------------------------------------------------------------------------------- |
-| `.agents/`           | Agent skills, research notes, and instructions used while developing this template; not copied to generated projects. |
-| `.config/mise/`      | Pinned tools (`config.toml`), modular stack configs (`conf.d/`), and lockfiles.                                       |
-| `.config/hk.pkl`     | This repository's `hk` configuration; it imports `../src/hk-hooks/MrHkHooks.pkl`.                                     |
-| `.github/workflows/` | CI workflows (`mega-linter.yml`, `zensical-docs.yml`, etc.) for this repository.                                      |
-| `cog.toml`           | Cocogitto Conventional Commits scopes and release hooks.                                                              |
-| `copier.yml`         | Copier questions, `_exclude` rules, `_migrations`, and `_tasks`.                                                      |
-| `docs/`              | The Zensical Docs site; `docs/src/` is the Docs source and `zensical.toml` configures it.                             |
-| `plugins/`           | Agent plugin (`copier-mr-mise`) with `prepare-release` and `tag-message` skills.                                      |
-| `src/`               | Shared `hk` Pkl package (`src/hk-hooks/`) and maintenance scripts (`src/scripts/`).                                   |
-| `template/`          | Files scaffolded into generated projects; the `_subdirectory` Copier copies.                                          |
-| `zensical.toml`      | Zensical configuration for this repository's Docs site.                                                               |
+| Path                 | Purpose                                                                                                                                                                                |
+| :------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.agents/`           | Agent skills, research notes, and instructions used while developing this template; not copied to generated projects.                                                                  |
+| `.config/mise/`      | Pinned tools (`config.toml`), modular stack configs (`conf.d/`), and lockfiles.                                                                                                        |
+| `.config/hk.pkl`     | This repository's `hk` configuration; it imports `../src/hk-hooks/MrHkHooks.pkl`.                                                                                                      |
+| `.github/workflows/` | CI workflows (`mega-linter.yml`, `zensical-docs.yml`, etc.) for this repository.                                                                                                       |
+| `cog.toml`           | Cocogitto Conventional Commits scopes and release hooks.                                                                                                                               |
+| `copier.yml`         | Copier questions, `_exclude` rules, `_migrations`, and `_tasks`.                                                                                                                       |
+| `docs/`              | The Zensical Docs site; `docs/src/` is the Docs source and `zensical.toml` configures it.                                                                                              |
+| `plugins/`           | Agent plugin (`copier-mr-mise`) with `copier-feedback` (explicit `/copier-feedback`, with local-draft fallback when `gh` is unavailable), `prepare-release`, and `tag-message` skills. |
+| `src/`               | Shared `hk` Pkl package (`src/hk-hooks/`) and maintenance scripts (`src/scripts/`).                                                                                                    |
+| `template/`          | Files scaffolded into generated projects; the `_subdirectory` Copier copies.                                                                                                           |
+| `zensical.toml`      | Zensical configuration for this repository's Docs site.                                                                                                                                |
 
 ## Generated Project Files
 

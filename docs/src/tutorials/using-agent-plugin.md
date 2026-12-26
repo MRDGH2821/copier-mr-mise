@@ -1,6 +1,6 @@
 # Use the Agent Plugin
 
-This tutorial installs `tag-message` and `prepare-release`, then uses them to draft a release tag note and prepare a release branch.
+This tutorial installs `tag-message`, `prepare-release`, and `copier-feedback`, then uses them to draft a release tag note, prepare a release branch, and file template feedback.
 
 A generated project and this template repository install those skills with the same command. The Capa configuration that names the source is different.
 
@@ -13,7 +13,7 @@ A generated project and this template repository install those skills with the s
 
 ## 1. Install the skills in a generated project
 
-For these two skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message` or `prepare-release`:
+For these three skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message`, `prepare-release`, or `copier-feedback`:
 
 ```yaml
 - def:
@@ -29,7 +29,7 @@ Run this command from the repository root:
 mise run ai-setup
 ```
 
-`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message` and `prepare-release` into `.agents/skills/`.
+`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message`, `prepare-release`, and `copier-feedback` into `.agents/skills/`.
 
 The generated project does not contain `plugins/copier-mr-mise/`. Copier does not copy that directory.
 
@@ -37,7 +37,7 @@ Restart the agent session after the install so it loads the new skills.
 
 ## 2. Install the skills in this template repository
 
-This repository is the Copier template, not a generated project. Its `.config/capa/config.yaml` points at local directories for these two skills:
+This repository is the Copier template, not a generated project. Its `.config/capa/config.yaml` points at local directories for these three skills:
 
 <!-- jscpd:ignore-start -->
 
@@ -49,6 +49,10 @@ This repository is the Copier template, not a generated project. Its `.config/ca
 - def:
     path: plugins/copier-mr-mise/skills/prepare-release
   id: prepare-release
+  type: local
+- def:
+    path: plugins/copier-mr-mise/skills/copier-feedback
+  id: copier-feedback
   type: local
 ```
 
@@ -82,6 +86,21 @@ The skill uses four steps:
 2. It creates that branch from the current branch. When `HEAD` is detached, the base branch is `main`.
 3. It runs `tag-message` and shows the mode, the base branch, `<version>`, the branch name, and the drafted message.
 4. It asks you to confirm before it runs the bump with `--annotated`, pushes the refs, and opens a pull request.
+
+## 5. File template feedback
+
+The skill sets `disable-model-invocation: true`. Start it with the slash command:
+
+```text
+/copier-feedback
+```
+
+The skill drafts and files feedback issues against `MRDGH2821/copier-mr-mise`:
+
+1. It reads `.copier-answers.yml` with a strict allowlist (`_commit` and non-identifying `q*` boolean/choice flags), omits identifying fields and unknown keys by default, and scrubs secrets and private paths from logs and config snippets.
+2. When `gh` is available and authenticated, it searches open issues in `MRDGH2821/copier-mr-mise` for duplicates. When `gh` is unavailable or unauthenticated, it states that the remote duplicate check was skipped, prints ready-to-paste drafts and suggested `gh issue create -R MRDGH2821/copier-mr-mise --body-file <file>` commands, and stops.
+3. It splits unrelated items into separate drafts formatted to match the bug report (`[BUG]: `) or feature request (`[REQUEST]: `) templates, separates verified facts from open design questions, and ends each draft with an `Assisted-by:` attribution trailer.
+4. It asks for explicit approval before posting with `--body-file`, tries to apply `bug` or `enhancement` plus `needs-triage`, and falls back to creating the issue without labels if caller permissions block labeling.
 
 ## Next steps
 
