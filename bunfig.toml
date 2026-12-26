@@ -22,9 +22,7 @@ useTabs = false
 
 [lint.categories]
 correctness = "error"
-pedantic = "warn"
 perf = "warn"
-style = "warn"
 suspicious = "warn"
 
 [test]
