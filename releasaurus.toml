@@ -1,0 +1,17 @@
+# :schema https://raw.githubusercontent.com/robgonnella/releasaurus/refs/heads/main/schema/schema.json
+
+[defaults.changelog]
+include_author = true
+
+[[package]]
+additional_manifest_files = [
+  "plugins/copier-mr-mise/plugin.json",
+  { path = "template/.config/hk.pkl.jinja", version_regex = 'hk:/git/github\.com/MRDGH2821/copier-mr-mise@v(?<version>[^/]+)/src/hk-hooks/MrHkHooks\.pkl' }
+]
+name = "copier-mr-mise"
+path = "."
+release_type = "node"
+tag_prefix = "v"
+
+[repository]
+base_branch = "main"
