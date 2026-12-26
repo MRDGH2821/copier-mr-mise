@@ -1,3 +1,46 @@
+---
+## [0.39.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.38.0...v0.39.0) - 2026-12-26
+
+### Features
+- **(copier)** use Anodizer partial.by os split builds on GitHub and Forgejo - ([4fba0f1d](https://github.com/MRDGH2821/copier-mr-mise/commit/4fba0f1d0dae91725119774aaf55f60dd7737929)) - MRDGH2821
+- **(copier)** add technical-writing-pro-max router skill - ([09486074](https://github.com/MRDGH2821/copier-mr-mise/commit/09486074b564f3551cc7ddc5272352ca06d16419)) - MRDGH2821
+- **(copier)** add copier-feedback skill to agent plugin - ([f042020f](https://github.com/MRDGH2821/copier-mr-mise/commit/f042020f1399465d65608cf6ac9bde54235809af)) - MRDGH2821
+- **(copier)** add Starlight Docs engine option - ([84f20030](https://github.com/MRDGH2821/copier-mr-mise/commit/84f200301c01807efee3243e148a37343999c477)) - MRDGH2821
+- **(copier)** add LICENSE section to EditorConfig - ([144318b8](https://github.com/MRDGH2821/copier-mr-mise/commit/144318b8ba8c01c33a2beb6f0f75c392977cf3f1)) - MRDGH2821
+- **(hk)** add bun linter - ([391cdc3a](https://github.com/MRDGH2821/copier-mr-mise/commit/391cdc3af25ca530f95b784bb6b53ff09c995f30)) - MRDGH2821
+
+### Bug Fixes
+- **(copier)** add anodizer crates entry and starter src/main.rs - ([a963ad85](https://github.com/MRDGH2821/copier-mr-mise/commit/a963ad852959b576b0445d7aedbe65eefbc2befa)) - MRDGH2821
+- **(copier)** update renamed question key references - ([b33ec301](https://github.com/MRDGH2821/copier-mr-mise/commit/b33ec301edaae098835a551a29a8942b84125a87)) - MRDGH2821
+- **(hk)** pass bun-test when no tests exist - ([c80234bb](https://github.com/MRDGH2821/copier-mr-mise/commit/c80234bb6d919f9912cd78d72c3cea79a3a983fc)) - MRDGH2821
+
+### Refactoring
+- **(copier)** use project slug for repo and package names - ([e1012cf8](https://github.com/MRDGH2821/copier-mr-mise/commit/e1012cf8f995170f27b3d1d63fb20fcb8255d561)) - MRDGH2821
+- **(copier)** rename feedback skill to file-copier-mr-mise-feedback - ([caaa2871](https://github.com/MRDGH2821/copier-mr-mise/commit/caaa287164038ed5052c29339bc675285054d83b)) - MRDGH2821
+- **(copier)** rename question keys - ([b62a9b9d](https://github.com/MRDGH2821/copier-mr-mise/commit/b62a9b9ddca7941de61533a6c47d5d84f356d80e)) - MRDGH2821
+- make rust code into a template - ([6c52675c](https://github.com/MRDGH2821/copier-mr-mise/commit/6c52675c8f5284bc31d82c08232006b278315fb2)) - MRDGH2821
+
+### Documentation
+- **(copier)** document project slug usage across manifests - ([50f6004f](https://github.com/MRDGH2821/copier-mr-mise/commit/50f6004f7102987fca1e0679178a331117d9049e)) - MRDGH2821
+- **(copier)** record Anodizer split-by-OS ADR and glossary update - ([f4053c5e](https://github.com/MRDGH2821/copier-mr-mise/commit/f4053c5e3728a6452f684dbe2007e978a9336627)) - MRDGH2821
+- **(copier)** document copier-feedback plugin skill - ([4df02d31](https://github.com/MRDGH2821/copier-mr-mise/commit/4df02d313cd1290fcda451bfb1c26ea785612367)) - MRDGH2821
+- add releasaurus GPG signing research notes - ([cc6183cd](https://github.com/MRDGH2821/copier-mr-mise/commit/cc6183cd9d3e71e1537abab52f7bfbca5d2a7d81)) - MRDGH2821
+
+### Miscellaneous Chores
+- **(copier)** deduplicate overlapping Capa rules - ([9fac458b](https://github.com/MRDGH2821/copier-mr-mise/commit/9fac458b6cbd6efa0ce85a77a04cff3f3da2b908)) - MRDGH2821
+- **(cspell)** add releasaurus dictionary terms - ([cf526003](https://github.com/MRDGH2821/copier-mr-mise/commit/cf5260031979fd768ed38edd64aaa3321d8f2170)) - MRDGH2821
+- **(hk)** reduce hk output noise for agent runs - ([2c3dbfa9](https://github.com/MRDGH2821/copier-mr-mise/commit/2c3dbfa9b76eec2415928141a81a99397aa18853)) - MRDGH2821
+- match git-cliff changelog format in releasaurus - ([4a9cc258](https://github.com/MRDGH2821/copier-mr-mise/commit/4a9cc258f444a35a969a7a909d2486c948b677db)) - MRDGH2821
+- add releasaurus configuration - ([29bce3e5](https://github.com/MRDGH2821/copier-mr-mise/commit/29bce3e55c69d27f8650da30f03efeff928905a5)) - MRDGH2821
+
+### Miscellaneous Tasks
+- **(mise)** add releasaurus 1.4.2 - ([7bc11c9a](https://github.com/MRDGH2821/copier-mr-mise/commit/7bc11c9a98a7d73c478a087beb95c1f6b62a9e53)) - MRDGH2821
+- **(mise)** update versions - ([2d927a82](https://github.com/MRDGH2821/copier-mr-mise/commit/2d927a82e4ecef0552764d4e1ed714223e306fc6)) - MRDGH2821
+- **(mise)** update tools - ([39921d08](https://github.com/MRDGH2821/copier-mr-mise/commit/39921d08971b848c62da8816eb886633adbdd866)) - MRDGH2821
+- **(mise)** update tool versions - ([10562bf3](https://github.com/MRDGH2821/copier-mr-mise/commit/10562bf3d8d2cbb7961207c605c0a91f9c2dead4)) - github-actions[bot]
+- **(mise)** update tool versions - ([3884d193](https://github.com/MRDGH2821/copier-mr-mise/commit/3884d1935f6714ea6a9958926a1eb8e897886085)) - github-actions[bot]
+- **(mise)** update tool versions - ([ed671212](https://github.com/MRDGH2821/copier-mr-mise/commit/ed671212f098701fd9b3e5e9444c82634d8589ac)) - github-actions[bot]
+
 # Changelog
 
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
