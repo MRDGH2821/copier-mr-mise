@@ -80,8 +80,8 @@ mise run ai-setup
 
 That command generates `.agents/skills/`. `deps.capabilities` in the same file runs `capa install --yes`. Its declared outputs are `.agents/skills/`, `.claude/`, `.codex/`, `.config/capa/capabilities.lock`, and `.mcp.json`.
 
-The generated Capa configuration loads `tag-message`, `prepare-release`, and `copier-feedback` from the GitHub plugin `MRDGH2821/copier-mr-mise::plugins/copier-mr-mise`.
-Invoke `/copier-feedback` explicitly to draft scrubbed feedback for `MRDGH2821/copier-mr-mise`; if `gh` is unavailable or unauthenticated, it skips the remote duplicate check and prints local drafts with suggested `gh issue create --body-file` commands.
+The generated Capa configuration loads `tag-message`, `prepare-release`, and `file-copier-mr-mise-feedback` from the GitHub plugin `MRDGH2821/copier-mr-mise::plugins/copier-mr-mise`.
+Invoke `/file-copier-mr-mise-feedback` explicitly to draft scrubbed feedback for `MRDGH2821/copier-mr-mise`; if `gh` is unavailable or unauthenticated, it skips the remote duplicate check and prints local drafts with suggested `gh issue create --body-file` commands.
 The [agent plugin tutorial](../tutorials/using-agent-plugin.md) shows how that differs from this template repository.
 
 ## Taste skill (`q010_use_taste_skill`)

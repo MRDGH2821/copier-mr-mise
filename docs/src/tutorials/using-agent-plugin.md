@@ -1,6 +1,6 @@
 # Use the Agent Plugin
 
-This tutorial installs `tag-message`, `prepare-release`, and `copier-feedback`, then uses them to draft a release tag note, prepare a release branch, and file template feedback.
+This tutorial installs `tag-message`, `prepare-release`, and `file-copier-mr-mise-feedback`, then uses them to draft a release tag note, prepare a release branch, and file template feedback.
 
 A generated project and this template repository install those skills with the same command. The Capa configuration that names the source is different.
 
@@ -13,7 +13,7 @@ A generated project and this template repository install those skills with the s
 
 ## 1. Install the skills in a generated project
 
-For these three skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message`, `prepare-release`, or `copier-feedback`:
+For these three skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message`, `prepare-release`, or `file-copier-mr-mise-feedback`:
 
 ```yaml
 - def:
@@ -29,7 +29,7 @@ Run this command from the repository root:
 mise run ai-setup
 ```
 
-`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message`, `prepare-release`, and `copier-feedback` into `.agents/skills/`.
+`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message`, `prepare-release`, and `file-copier-mr-mise-feedback` into `.agents/skills/`.
 
 The generated project does not contain `plugins/copier-mr-mise/`. Copier does not copy that directory.
 
@@ -51,8 +51,8 @@ This repository is the Copier template, not a generated project. Its `.config/ca
   id: prepare-release
   type: local
 - def:
-    path: plugins/copier-mr-mise/skills/copier-feedback
-  id: copier-feedback
+    path: plugins/copier-mr-mise/skills/file-copier-mr-mise-feedback
+  id: file-copier-mr-mise-feedback
   type: local
 ```
 
@@ -92,7 +92,7 @@ The skill uses four steps:
 The skill sets `disable-model-invocation: true`. Start it with the slash command:
 
 ```text
-/copier-feedback
+/file-copier-mr-mise-feedback
 ```
 
 The skill drafts and files feedback issues against `MRDGH2821/copier-mr-mise`:

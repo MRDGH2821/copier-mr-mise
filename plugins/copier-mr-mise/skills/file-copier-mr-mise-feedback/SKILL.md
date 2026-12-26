@@ -1,10 +1,10 @@
 ---
 description: Draft and file scrubbed feedback issues to MRDGH2821/copier-mr-mise.
 disable-model-invocation: true
-name: copier-feedback
+name: file-copier-mr-mise-feedback
 ---
 
-# Copier feedback
+# File copier-mr-mise feedback
 
 Draft and file feedback (bugs, feature requests, template drift, or hook/linter quirks) against `MRDGH2821/copier-mr-mise` using scrubbed context, duplicate checks, and explicit confirmation.
 
