@@ -130,6 +130,20 @@ test("renders a project-local Capa config for each CI provider and AI gate", asy
             useDocs
           );
           expect(ids(config.skills).includes("docs-guard")).toBe(useDocs);
+          expect(ids(config.skills).includes("technical-writing-pro-max")).toBe(
+            useDocs
+          );
+          const router = config.skills.find(
+            (skill) => skill.id === "technical-writing-pro-max"
+          );
+          if (useDocs) {
+            expect(router?.type).toBe("github");
+            expect(router?.def?.repo).toBe(
+              "meharshit/technical-writing-pro-max-skill::skills/technical-writing-pro-max"
+            );
+          } else {
+            expect(router).toBeUndefined();
+          }
 
           for (const relativePath of [
             "CONTRIBUTING.md",
@@ -164,9 +178,18 @@ test("omits the Capa stack when q010_use_ai is disabled", async () => {
   try {
     const source = await stageTemplate(root);
     const project = join(root, "no-ai");
-    renderProject(source, project, ["q010_use_ai=false", "q000_ci=github"]);
+    renderProject(source, project, [
+      "q010_use_ai=false",
+      "q000_ci=github",
+      "q001_use_docs=true"
+    ]);
     expect(
       await Bun.file(join(project, ".config/capa/config.yaml")).exists()
+    ).toBe(false);
+    expect(
+      await Bun.file(
+        join(project, ".agents/skills/technical-writing-pro-max")
+      ).exists()
     ).toBe(false);
     expect(await Bun.file(join(project, ".agents/skills")).exists()).toBe(
       false

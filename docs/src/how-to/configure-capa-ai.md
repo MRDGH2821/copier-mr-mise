@@ -128,21 +128,23 @@ All entries below are part of the `q010_use_ai=true` stack.
 
 ### Skills
 
-| Skill                  | ID                     | Source                                                     | Included when             |
-| ---------------------- | ---------------------- | ---------------------------------------------------------- | ------------------------- |
-| `capabilities-manager` | `capabilities-manager` | `infragate/capa@capabilities-manager`                      | Always                    |
-| `bootstrap`            | `bootstrap`            | `infragate/capa@bootstrap`                                 | Always                    |
-| `git-commit`           | `git-commit`           | `github/awesome-copilot@git-commit`                        | Always                    |
-| `atomic-commits`       | `atomic-commits`       | `nullswan/atomic-commits@atomic-commits`                   | Always                    |
-| `gh`                   | `gh`                   | `cli/cli@gh`                                               | `CI provider` is `github` |
-| `documentation-writer` | `documentation-writer` | `github/awesome-copilot@documentation-writer`              | `q001_use_docs`           |
-| `docs-guard`           | `docs-guard`           | `amelnagdy/guard-skills@docs-guard`                        | `q001_use_docs`           |
-| `cli-for-agents`       | `cli-for-agents`       | `pproenca/dot-skills::skills/.experimental/cli-for-agents` | `q007_build_cli`          |
-| `unix-cli`             | `unix-cli`             | `pproenca/dot-skills::skills/.experimental/unix-cli`       | `q007_build_cli`          |
+| Skill                       | ID                          | Source                                                                        | Included when             |
+| --------------------------- | --------------------------- | ----------------------------------------------------------------------------- | ------------------------- |
+| `capabilities-manager`      | `capabilities-manager`      | `infragate/capa@capabilities-manager`                                         | Always                    |
+| `bootstrap`                 | `bootstrap`                 | `infragate/capa@bootstrap`                                                    | Always                    |
+| `git-commit`                | `git-commit`                | `github/awesome-copilot@git-commit`                                           | Always                    |
+| `atomic-commits`            | `atomic-commits`            | `nullswan/atomic-commits@atomic-commits`                                      | Always                    |
+| `gh`                        | `gh`                        | `cli/cli@gh`                                                                  | `CI provider` is `github` |
+| `documentation-writer`      | `documentation-writer`      | `github/awesome-copilot@documentation-writer`                                 | `q001_use_docs`           |
+| `docs-guard`                | `docs-guard`                | `amelnagdy/guard-skills@docs-guard`                                           | `q001_use_docs`           |
+| `technical-writing-pro-max` | `technical-writing-pro-max` | `meharshit/technical-writing-pro-max-skill::skills/technical-writing-pro-max` | `q001_use_docs`           |
+| `cli-for-agents`            | `cli-for-agents`            | `pproenca/dot-skills::skills/.experimental/cli-for-agents`                    | `q007_build_cli`          |
+| `unix-cli`                  | `unix-cli`                  | `pproenca/dot-skills::skills/.experimental/unix-cli`                          | `q007_build_cli`          |
 
 The `CI provider` values Copier accepts are `github`, `gitlab`, and `forgejo`.
 On Forgejo, no `gh`, `glab`, or `gitlab-pipeline-watch` skill or plugin is added, so the stack keeps its always-included set (plus `cli-for-agents` and `unix-cli` when `q007_build_cli` is `true`).
-With `q010_use_ai=true` and `q001_use_docs=true`, the `Docs stack` is independent of the AI stack and adds `documentation-writer` and `docs-guard` regardless of the `CI provider`.
+With `q010_use_ai=true` and `q001_use_docs=true`, the `Docs stack` is independent of the AI stack and adds `documentation-writer`, `docs-guard`, and `technical-writing-pro-max` regardless of the `CI provider`.
+Only the `technical-writing-pro-max` router skill is installed by default. Downstream repositories can add its sister skills on demand with `capabilities-manager`.
 
 ## Use the optional taste skill
 
@@ -160,7 +162,7 @@ Without `q010_use_taste_skill`, none of those additions are installed.
 - **The agent does not see a skill or rule:** restart the agent session, then run `mise run ai-setup` and check `capa status`.
 - **`capa` is not found:** run `mise install` and trust the project configuration. The version is pinned in `.config/mise/conf.d/ai.toml`.
 - **No `gh` or GitLab plugin appears:** check the `CI provider` you selected. `gh` is added for GitHub and `glab` plus `gitlab-pipeline-watch` only for GitLab.
-- **No `documentation-writer` or `docs-guard` appears:** `q001_use_docs` must be `true`. The AI stack and the Docs stack are separate options.
+- **No `documentation-writer`, `docs-guard`, or `technical-writing-pro-max` appears:** `q001_use_docs` must be `true`. The AI stack and the Docs stack are separate options.
 - **A rule does not take effect:** confirm you edited `.config/capa/rules/` and not `.claude/rules/`, then run `mise run ai-setup`.
 
 ## External documentation

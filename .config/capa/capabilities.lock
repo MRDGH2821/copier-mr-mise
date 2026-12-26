@@ -1,6 +1,6 @@
 version: 1
-generator: capa@3.0.2
-generatedAt: '2026-12-16T20:20:51.101Z'
+generator: capa@3.1.0
+generatedAt: '2026-12-26T01:11:01.213Z'
 skills:
   - id: atomic-commits
     source: github
@@ -57,6 +57,14 @@ skills:
     requestedVersion: null
     requestedRef: null
     resolvedRef: 09282f29d6d8c7d54a4b503fb9aa02b606f49cf4
+    resolvedVersion: null
+  - id: technical-writing-pro-max
+    source: github
+    repo: meharshit/technical-writing-pro-max-skill
+    skillName: skills/technical-writing-pro-max
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 2395f3cf72ceb6b2cc73265add52bd763727e035
     resolvedVersion: null
 plugins:
   - id: caveman
