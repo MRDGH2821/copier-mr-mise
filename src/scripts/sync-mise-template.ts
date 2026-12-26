@@ -1,7 +1,9 @@
 import { readdir } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 
-type ToolSpec = string | { version: string };
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
 async function listMiseConfigs(
   dir: string,
@@ -11,7 +13,9 @@ async function listMiseConfigs(
   const confDir = join(dir, "conf.d");
   try {
     const entries = await readdir(confDir, { withFileTypes: true });
-    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    for (const entry of entries.toSorted((a, b) =>
+      a.name.localeCompare(b.name)
+    )) {
       if (
         entry.isFile() &&
         (entry.name.endsWith(".toml") ||
@@ -21,7 +25,14 @@ async function listMiseConfigs(
       }
     }
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    if (
+      typeof error !== "object" ||
+      error === null ||
+      !("code" in error) ||
+      error.code !== "ENOENT"
+    ) {
+      throw error;
+    }
   }
   return files;
 }
@@ -30,13 +41,21 @@ const check = process.argv.slice(2).includes("--check");
 const root = resolve(import.meta.dir, "../..");
 const versions = new Map<string, string>();
 
-for (const file of await listMiseConfigs(resolve(root, ".config/mise"))) {
-  const config = Bun.TOML.parse(await Bun.file(file).text()) as {
-    tools?: Record<string, ToolSpec>;
-  };
-  for (const [name, spec] of Object.entries(config.tools ?? {})) {
-    const version = typeof spec === "string" ? spec : spec.version;
-    if (version !== "latest") versions.set(name, version);
+const rootConfigs = await listMiseConfigs(resolve(root, ".config/mise"));
+const rootTexts = await Promise.all(
+  rootConfigs.map((file) => Bun.file(file).text())
+);
+for (const text of rootTexts) {
+  const config: unknown = Bun.TOML.parse(text);
+  const tools = isRecord(config) && isRecord(config.tools) ? config.tools : {};
+  for (const [name, spec] of Object.entries(tools)) {
+    const version =
+      typeof spec === "string"
+        ? spec
+        : isRecord(spec) && typeof spec.version === "string"
+          ? spec.version
+          : undefined;
+    if (version && version !== "latest") versions.set(name, version);
   }
 }
 
@@ -46,9 +65,16 @@ const templateFiles = await listMiseConfigs(
   resolve(root, "template/.config/mise"),
   true
 );
+const templateContents = await Promise.all(
+  templateFiles.map(async (templatePath) => ({
+    templatePath,
+    text: await Bun.file(templatePath).text()
+  }))
+);
+const pendingWrites: Promise<number>[] = [];
 
-for (const templatePath of templateFiles) {
-  const lines = (await Bun.file(templatePath).text()).split(/(?<=\n)/);
+for (const { templatePath, text } of templateContents) {
+  const lines = text.split(/(?<=\n)/);
   let inTools = false;
   let changed = false;
   const seen = new Set<string>();
@@ -119,9 +145,11 @@ for (const templatePath of templateFiles) {
   }
 
   if (!check && changed) {
-    await Bun.write(templatePath, lines.join(""));
+    pendingWrites.push(Bun.write(templatePath, lines.join("")));
   }
 }
+
+await Promise.all(pendingWrites);
 
 if (missing.size) {
   throw new Error(`Missing template declarations: ${[...missing].join(", ")}`);

@@ -14,6 +14,9 @@ const path = resolve(
   import.meta.dir,
   "../../plugins/copier-mr-mise/plugin.json"
 );
-const manifest = (await Bun.file(path).json()) as { version: string };
-manifest.version = version;
+const rawManifest: unknown = await Bun.file(path).json();
+if (typeof rawManifest !== "object" || rawManifest === null) {
+  throw new Error("Expected plugin.json to contain a JSON object.");
+}
+const manifest = Object.assign({}, rawManifest, { version });
 await Bun.write(path, `${JSON.stringify(manifest, null, 2)}\n`);

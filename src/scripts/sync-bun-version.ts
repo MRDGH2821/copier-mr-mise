@@ -1,10 +1,19 @@
 import { resolve } from "path";
 
 const root = resolve(import.meta.dir, "../..");
-const config = Bun.TOML.parse(
+const config: unknown = Bun.TOML.parse(
   await Bun.file(resolve(root, ".config/mise/config.toml")).text()
-) as { tools: { bun: string } };
-const version = config.tools.bun;
+);
+const version =
+  typeof config === "object" &&
+  config !== null &&
+  "tools" in config &&
+  typeof config.tools === "object" &&
+  config.tools !== null &&
+  "bun" in config.tools &&
+  typeof config.tools.bun === "string"
+    ? config.tools.bun
+    : "";
 if (!/^\d+\.\d+\.\d+$/.test(version)) {
   throw new Error("The mise Bun version must be a pinned version");
 }
