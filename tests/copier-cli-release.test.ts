@@ -26,9 +26,168 @@ function expectAnodizerCrate(anodizer: string) {
   const parsed = Bun.YAML.parse(anodizer) as {
     crates?: { name: string; path: string }[];
     defaults?: { crates?: { tag_template?: string } };
+    partial?: { by?: string };
   };
   expect(parsed.crates).toEqual([{ name: expectedSlug, path: "." }]);
   expect(parsed.defaults?.crates?.tag_template).toBe("v{{ Version }}");
+  expect(parsed.partial).toEqual({ by: "os" });
+}
+
+type WorkflowJob = {
+  if?: string;
+  needs?: string | string[];
+  permissions?: Record<string, string>;
+  "runs-on"?: string;
+  strategy?: {
+    "fail-fast"?: boolean;
+    matrix?: { include?: { os: string; runner: string; targets: string }[] };
+  };
+  steps?: {
+    if?: string;
+    name?: string;
+    uses?: string;
+    with?: Record<string, unknown>;
+    env?: Record<string, string>;
+  }[];
+};
+
+type WorkflowDoc = {
+  name?: string;
+  on?: {
+    push?: { branches?: string[]; tags?: string[] };
+    pull_request?: unknown;
+  };
+  concurrency?: { "cancel-in-progress"?: unknown; group?: string };
+  jobs?: Record<string, WorkflowJob>;
+};
+
+const expectedOsMatrix = [
+  {
+    os: "linux",
+    runner: "ubuntu-latest",
+    targets: "x86_64-unknown-linux-gnu,aarch64-unknown-linux-gnu"
+  },
+  {
+    os: "macos",
+    runner: "macos-latest",
+    targets: "x86_64-apple-darwin,aarch64-apple-darwin"
+  },
+  {
+    os: "windows",
+    runner: "windows-latest",
+    targets: "x86_64-pc-windows-msvc,aarch64-pc-windows-msvc"
+  }
+];
+
+function expectSplitWorkflow(
+  raw: string,
+  tagRefExpr: string,
+  { expectPackslip }: { expectPackslip: boolean }
+) {
+  const doc = Bun.YAML.parse(raw) as WorkflowDoc;
+  expect(doc.name).toBe("Rust CLI Release");
+  expect(doc.on?.push?.branches).toEqual(["main", "master", "dev"]);
+  expect(doc.on?.push?.tags).toEqual(["v*"]);
+  expect("pull_request" in (doc.on ?? {})).toBe(true);
+  expect(raw.includes("workflow_dispatch")).toBe(false);
+  expect(raw.includes("anodizer tag")).toBe(false);
+
+  expect(String(doc.concurrency?.["cancel-in-progress"])).toContain(
+    `!startsWith(${tagRefExpr}, 'refs/tags/v')`
+  );
+  expect(String(doc.concurrency?.group)).toContain(
+    `startsWith(${tagRefExpr}, 'refs/tags/v')`
+  );
+
+  const build = doc.jobs?.build;
+  expect(build?.strategy?.matrix?.include).toEqual(expectedOsMatrix);
+  expect(build?.["runs-on"]).toBe("${{ matrix.runner }}");
+  const buildSteps = build?.steps ?? [];
+  const releaseBuildStep = buildSteps.find(
+    (step) =>
+      String(step.with?.args ?? "") ===
+      "release --split --targets ${{ matrix.targets }}"
+  );
+  const snapshotBuildStep = buildSteps.find(
+    (step) =>
+      String(step.with?.args ?? "") ===
+      "release --split --snapshot --targets ${{ matrix.targets }}"
+  );
+  expect(releaseBuildStep?.if).toBe(
+    `\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`
+  );
+  expect(
+    Boolean(
+      releaseBuildStep?.env?.GITHUB_TOKEN || releaseBuildStep?.env?.GITEA_TOKEN
+    )
+  ).toBe(true);
+  expect(snapshotBuildStep?.if).toBe(
+    `\${{ !startsWith(${tagRefExpr}, 'refs/tags/v') }}`
+  );
+  expect(snapshotBuildStep?.env).toBeUndefined();
+  const uploadShard = buildSteps.find((step) =>
+    String(step.uses ?? "").includes("actions/upload-artifact@")
+  );
+  expect(uploadShard?.if).toBe(
+    `\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`
+  );
+  expect(uploadShard?.with?.name).toBe("anodizer-dist-${{ matrix.os }}");
+
+  const release = doc.jobs?.release;
+  expect(release?.if).toBe(`\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`);
+  expect(release?.needs).toBe("build");
+  const releaseSteps = release?.steps ?? [];
+  const downloadSteps = releaseSteps.filter((step) =>
+    String(step.uses ?? "").includes("actions/download-artifact@")
+  );
+  expect(downloadSteps.length).toBeGreaterThan(0);
+  if (expectPackslip) {
+    expect(downloadSteps[0]?.with?.pattern).toBe("anodizer-dist-*");
+    expect(downloadSteps[0]?.with?.["merge-multiple"]).toBe(true);
+    expect(downloadSteps[0]?.with?.path).toBe("dist");
+  } else {
+    expect(downloadSteps.map((step) => step.with?.name)).toEqual([
+      "anodizer-dist-linux",
+      "anodizer-dist-macos",
+      "anodizer-dist-windows"
+    ]);
+    for (const step of downloadSteps) {
+      expect(step.with?.path).toBe("dist");
+    }
+  }
+  const mergeStep = releaseSteps.find((step) =>
+    String(step.uses ?? "").includes("anodizer-action@")
+  );
+  expect(mergeStep?.with?.args).toBe("release --merge");
+
+  if (expectPackslip) {
+    const uploadCombined = releaseSteps.find((step) =>
+      String(step.uses ?? "").includes("actions/upload-artifact@")
+    );
+    expect(uploadCombined?.with?.name).toBe("anodizer-dist");
+    expect(uploadCombined?.with?.path).toBe("dist/");
+    expect(build?.permissions).toEqual({ contents: "read" });
+    expect(release?.permissions).toEqual({
+      actions: "read",
+      contents: "write"
+    });
+    expect(doc.jobs?.packslip?.if).toBe(
+      `\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`
+    );
+    expect(doc.jobs?.packslip?.permissions).toEqual({
+      attestations: "write",
+      contents: "read",
+      "id-token": "write"
+    });
+    expect(doc.jobs?.["publish-packslip"]?.if).toBe(
+      `\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`
+    );
+    expect(doc.jobs?.["publish-packslip"]?.permissions).toEqual({
+      contents: "write"
+    });
+  } else {
+    expect(raw.includes("packslip")).toBe(false);
+  }
 }
 
 const expectedSlug = "my-cool-cli-app";
@@ -86,10 +245,7 @@ test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", asyn
       join(project, ".github/workflows/rust-cli-release.yml"),
       "utf8"
     );
-    expect(workflow).toContain("name: Rust CLI Release");
-    expect(workflow).toMatch(/tags:\s*\n\s*-\s*v\*/);
-    expect(workflow.includes("workflow_dispatch")).toBe(false);
-    expect(workflow.includes("anodizer tag")).toBe(false);
+    expectSplitWorkflow(workflow, "github.ref", { expectPackslip: true });
     expect(workflow).toContain("jdx/packslip@");
     expect(workflow).toContain(
       `artifacts: dist/${expectedSlug}-*.tar.gz dist/${expectedSlug}-*.zip`
@@ -98,9 +254,6 @@ test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", asyn
     expect(workflow.includes("download:")).toBe(false);
     expect(workflow).toContain("upload: false");
     expect(workflow).toContain("publish-packslip");
-    expect(workflow).toMatch(
-      /packslip:[\s\S]*permissions:[\s\S]*contents:\s*read/
-    );
 
     const rustTools = await readRustTools(project);
     expect("cargo-dist" in rustTools.tools).toBe(false);
@@ -188,10 +341,7 @@ test("Forgejo CLI on ships anodizer-only Rust CLI Release without packslip", asy
       join(project, ".forgejo/workflows/rust-cli-release.yml"),
       "utf8"
     );
-    expect(workflow).toContain("name: Rust CLI Release");
-    expect(workflow).toMatch(/tags:\s*\n\s*-\s*v\*/);
-    expect(workflow.includes("workflow_dispatch")).toBe(false);
-    expect(workflow.includes("packslip")).toBe(false);
+    expectSplitWorkflow(workflow, "forge.ref", { expectPackslip: false });
     expect(workflow).toContain("anodizer-action@");
 
     const anodizer = await readFile(join(project, ".anodizer.yaml"), "utf8");
@@ -255,7 +405,7 @@ test("GitLab CLI on ships Rust CLI Release with packslip OIDC", async () => {
     expect(workflow).toContain("packslip create");
     expect(workflow).toContain(`--bin ${expectedSlug}`);
     expect(workflow).toContain(`dist/${expectedSlug}-*.tar.gz`);
-    expect(workflow).toContain("anodizer release");
+    expect(workflow).toContain("anodizer release --clean");
 
     const anodizer = await readFile(join(project, ".anodizer.yaml"), "utf8");
     expectAnodizerCrate(anodizer);
@@ -305,6 +455,10 @@ test("CLI on with AI ships capa rust-cli-release rule", async () => {
     expect(rule.toLowerCase()).toContain("anodizer");
     expect(rule.toLowerCase()).toContain("early tag");
     expect(rule.toLowerCase()).toContain("merge commit");
+    expect(rule).toContain("split snapshot build checks");
+    expect(rule).toContain("pull requests");
+    expect(rule).toContain("`v*` tag");
+    expect(rule).toContain("GitLab");
 
     const config = Bun.YAML.parse(
       await readFile(join(project, ".config/capa/config.yaml"), "utf8")
