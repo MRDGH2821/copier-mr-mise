@@ -1,6 +1,6 @@
 version: 1
 generator: capa@3.1.0
-generatedAt: '2026-12-26T01:11:01.213Z'
+generatedAt: '2026-12-27T10:23:39.682Z'
 skills:
   - id: atomic-commits
     source: github
@@ -16,16 +16,16 @@ skills:
     skillName: bootstrap
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 86098e8e59818d3ffc92feddd0b4a0144833f8f6
-    resolvedVersion: v3.0.2
+    resolvedRef: e615336673afe5445919ee91e567710bc2ac95cb
+    resolvedVersion: v3.1.0
   - id: capabilities-manager
     source: github
     repo: infragate/capa
     skillName: capabilities-manager
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 86098e8e59818d3ffc92feddd0b4a0144833f8f6
-    resolvedVersion: v3.0.2
+    resolvedRef: e615336673afe5445919ee91e567710bc2ac95cb
+    resolvedVersion: v3.1.0
   - id: docs-guard
     source: github
     repo: amelnagdy/guard-skills
@@ -40,7 +40,7 @@ skills:
     skillName: documentation-writer
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 09282f29d6d8c7d54a4b503fb9aa02b606f49cf4
+    resolvedRef: 72b50b3a8e3730d0d4f715cb8202740894414f74
     resolvedVersion: null
   - id: gh
     source: github
@@ -48,15 +48,15 @@ skills:
     skillName: gh
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 402901daf95f1035868ff9b3ca73ed4e5a9c9e5c
-    resolvedVersion: v2.107.0
+    resolvedRef: 2f28d66fec4786d7e0fe6e549407932b73435b81
+    resolvedVersion: v2.108.0
   - id: git-commit
     source: github
     repo: github/awesome-copilot
     skillName: git-commit
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 09282f29d6d8c7d54a4b503fb9aa02b606f49cf4
+    resolvedRef: 72b50b3a8e3730d0d4f715cb8202740894414f74
     resolvedVersion: null
   - id: technical-writing-pro-max
     source: github
@@ -107,7 +107,7 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 0b6915c5e42e393b9bea3937280e37f801f8ddc4
+    resolvedRef: 0e858047db2b253aa03cf8385df1b56e3370bdb8
     resolvedVersion: null
     manifestName: paad
     manifestVersion: 2.1.0
