@@ -20,16 +20,9 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: anodizer-dist-linux
+          merge-multiple: true
           path: dist
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: anodizer-dist-macos
-          path: dist
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: anodizer-dist-windows
-          path: dist
+          pattern: anodizer-dist-*
       - env:
           GITEA_TOKEN: ${{ forge.token }}
         uses: https://github.com/tj-smith47/anodizer-action@09022db0914a6069a7d515e21aee25bc53bdf018 # v1.23.5
