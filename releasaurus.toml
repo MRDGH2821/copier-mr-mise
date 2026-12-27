@@ -2,33 +2,45 @@
 
 [defaults.changelog]
 body = '''
----
 {% if tag_compare_link %}## [{{ version | trim_start_matches(pat="v") }}]({{ tag_compare_link }}) - {{ timestamp | date(format="%Y-%m-%d") }}{% else %}## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}{% endif %}
 {% for group, commits in commits | filter(attribute="merge_commit", value=false) | sort(attribute="group") | group_by(attribute="group") %}
 ### {{ group | striptags | trim }}
+
 {% for commit in commits | filter(attribute="scope") | sort(attribute="scope") -%}
-- **({{ commit.scope }})**{% if commit.breaking %} [**breaking**]{% endif %} {{ commit.title }} - ([{{ commit.short_id }}]({{ commit.link }})){% if include_author %} - {{ commit.author_name }}{% endif %}
+- **({{ commit.scope }})**{% if commit.breaking %} [**breaking**]{% endif %} {{ commit.title }} ([{{ commit.short_id }}]({{ commit.link }})){% if include_author %} - {{ commit.author_name }}{% endif %}
 {% endfor -%}
 {% for commit in commits -%}
 {% if not commit.scope -%}
-- {% if commit.breaking %}[**breaking**] {% endif %}{{ commit.title }} - ([{{ commit.short_id }}]({{ commit.link }})){% if include_author %} - {{ commit.author_name }}{% endif %}
+- {% if commit.breaking %}[**breaking**] {% endif %}{{ commit.title }} ([{{ commit.short_id }}]({{ commit.link }})){% if include_author %} - {{ commit.author_name }}{% endif %}
 {% endif -%}
 {% endfor -%}
 {% endfor %}
 '''
 include_author = true
 
+[[defaults.versioning.custom_parser]]
+order = 3
+pattern = "^deprecated"
+skip = false
+title = "Deprecated"
+
+[[defaults.versioning.custom_parser]]
+order = 6
+pattern = "(?is)security"
+skip = false
+title = "Security"
+
 [defaults.versioning.named_parsers]
-chore = { title = "Miscellaneous Chores" }
-documentation = { title = "Documentation" }
-feature = { title = "Features" }
-fix = { title = "Bug Fixes" }
-miscellaneous = { title = "Miscellaneous Tasks" }
-performance = { title = "Performance" }
-refactor = { title = "Refactoring" }
-revert = { title = "Revert" }
-style = { title = "Style" }
-test = { title = "Tests" }
+chore = { order = 2, title = "Changed" }
+documentation = { order = 2, title = "Changed" }
+feature = { order = 1, title = "Added" }
+fix = { order = 5, title = "Fixed" }
+miscellaneous = { order = 2, title = "Changed" }
+performance = { order = 2, title = "Changed" }
+refactor = { order = 2, title = "Changed" }
+revert = { order = 4, title = "Removed" }
+style = { order = 2, title = "Changed" }
+test = { order = 2, title = "Changed" }
 
 [[package]]
 additional_manifest_files = [
