@@ -119,6 +119,7 @@ The skill proposes a description and merged topic list for the active **CI provi
 1. It reads the remote URL and maintained files (`README.md`, manifests, tool configs), then fetches the current description and topics.
 2. It merges topics by default (keeping relevant existing ones, adding grounded ones, and listing suggested removals) and enforces lowercase kebab-case limits.
 3. It asks for explicit approval before updating remote metadata, then re-fetches to verify the result.
+4. If the required CLI or token is missing or unauthenticated, it still drafts the proposal locally and prints ready-to-run command(s). If the update fails on permissions or auth, it reports the exact error and leaves the command for you to run.
 
 ## Next steps
 
