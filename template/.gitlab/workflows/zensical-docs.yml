@@ -21,13 +21,11 @@ docs-build:
       job: detect-arch
   rules:
     - changes:
-        - .config/mise/conf.d/zensical-docs.toml
         - .gitlab/workflows/zensical-docs.yml
         - docs/src/**/*
         - zensical.toml
       if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - changes:
-        - .config/mise/conf.d/zensical-docs.toml
         - .gitlab/workflows/zensical-docs.yml
         - docs/src/**/*
         - zensical.toml
@@ -45,7 +43,6 @@ pages:
     publish: site
   rules:
     - changes:
-        - .config/mise/conf.d/zensical-docs.toml
         - .gitlab/workflows/zensical-docs.yml
         - docs/src/**/*
         - zensical.toml

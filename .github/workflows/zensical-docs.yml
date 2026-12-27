@@ -43,10 +43,6 @@ on: # ryl disable-line rule:truthy
       - master
       - dev
     paths:
-      - .config/mise/conf.d/zensical-docs.toml
-      - .config/mise/config.toml
-      - .config/mise/locks/pypi-zensical/**
-      - .config/mise/mise.lock
       - .github/workflows/zensical-docs.yml
       - docs/src/**
       - zensical.toml
@@ -55,10 +51,6 @@ on: # ryl disable-line rule:truthy
       - main
       - master
     paths:
-      - .config/mise/conf.d/zensical-docs.toml
-      - .config/mise/config.toml
-      - .config/mise/locks/pypi-zensical/**
-      - .config/mise/mise.lock
       - .github/workflows/zensical-docs.yml
       - docs/src/**
       - zensical.toml

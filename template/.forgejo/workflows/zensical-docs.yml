@@ -34,7 +34,6 @@ on: # ryl disable-line rule:truthy
       - master
       - dev
     paths:
-      - .config/mise/conf.d/zensical-docs.toml
       - .forgejo/workflows/zensical-docs.yml
       - docs/src/**
       - zensical.toml
@@ -43,7 +42,6 @@ on: # ryl disable-line rule:truthy
       - main
       - master
     paths:
-      - .config/mise/conf.d/zensical-docs.toml
       - .forgejo/workflows/zensical-docs.yml
       - docs/src/**
       - zensical.toml

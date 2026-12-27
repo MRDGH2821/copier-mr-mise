@@ -21,7 +21,6 @@ docs-build:
       job: detect-arch
   rules:
     - changes:
-        - .config/mise/conf.d/starlight-docs.toml
         - .gitlab/workflows/starlight-docs.yml
         - astro.config.mjs
         - bun.lock
@@ -33,7 +32,6 @@ docs-build:
         - tsconfig.json
       if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - changes:
-        - .config/mise/conf.d/starlight-docs.toml
         - .gitlab/workflows/starlight-docs.yml
         - astro.config.mjs
         - bun.lock
@@ -58,7 +56,6 @@ pages:
     publish: dist
   rules:
     - changes:
-        - .config/mise/conf.d/starlight-docs.toml
         - .gitlab/workflows/starlight-docs.yml
         - astro.config.mjs
         - bun.lock
