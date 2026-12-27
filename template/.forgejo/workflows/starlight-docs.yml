@@ -35,7 +35,6 @@ on: # ryl disable-line rule:truthy
       - master
       - dev
     paths:
-      - .config/mise/conf.d/starlight-docs.toml
       - .forgejo/workflows/starlight-docs.yml
       - astro.config.mjs
       - bun.lock
@@ -50,7 +49,6 @@ on: # ryl disable-line rule:truthy
       - main
       - master
     paths:
-      - .config/mise/conf.d/starlight-docs.toml
       - .forgejo/workflows/starlight-docs.yml
       - astro.config.mjs
       - bun.lock

@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 
 import {
   asRecord,
+  isRecord,
   providers,
   renderCopierProject,
   stageTemplate
@@ -141,6 +142,56 @@ test("renders both docs engines across providers and keeps them mutually exclusi
             expect(workflow).toContain("git-pages/action");
             expect(workflow).toContain("source: dist/");
           }
+          const doc = asRecord(Bun.YAML.parse(workflow), `${ci}-starlight`);
+          const expectedStarlightPaths =
+            ci === "gitlab"
+              ? [
+                  ".gitlab/workflows/starlight-docs.yml",
+                  "astro.config.mjs",
+                  "bun.lock",
+                  "docs/assets/**/*",
+                  "docs/content/**/*",
+                  "docs/content.config.ts",
+                  "docs/public/**/*",
+                  "package.json",
+                  "tsconfig.json"
+                ]
+              : [
+                  `.${ci}/workflows/starlight-docs.yml`,
+                  "astro.config.mjs",
+                  "bun.lock",
+                  "docs/assets/**",
+                  "docs/content/**",
+                  "docs/content.config.ts",
+                  "docs/public/**",
+                  "package.json",
+                  "tsconfig.json"
+                ];
+          if (ci === "gitlab") {
+            const docsBuild = asRecord(doc["docs-build"], "docs-build");
+            const rules = Array.isArray(docsBuild.rules)
+              ? docsBuild.rules.filter(isRecord)
+              : [];
+            expect(rules.map((r) => r.changes)).toEqual([
+              expectedStarlightPaths,
+              expectedStarlightPaths
+            ]);
+            const pages = asRecord(doc.pages, "pages");
+            const pageRules = Array.isArray(pages.rules)
+              ? pages.rules.filter(isRecord)
+              : [];
+            expect(pageRules.map((r) => r.changes)).toEqual([
+              expectedStarlightPaths
+            ]);
+          } else {
+            const onBlock = asRecord(doc.on, `${ci}.on`);
+            expect(asRecord(onBlock.pull_request).paths).toEqual(
+              expectedStarlightPaths
+            );
+            expect(asRecord(onBlock.push).paths).toEqual(
+              expectedStarlightPaths
+            );
+          }
           expect(hasZensicalWorkflow).toBe(false);
           for (const flag of absentFlags) {
             expect(flag).toBe(false);
@@ -180,6 +231,43 @@ test("renders both docs engines across providers and keeps them mutually exclusi
           expect(hasZensicalIndex).toBe(true);
           expect(zensicalMise).toContain("zensical serve");
           expect(workflow).toContain("zensical build --clean --strict");
+          expect(workflow).not.toContain("mise.lock");
+          const zDoc = asRecord(Bun.YAML.parse(workflow), `${ci}-zensical`);
+          const expectedZensicalPaths =
+            ci === "gitlab"
+              ? [
+                  ".gitlab/workflows/zensical-docs.yml",
+                  "docs/src/**/*",
+                  "zensical.toml"
+                ]
+              : [
+                  `.${ci}/workflows/zensical-docs.yml`,
+                  "docs/src/**",
+                  "zensical.toml"
+                ];
+          if (ci === "gitlab") {
+            const docsBuild = asRecord(zDoc["docs-build"], "docs-build");
+            const rules = Array.isArray(docsBuild.rules)
+              ? docsBuild.rules.filter(isRecord)
+              : [];
+            expect(rules.map((r) => r.changes)).toEqual([
+              expectedZensicalPaths,
+              expectedZensicalPaths
+            ]);
+            const pages = asRecord(zDoc.pages, "pages");
+            const pageRules = Array.isArray(pages.rules)
+              ? pages.rules.filter(isRecord)
+              : [];
+            expect(pageRules.map((r) => r.changes)).toEqual([
+              expectedZensicalPaths
+            ]);
+          } else {
+            const onBlock = asRecord(zDoc.on, `${ci}.on`);
+            expect(asRecord(onBlock.pull_request).paths).toEqual(
+              expectedZensicalPaths
+            );
+            expect(asRecord(onBlock.push).paths).toEqual(expectedZensicalPaths);
+          }
           expect(hasStarlightWorkflow).toBe(false);
           for (const flag of absentFlags) {
             expect(flag).toBe(false);
@@ -258,6 +346,21 @@ test("omits all docs files when q001_use_docs is disabled", async () => {
     await rm(root, { recursive: true, force: true });
   }
 }, 120_000);
+
+test("repo-root zensical-docs workflow excludes .config and mise lockfile paths", async () => {
+  const workflowPathRel = ".github/workflows/zensical-docs.yml";
+  const workflow = await readFile(
+    resolve(import.meta.dir, "..", workflowPathRel),
+    "utf8"
+  );
+  expect(workflow).not.toContain(".config/");
+  expect(workflow).not.toContain("mise.lock");
+  const doc = asRecord(Bun.YAML.parse(workflow), workflowPathRel);
+  const onBlock = asRecord(doc.on, `${workflowPathRel}.on`);
+  const expectedPaths = [workflowPathRel, "docs/src/**", "zensical.toml"];
+  expect(asRecord(onBlock.pull_request).paths).toEqual(expectedPaths);
+  expect(asRecord(onBlock.push).paths).toEqual(expectedPaths);
+});
 
 test("template ships no lockfiles", async () => {
   const lockfiles: string[] = [];
