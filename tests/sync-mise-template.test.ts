@@ -106,14 +106,11 @@ test("syncs root pins and pins template-only tools and latest requests by defaul
 test("leaves unresolved latest requests while updating other pins and checking", async () => {
   const root = await mkdtemp(join(tmpdir(), "sync-mise-failure-"));
   try {
-    for (const dir of [
-      "src/scripts",
-      "template/.config/mise",
-      ".config/mise",
-      "bin"
-    ]) {
-      await mkdir(join(root, dir), { recursive: true });
-    }
+    await Promise.all(
+      ["src/scripts", "template/.config/mise", ".config/mise", "bin"].map(
+        (dir) => mkdir(join(root, dir), { recursive: true })
+      )
+    );
     const script = join(root, "src/scripts/sync-mise-template.ts");
     const template = join(root, "template/.config/mise/config.toml");
     await cp(

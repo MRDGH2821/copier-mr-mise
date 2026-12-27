@@ -18,23 +18,25 @@ test("Cargo Multiplatform Test is present with its display name only when CLI is
     const source = await stageTemplate(root);
     const workflowRel = ".github/workflows/cargo-tests.yml";
 
-    for (const buildCli of [false, true]) {
-      const project = join(root, `cli-${buildCli}`);
-      renderProject(source, project, [
-        "q005_use_rust=true",
-        `q007_build_cli=${buildCli}`,
-        "q010_use_ai=false"
-      ]);
+    await Promise.all(
+      [false, true].map(async (buildCli) => {
+        const project = join(root, `cli-${buildCli}`);
+        renderProject(source, project, [
+          "q005_use_rust=true",
+          `q007_build_cli=${buildCli}`,
+          "q010_use_ai=false"
+        ]);
 
-      const workflowPath = join(project, workflowRel);
-      expect(await Bun.file(workflowPath).exists()).toBe(buildCli);
+        const workflowPath = join(project, workflowRel);
+        expect(await Bun.file(workflowPath).exists()).toBe(buildCli);
 
-      if (buildCli) {
-        const workflow = await readFile(workflowPath, "utf8");
-        expect(workflow).toContain("name: Cargo Multiplatform Test");
-        expect(workflow).not.toContain("name: Cargo Tests");
-      }
-    }
+        if (buildCli) {
+          const workflow = await readFile(workflowPath, "utf8");
+          expect(workflow).toContain("name: Cargo Multiplatform Test");
+          expect(workflow).not.toContain("name: Cargo Tests");
+        }
+      })
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }

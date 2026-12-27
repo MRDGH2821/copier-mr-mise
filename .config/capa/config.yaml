@@ -104,6 +104,10 @@ skills:
     id: file-copier-mr-mise-feedback
     type: local
   - def:
+      path: plugins/copier-mr-mise/skills/update-repo-metadata
+    id: update-repo-metadata
+    type: local
+  - def:
       description: Guide for managing capabilities with capa CLI
       repo: infragate/capa@capabilities-manager
     id: capabilities-manager

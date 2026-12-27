@@ -98,6 +98,7 @@ The repository includes an agent plugin under `plugins/copier-mr-mise/` (`plugin
 - **`file-copier-mr-mise-feedback`** — Explicitly invoked (`/file-copier-mr-mise-feedback`, `disable-model-invocation: true`); drafts and files scrubbed feedback issues to `MRDGH2821/copier-mr-mise` via `gh`, or prints ready-to-paste drafts and suggested `gh issue create --body-file` commands when `gh` is unavailable or unauthenticated.
 - **`prepare-release`** — Prepares a release or pre-release branch, tag message, version bump, and PR.
 - **`tag-message`** — Drafts annotated SemVer tag messages from commits since the previous release tag.
+- **`update-repo-metadata`** — Explicitly invoked (`/update-repo-metadata`, `disable-model-invocation: true`); inspects maintained project files, proposes merged topics and a description, confirms before writing, and updates GitHub (`gh`), GitLab (`glab`), or Forgejo/Gitea (REST API) metadata.
 
 Its version in `plugins/copier-mr-mise/plugin.json` is kept in sync by `cog bump` via `bun run bump:plugin`. The `hk` template pin is updated by `bun run bump:hk-template`.
 

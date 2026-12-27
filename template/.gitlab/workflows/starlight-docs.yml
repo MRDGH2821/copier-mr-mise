@@ -31,7 +31,7 @@ docs-build:
         - docs/public/**/*
         - package.json
         - tsconfig.json
-      if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - changes:
         - .config/mise/conf.d/starlight-docs.toml
         - .gitlab/workflows/starlight-docs.yml
@@ -43,7 +43,7 @@ docs-build:
         - docs/public/**/*
         - package.json
         - tsconfig.json
-      if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+      if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
     - ./bin/mise install
     - ./bin/mise run prepare-ci
@@ -68,7 +68,7 @@ pages:
         - docs/public/**/*
         - package.json
         - tsconfig.json
-      if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+      if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
     - test -d dist
   stage: deploy

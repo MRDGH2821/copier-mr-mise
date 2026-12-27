@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 import {
+  asRecord,
   providers,
   renderCopierProject,
   stageTemplate
@@ -28,15 +29,22 @@ test("renders both docs engines across providers and keeps them mutually exclusi
   const root = await mkdtemp(join(tmpdir(), "copier-docs-"));
   try {
     const source = await stageTemplate(root);
-    const mise = Bun.TOML.parse(
-      await readFile(
-        resolve(import.meta.dir, "../.config/mise/config.toml"),
-        "utf8"
-      )
-    ) as { tools: { bun: string } };
-    const expectedBun = `^${mise.tools.bun}`;
-    for (const ci of providers) {
-      for (const engine of ["starlight", "zensical"] as const) {
+    const mise = asRecord(
+      Bun.TOML.parse(
+        await readFile(
+          resolve(import.meta.dir, "../.config/mise/config.toml"),
+          "utf8"
+        )
+      ),
+      "mise config"
+    );
+    const miseTools = asRecord(mise.tools, "mise.tools");
+    const expectedBun = `^${String(miseTools.bun)}`;
+    const cases = providers.flatMap((ci) =>
+      (["starlight", "zensical"] as const).map((engine) => ({ ci, engine }))
+    );
+    await Promise.all(
+      cases.map(async ({ ci, engine }) => {
         const project = join(root, `${ci}-${engine}`);
         renderCopierProject(source, project, [
           "q000_project_name=Docs Check",
@@ -45,51 +53,65 @@ test("renders both docs engines across providers and keeps them mutually exclusi
           `q002_docs_engine=${engine}`
         ]);
 
-        const pkg = JSON.parse(
-          await readFile(join(project, "package.json"), "utf8")
-        ) as Record<string, unknown>;
+        const [pkgText, hasBunLock, hasMiseLock] = await Promise.all([
+          readFile(join(project, "package.json"), "utf8"),
+          exists(join(project, "bun.lock")),
+          exists(join(project, "mise.lock"))
+        ]);
+        const pkg = asRecord(JSON.parse(pkgText), "package.json");
         expect(pkg.engines).toEqual({ bun: expectedBun });
-        expect(await exists(join(project, "bun.lock"))).toBe(false);
-        expect(await exists(join(project, "mise.lock"))).toBe(false);
+        expect(hasBunLock).toBe(false);
+        expect(hasMiseLock).toBe(false);
 
         if (engine === "starlight") {
-          const astro = await readFile(
-            join(project, "astro.config.mjs"),
-            "utf8"
-          );
+          const [
+            astro,
+            contentConfig,
+            indexMdx,
+            hasFavicon,
+            hasAssets,
+            hasTsconfig,
+            starlightMise,
+            docsTest,
+            workflow,
+            hasZensicalWorkflow,
+            ...absentFlags
+          ] = await Promise.all([
+            readFile(join(project, "astro.config.mjs"), "utf8"),
+            readFile(join(project, "docs/content.config.ts"), "utf8"),
+            readFile(join(project, "docs/content/docs/index.mdx"), "utf8"),
+            exists(join(project, "docs/public/favicon.svg")),
+            exists(join(project, "docs/assets")),
+            exists(join(project, "tsconfig.json")),
+            readFile(
+              join(project, ".config/mise/conf.d/starlight-docs.toml"),
+              "utf8"
+            ),
+            readFile(join(project, "tests/docs.test.ts"), "utf8"),
+            readFile(
+              join(project, workflowPath(ci, "starlight-docs.yml")),
+              "utf8"
+            ),
+            exists(join(project, workflowPath(ci, "zensical-docs.yml"))),
+            ...[
+              "zensical.toml",
+              "docs/src",
+              ".config/mise/conf.d/zensical-docs.toml"
+            ].map((absent) => exists(join(project, absent)))
+          ]);
           expect(astro).toContain('srcDir: "./docs"');
           expect(astro).toContain('publicDir: "./docs/public"');
           expect(astro).toContain('outDir: "./dist"');
           expect(astro).toContain('site: "https://__FILL_ME_IN__"');
           expect(astro).toContain('base: "/docs-check"');
           expect(astro).toContain("starlight({");
-          expect(
-            await readFile(join(project, "docs/content.config.ts"), "utf8")
-          ).toContain("docsLoader");
-          expect(
-            await readFile(join(project, "docs/content/docs/index.mdx"), "utf8")
-          ).toContain('title: "Docs Check"');
-          expect(await exists(join(project, "docs/public/favicon.svg"))).toBe(
-            true
-          );
-          expect(await exists(join(project, "docs/assets"))).toBe(true);
-          expect(await exists(join(project, "tsconfig.json"))).toBe(true);
-          expect(
-            await readFile(
-              join(project, ".config/mise/conf.d/starlight-docs.toml"),
-              "utf8"
-            )
-          ).toContain('docs = "bun run docs:dev"');
-          expect(
-            await readFile(
-              join(project, ".config/mise/conf.d/starlight-docs.toml"),
-              "utf8"
-            )
-          ).toContain('_.path = ["node_modules/.bin"]');
-          const docsTest = await readFile(
-            join(project, "tests/docs.test.ts"),
-            "utf8"
-          );
+          expect(contentConfig).toContain("docsLoader");
+          expect(indexMdx).toContain('title: "Docs Check"');
+          expect(hasFavicon).toBe(true);
+          expect(hasAssets).toBe(true);
+          expect(hasTsconfig).toBe(true);
+          expect(starlightMise).toContain('docs = "bun run docs:dev"');
+          expect(starlightMise).toContain('_.path = ["node_modules/.bin"]');
           expect(docsTest).toContain('const BASE_PATH = "/docs-check/";');
           expect(docsTest).toContain("Starlight docs");
           expect(pkg.type).toBe("module");
@@ -109,10 +131,6 @@ test("renders both docs engines across providers and keeps them mutually exclusi
             "css-what": "^8.1.0",
             domutils: "^4.1.2"
           });
-          const workflow = await readFile(
-            join(project, workflowPath(ci, "starlight-docs.yml")),
-            "utf8"
-          );
           if (ci === "github") {
             expect(workflow).toContain("withastro/action");
             expect(workflow).toContain("build-cmd: bun run docs:build");
@@ -123,52 +141,56 @@ test("renders both docs engines across providers and keeps them mutually exclusi
             expect(workflow).toContain("git-pages/action");
             expect(workflow).toContain("source: dist/");
           }
-          expect(
-            await exists(join(project, workflowPath(ci, "zensical-docs.yml")))
-          ).toBe(false);
-          for (const absent of [
-            "zensical.toml",
-            "docs/src",
-            ".config/mise/conf.d/zensical-docs.toml"
-          ]) {
-            expect(await exists(join(project, absent))).toBe(false);
+          expect(hasZensicalWorkflow).toBe(false);
+          for (const flag of absentFlags) {
+            expect(flag).toBe(false);
           }
         } else {
-          expect(await exists(join(project, "zensical.toml"))).toBe(true);
-          expect(await exists(join(project, "docs/src/index.md"))).toBe(true);
-          expect(
-            await readFile(
+          const [
+            hasZensicalToml,
+            hasZensicalIndex,
+            zensicalMise,
+            workflow,
+            hasStarlightWorkflow,
+            ...absentFlags
+          ] = await Promise.all([
+            exists(join(project, "zensical.toml")),
+            exists(join(project, "docs/src/index.md")),
+            readFile(
               join(project, ".config/mise/conf.d/zensical-docs.toml"),
               "utf8"
-            )
-          ).toContain("zensical serve");
-          const workflow = await readFile(
-            join(project, workflowPath(ci, "zensical-docs.yml")),
-            "utf8"
-          );
+            ),
+            readFile(
+              join(project, workflowPath(ci, "zensical-docs.yml")),
+              "utf8"
+            ),
+            exists(join(project, workflowPath(ci, "starlight-docs.yml"))),
+            ...[
+              "astro.config.mjs",
+              "tsconfig.json",
+              "docs/content.config.ts",
+              "docs/content/docs",
+              "docs/assets",
+              "docs/public",
+              "tests/docs.test.ts",
+              ".config/mise/conf.d/starlight-docs.toml"
+            ].map((absent) => exists(join(project, absent)))
+          ]);
+          expect(hasZensicalToml).toBe(true);
+          expect(hasZensicalIndex).toBe(true);
+          expect(zensicalMise).toContain("zensical serve");
           expect(workflow).toContain("zensical build --clean --strict");
-          expect(
-            await exists(join(project, workflowPath(ci, "starlight-docs.yml")))
-          ).toBe(false);
-          for (const absent of [
-            "astro.config.mjs",
-            "tsconfig.json",
-            "docs/content.config.ts",
-            "docs/content/docs",
-            "docs/assets",
-            "docs/public",
-            "tests/docs.test.ts",
-            ".config/mise/conf.d/starlight-docs.toml"
-          ]) {
-            expect(await exists(join(project, absent))).toBe(false);
+          expect(hasStarlightWorkflow).toBe(false);
+          for (const flag of absentFlags) {
+            expect(flag).toBe(false);
           }
           expect(pkg.type).toBeUndefined();
           expect(pkg.scripts).toBeUndefined();
           expect(pkg.dependencies).toBeUndefined();
           expect(pkg.overrides).toBeUndefined();
         }
-      }
-    }
+      })
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -205,26 +227,30 @@ test("omits all docs files when q001_use_docs is disabled", async () => {
       "q001_use_docs=false",
       "q002_docs_engine=starlight"
     ]);
-    for (const absent of [
-      "astro.config.mjs",
-      "tsconfig.json",
-      "zensical.toml",
-      "docs/src",
-      "docs/content.config.ts",
-      "docs/content/docs",
-      "docs/assets",
-      "docs/public",
-      "tests/docs.test.ts",
-      ".config/mise/conf.d/starlight-docs.toml",
-      ".config/mise/conf.d/zensical-docs.toml",
-      ".github/workflows/starlight-docs.yml",
-      ".github/workflows/zensical-docs.yml"
-    ]) {
-      expect(await exists(join(project, absent))).toBe(false);
+    const absentFlags = await Promise.all(
+      [
+        "astro.config.mjs",
+        "tsconfig.json",
+        "zensical.toml",
+        "docs/src",
+        "docs/content.config.ts",
+        "docs/content/docs",
+        "docs/assets",
+        "docs/public",
+        "tests/docs.test.ts",
+        ".config/mise/conf.d/starlight-docs.toml",
+        ".config/mise/conf.d/zensical-docs.toml",
+        ".github/workflows/starlight-docs.yml",
+        ".github/workflows/zensical-docs.yml"
+      ].map((absent) => exists(join(project, absent)))
+    );
+    for (const flag of absentFlags) {
+      expect(flag).toBe(false);
     }
-    const pkg = JSON.parse(
-      await readFile(join(project, "package.json"), "utf8")
-    ) as Record<string, unknown>;
+    const pkg = asRecord(
+      JSON.parse(await readFile(join(project, "package.json"), "utf8")),
+      "package.json"
+    );
     expect(pkg.type).toBeUndefined();
     expect(pkg.scripts).toBeUndefined();
     expect(pkg.dependencies).toBeUndefined();
@@ -236,19 +262,22 @@ test("omits all docs files when q001_use_docs is disabled", async () => {
 test("template ships no lockfiles", async () => {
   const lockfiles: string[] = [];
 
-  async function walk(dir: string) {
-    for (const entry of await readdir(dir, { withFileTypes: true })) {
-      const path = join(dir, entry.name);
-      if (entry.isDirectory()) {
-        await walk(path);
-      } else if (
-        entry.name === "bun.lock" ||
-        entry.name === "mise.lock" ||
-        entry.name.endsWith(".lock")
-      ) {
-        lockfiles.push(path);
-      }
-    }
+  async function walk(dir: string): Promise<void> {
+    const entries = await readdir(dir, { withFileTypes: true });
+    await Promise.all(
+      entries.map(async (entry) => {
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) {
+          await walk(path);
+        } else if (
+          entry.name === "bun.lock" ||
+          entry.name === "mise.lock" ||
+          entry.name.endsWith(".lock")
+        ) {
+          lockfiles.push(path);
+        }
+      })
+    );
   }
 
   await walk(resolve(import.meta.dir, "../template"));

@@ -3,7 +3,12 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { renderCopierProject, stageTemplate } from "./copier-helpers";
+import {
+  asRecord,
+  isRecord,
+  renderCopierProject,
+  stageTemplate
+} from "./copier-helpers";
 
 function renderCliProject(source: string, project: string, data: string[]) {
   renderCopierProject(source, project, [
@@ -19,17 +24,16 @@ async function readRustTools(project: string) {
     join(project, ".config/mise/conf.d/rust.toml"),
     "utf8"
   );
-  return Bun.TOML.parse(contents) as { tools: Record<string, unknown> };
+  return { tools: asRecord(asRecord(Bun.TOML.parse(contents)).tools) };
 }
 
 function expectAnodizerCrate(anodizer: string) {
-  const parsed = Bun.YAML.parse(anodizer) as {
-    crates?: { name: string; path: string }[];
-    defaults?: { crates?: { tag_template?: string } };
-    partial?: { by?: string };
-  };
+  const parsed = asRecord(Bun.YAML.parse(anodizer), ".anodizer.yaml");
+  const defaults = isRecord(parsed.defaults) ? parsed.defaults : undefined;
+  const defaultCrates =
+    defaults && isRecord(defaults.crates) ? defaults.crates : undefined;
   expect(parsed.crates).toEqual([{ name: expectedSlug, path: "." }]);
-  expect(parsed.defaults?.crates?.tag_template).toBe("v{{ Version }}");
+  expect(defaultCrates?.tag_template).toBe("v{{ Version }}");
   expect(parsed.partial).toEqual({ by: "os" });
 }
 
@@ -79,12 +83,30 @@ const expectedOsMatrix = [
   }
 ];
 
+function parseWorkflow(raw: string): WorkflowDoc {
+  const parsed = asRecord(Bun.YAML.parse(raw), "workflow");
+  const jobs = isRecord(parsed.jobs)
+    ? Object.fromEntries(
+        Object.entries(parsed.jobs).map(([key, job]) => [
+          key,
+          isRecord(job) ? job : {}
+        ])
+      )
+    : undefined;
+  return {
+    concurrency: isRecord(parsed.concurrency) ? parsed.concurrency : undefined,
+    jobs,
+    name: typeof parsed.name === "string" ? parsed.name : undefined,
+    on: isRecord(parsed.on) ? parsed.on : undefined
+  };
+}
+
 function expectSplitWorkflow(
   raw: string,
   tagRefExpr: string,
   { expectPackslip }: { expectPackslip: boolean }
 ) {
-  const doc = Bun.YAML.parse(raw) as WorkflowDoc;
+  const doc = parseWorkflow(raw);
   expect(doc.name).toBe("Rust CLI Release");
   expect(doc.on?.push?.branches).toEqual(["main", "master", "dev"]);
   expect(doc.on?.push?.tags).toEqual(["v*"]);
@@ -105,12 +127,11 @@ function expectSplitWorkflow(
   const buildSteps = build?.steps ?? [];
   const releaseBuildStep = buildSteps.find(
     (step) =>
-      String(step.with?.args ?? "") ===
-      "release --split --targets ${{ matrix.targets }}"
+      step.with?.args === "release --split --targets ${{ matrix.targets }}"
   );
   const snapshotBuildStep = buildSteps.find(
     (step) =>
-      String(step.with?.args ?? "") ===
+      step.with?.args ===
       "release --split --snapshot --targets ${{ matrix.targets }}"
   );
   expect(releaseBuildStep?.if).toBe(
@@ -126,7 +147,7 @@ function expectSplitWorkflow(
   );
   expect(snapshotBuildStep?.env).toBeUndefined();
   const uploadShard = buildSteps.find((step) =>
-    String(step.uses ?? "").includes("actions/upload-artifact@")
+    (step.uses ?? "").includes("actions/upload-artifact@")
   );
   expect(uploadShard?.if).toBe(
     `\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`
@@ -138,7 +159,7 @@ function expectSplitWorkflow(
   expect(release?.needs).toBe("build");
   const releaseSteps = release?.steps ?? [];
   const downloadSteps = releaseSteps.filter((step) =>
-    String(step.uses ?? "").includes("actions/download-artifact@")
+    (step.uses ?? "").includes("actions/download-artifact@")
   );
   expect(downloadSteps.length).toBeGreaterThan(0);
   if (expectPackslip) {
@@ -156,13 +177,13 @@ function expectSplitWorkflow(
     }
   }
   const mergeStep = releaseSteps.find((step) =>
-    String(step.uses ?? "").includes("anodizer-action@")
+    (step.uses ?? "").includes("anodizer-action@")
   );
   expect(mergeStep?.with?.args).toBe("release --merge");
 
   if (expectPackslip) {
     const uploadCombined = releaseSteps.find((step) =>
-      String(step.uses ?? "").includes("actions/upload-artifact@")
+      (step.uses ?? "").includes("actions/upload-artifact@")
     );
     expect(uploadCombined?.with?.name).toBe("anodizer-dist");
     expect(uploadCombined?.with?.path).toBe("dist/");
@@ -214,19 +235,32 @@ test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", asyn
       "q007_build_cli=true"
     ]);
 
-    const answers = Bun.YAML.parse(
-      await readFile(join(project, ".copier-answers.yml"), "utf8")
-    ) as Record<string, unknown>;
+    const answers = asRecord(
+      Bun.YAML.parse(
+        await readFile(join(project, ".copier-answers.yml"), "utf8")
+      ),
+      ".copier-answers.yml"
+    );
     expect(answers.q000_project_slug).toBe(expectedSlug);
 
     const cargo = await readFile(join(project, "Cargo.toml"), "utf8");
     expect(cargo).toContain(`name = "${expectedSlug}"`);
 
-    for (const relativePath of cliArtifacts) {
-      expect(await Bun.file(join(project, relativePath)).exists()).toBe(true);
+    const presentFlags = await Promise.all(
+      cliArtifacts.map((relativePath) =>
+        Bun.file(join(project, relativePath)).exists()
+      )
+    );
+    for (const flag of presentFlags) {
+      expect(flag).toBe(true);
     }
-    for (const relativePath of removedCargoDistArtifacts) {
-      expect(await Bun.file(join(project, relativePath)).exists()).toBe(false);
+    const removedFlags = await Promise.all(
+      removedCargoDistArtifacts.map((relativePath) =>
+        Bun.file(join(project, relativePath)).exists()
+      )
+    );
+    for (const flag of removedFlags) {
+      expect(flag).toBe(false);
     }
 
     const anodizer = await readFile(join(project, ".anodizer.yaml"), "utf8");
@@ -294,11 +328,21 @@ test("CLI off omits anodizer release stack even with Rust on", async () => {
     ]);
 
     expect(await Bun.file(join(project, "Cargo.toml")).exists()).toBe(true);
-    for (const relativePath of cliArtifacts) {
-      expect(await Bun.file(join(project, relativePath)).exists()).toBe(false);
+    const cliFlags = await Promise.all(
+      cliArtifacts.map((relativePath) =>
+        Bun.file(join(project, relativePath)).exists()
+      )
+    );
+    for (const flag of cliFlags) {
+      expect(flag).toBe(false);
     }
-    for (const relativePath of removedCargoDistArtifacts) {
-      expect(await Bun.file(join(project, relativePath)).exists()).toBe(false);
+    const oldFlags = await Promise.all(
+      removedCargoDistArtifacts.map((relativePath) =>
+        Bun.file(join(project, relativePath)).exists()
+      )
+    );
+    for (const flag of oldFlags) {
+      expect(flag).toBe(false);
     }
 
     const rustTools = await readRustTools(project);
@@ -460,12 +504,16 @@ test("CLI on with AI ships capa rust-cli-release rule", async () => {
     expect(rule).toContain("`v*` tag");
     expect(rule).toContain("GitLab");
 
-    const config = Bun.YAML.parse(
-      await readFile(join(project, ".config/capa/config.yaml"), "utf8")
-    ) as { rules: { id: string; path?: string }[] };
-    const rustCliRule = config.rules.find(
-      (entry) => entry.id === "rust-cli-release"
+    const config = asRecord(
+      Bun.YAML.parse(
+        await readFile(join(project, ".config/capa/config.yaml"), "utf8")
+      ),
+      "capa config"
     );
+    const rules = Array.isArray(config.rules)
+      ? config.rules.filter(isRecord)
+      : [];
+    const rustCliRule = rules.find((entry) => entry.id === "rust-cli-release");
     expect(rustCliRule?.path).toBe("./rules/rust-cli-release.md");
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -489,12 +537,16 @@ test("CLI off with AI omits capa rust-cli-release rule", async () => {
       ).exists()
     ).toBe(false);
 
-    const config = Bun.YAML.parse(
-      await readFile(join(project, ".config/capa/config.yaml"), "utf8")
-    ) as { rules: { id: string }[] };
-    expect(config.rules.some((entry) => entry.id === "rust-cli-release")).toBe(
-      false
+    const config = asRecord(
+      Bun.YAML.parse(
+        await readFile(join(project, ".config/capa/config.yaml"), "utf8")
+      ),
+      "capa config"
     );
+    const rules = Array.isArray(config.rules)
+      ? config.rules.filter(isRecord)
+      : [];
+    expect(rules.some((entry) => entry.id === "rust-cli-release")).toBe(false);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

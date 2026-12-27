@@ -6,9 +6,11 @@ import { join, resolve } from "node:path";
 test("syncs both package engines from the mise Bun pin", async () => {
   const root = await mkdtemp(join(tmpdir(), "sync-bun-"));
   try {
-    for (const dir of ["src/scripts", ".config/mise", "template"]) {
-      await mkdir(join(root, dir), { recursive: true });
-    }
+    await Promise.all(
+      ["src/scripts", ".config/mise", "template"].map((dir) =>
+        mkdir(join(root, dir), { recursive: true })
+      )
+    );
     const script = join(root, "src/scripts/sync-bun-version.ts");
     await cp(
       resolve(import.meta.dir, "../src/scripts/sync-bun-version.ts"),

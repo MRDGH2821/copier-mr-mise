@@ -52,7 +52,7 @@ class meta extends Annotation {
 
 const builtins = readdirSync(resolve(pkgDir, "builtins"))
   .filter((file) => !file.startsWith(".") && file.endsWith(".pkl"))
-  .sort()
+  .toSorted()
   .map((file) => ({ file, name: file.slice(0, -4).replaceAll("-", "_") }));
 
 // Each literal import loads just one builtin when that step is used.
@@ -98,19 +98,25 @@ const result = Bun.spawnSync(
 );
 if (result.exitCode !== 0) process.exit(result.exitCode || 1);
 
-const { all: steps } = JSON.parse(result.stdout.toString()) as {
-  all: Record<string, Record<string, { effect?: string } | null>>;
-};
-const missing = Object.entries(steps).flatMap(([name, step]) =>
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+const parsed: unknown = JSON.parse(result.stdout.toString());
+if (!isRecord(parsed) || !isRecord(parsed.all)) {
+  throw new Error("Expected pkl eval JSON to contain an object 'all' field.");
+}
+const missing = Object.entries(parsed.all).flatMap(([name, step]) =>
   commandFields.flatMap((field) => {
+    if (!isRecord(step)) return [];
     const command = step[field];
-    return command != null && !validEffects.has(command.effect ?? "")
-      ? [`${name}.${field}`]
-      : [];
+    if (!isRecord(command)) return [];
+    const effect = typeof command.effect === "string" ? command.effect : "";
+    return !validEffects.has(effect) ? [`${name}.${field}`] : [];
   })
 );
 if (missing.length) {
   throw new Error(
-    `builtin commands missing effects:\n  ${missing.sort().join("\n  ")}`
+    `builtin commands missing effects:\n  ${missing.toSorted().join("\n  ")}`
   );
 }
