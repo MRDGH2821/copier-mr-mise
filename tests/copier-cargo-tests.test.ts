@@ -3,7 +3,19 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { renderCopierProject, stageTemplate } from "./copier-helpers";
+import { asRecord, renderCopierProject, stageTemplate } from "./copier-helpers";
+
+const expectedRustTestPaths = [
+  ".cargo/**",
+  ".github/workflows/cargo-tests.yml",
+  "Cargo.lock",
+  "Cargo.toml",
+  "benches/**",
+  "build.rs",
+  "examples/**",
+  "src/**",
+  "tests/**"
+];
 
 function renderProject(source: string, project: string, data: string[]) {
   renderCopierProject(source, project, [
@@ -12,7 +24,7 @@ function renderProject(source: string, project: string, data: string[]) {
   ]);
 }
 
-test("Cargo Multiplatform Test is present with its display name only when CLI is on", async () => {
+test("Cargo Multiplatform Test is present with its display name and restrictive filters only when CLI is on", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-cargo-tests-"));
   try {
     const source = await stageTemplate(root);
@@ -34,6 +46,19 @@ test("Cargo Multiplatform Test is present with its display name only when CLI is
           const workflow = await readFile(workflowPath, "utf8");
           expect(workflow).toContain("name: Cargo Multiplatform Test");
           expect(workflow).not.toContain("name: Cargo Tests");
+          expect(workflow).not.toContain(".config/mise/conf.d/rust.toml");
+
+          const doc = asRecord(Bun.YAML.parse(workflow), workflowRel);
+          const onBlock = asRecord(doc.on, `${workflowRel}.on`);
+          const pr = asRecord(
+            onBlock.pull_request,
+            `${workflowRel}.on.pull_request`
+          );
+          const push = asRecord(onBlock.push, `${workflowRel}.on.push`);
+          expect(pr.branches).toEqual(["main", "master", "dev"]);
+          expect(pr.paths).toEqual(expectedRustTestPaths);
+          expect(push.branches).toEqual(["main", "master", "dev"]);
+          expect(push.paths).toEqual(expectedRustTestPaths);
         }
       })
     );
