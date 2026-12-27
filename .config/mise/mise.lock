@@ -135,69 +135,6 @@ url = "https://github.com/owenlamont/ryl/releases/download/v0.31.0/ryl-x86_64-pc
 url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/934833987"
 provenance = "github-attestations"
 
-[[tools."aqua:robgonnella/releasaurus"]]
-version = "1.4.2"
-backend = "aqua:robgonnella/releasaurus"
-specifiers = ["1.4.2"]
-unsupported_platforms = [
-    "macos-x64",
-    "macos-x64-baseline",
-]
-
-[tools."aqua:robgonnella/releasaurus"."platforms.linux-arm64"]
-checksum = "sha256:22c45a39106726768f6b02e2a9080ed12e7d9baee36d268cadee57096a79c294"
-checksum_source = "mise-versions"
-url = "https://github.com/robgonnella/releasaurus/releases/download/v1.4.2/releasaurus-v1.4.2-aarch64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/robgonnella/releasaurus/releases/assets/884922808"
-
-[tools."aqua:robgonnella/releasaurus"."platforms.linux-arm64-musl"]
-checksum = "sha256:22c45a39106726768f6b02e2a9080ed12e7d9baee36d268cadee57096a79c294"
-checksum_source = "mise-versions"
-url = "https://github.com/robgonnella/releasaurus/releases/download/v1.4.2/releasaurus-v1.4.2-aarch64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/robgonnella/releasaurus/releases/assets/884922808"
-
-[tools."aqua:robgonnella/releasaurus"."platforms.linux-x64"]
-checksum = "sha256:fd3ab059dfb7bf64823d5a97a0e33fa5b853a995328adf8f8aa88ecb508e44ce"
-checksum_source = "mise-versions"
-url = "https://github.com/robgonnella/releasaurus/releases/download/v1.4.2/releasaurus-v1.4.2-x86_64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/robgonnella/releasaurus/releases/assets/884922639"
-
-[tools."aqua:robgonnella/releasaurus"."platforms.linux-x64-baseline"]
-checksum = "sha256:fd3ab059dfb7bf64823d5a97a0e33fa5b853a995328adf8f8aa88ecb508e44ce"
-checksum_source = "mise-versions"
-url = "https://github.com/robgonnella/releasaurus/releases/download/v1.4.2/releasaurus-v1.4.2-x86_64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/robgonnella/releasaurus/releases/assets/884922639"
-
-[tools."aqua:robgonnella/releasaurus"."platforms.linux-x64-musl"]
-checksum = "sha256:fd3ab059dfb7bf64823d5a97a0e33fa5b853a995328adf8f8aa88ecb508e44ce"
-checksum_source = "mise-versions"
-url = "https://github.com/robgonnella/releasaurus/releases/download/v1.4.2/releasaurus-v1.4.2-x86_64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/robgonnella/releasaurus/releases/assets/884922639"
-
-[tools."aqua:robgonnella/releasaurus"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:fd3ab059dfb7bf64823d5a97a0e33fa5b853a995328adf8f8aa88ecb508e44ce"
-checksum_source = "mise-versions"
-url = "https://github.com/robgonnella/releasaurus/releases/download/v1.4.2/releasaurus-v1.4.2-x86_64-unknown-linux-musl.tgz"
-url_api = "https://api.github.com/repos/robgonnella/releasaurus/releases/assets/884922639"
-
-[tools."aqua:robgonnella/releasaurus"."platforms.macos-arm64"]
-checksum = "sha256:ec032a408fa8078cc8b5275554ec491cdb7e0ce9a268a6345ae373d14f3876c7"
-checksum_source = "mise-versions"
-url = "https://github.com/robgonnella/releasaurus/releases/download/v1.4.2/releasaurus-v1.4.2-aarch64-apple-darwin.tgz"
-url_api = "https://api.github.com/repos/robgonnella/releasaurus/releases/assets/884922897"
-
-[tools."aqua:robgonnella/releasaurus"."platforms.windows-x64"]
-checksum = "sha256:f44e764e3c6e84a933853ff4a31821df3a34ad58174459ec3d7d5b7a90b6d1db"
-checksum_source = "mise-versions"
-url = "https://github.com/robgonnella/releasaurus/releases/download/v1.4.2/releasaurus-v1.4.2-x86_64-pc-windows-msvc.tgz"
-url_api = "https://api.github.com/repos/robgonnella/releasaurus/releases/assets/884922745"
-
-[tools."aqua:robgonnella/releasaurus"."platforms.windows-x64-baseline"]
-checksum = "sha256:f44e764e3c6e84a933853ff4a31821df3a34ad58174459ec3d7d5b7a90b6d1db"
-checksum_source = "mise-versions"
-url = "https://github.com/robgonnella/releasaurus/releases/download/v1.4.2/releasaurus-v1.4.2-x86_64-pc-windows-msvc.tgz"
-url_api = "https://api.github.com/repos/robgonnella/releasaurus/releases/assets/884922745"
-
 [[tools.betterleaks]]
 version = "2.0.3"
 backend = "aqua:betterleaks/betterleaks"
