@@ -41,8 +41,12 @@ Copier boolean that includes or excludes the optional CLI release stack for a ge
 _Avoid_: enable_cli, with_cli, build_cli
 
 **Rust CLI Release**:
-The CI workflow that runs split Rust CLI build checks on `main`, `master`, or `dev` pushes and pull requests, and merges, publishes, and signs release assets when a `v*` version tag is pushed.
+The CI workflow that merges, publishes, and signs release assets when a `v*` version tag is pushed. On GitHub and Forgejo it calls the shared reusable `rust-cli-build.yml` workflow with `snapshot: false`; on GitLab it remains single-job.
 _Avoid_: release.yml, cargo-dist release, packslip workflow (as a separate release job)
+
+**Rust CLI Snapshot**:
+The CI workflow on GitHub and Forgejo that runs split native-OS Rust CLI snapshot builds on `main`, `master`, or `dev` pushes and pull requests when Rust build paths change. Calls the shared reusable `rust-cli-build.yml` workflow with `snapshot: true`.
+_Avoid_: PR release workflow, rust-cli-check
 
 **Cargo Multiplatform Test**:
 The CI workflow that runs Cargo tests across platforms for a CLI-enabled Rust project.

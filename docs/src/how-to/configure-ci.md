@@ -24,7 +24,7 @@ To change `q001_use_docs` or `q002_docs_engine` on a project you already copied,
         - `.github/workflows/mega-linter.yml`
         - `.github/workflows/copier-template-update.yml`
         - `.github/workflows/starlight-docs.yml` or `.github/workflows/zensical-docs.yml` (per `q002_docs_engine`) only when `q001_use_docs` is true
-        - `.github/workflows/cargo-tests.yml` and `.github/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
+        - `.github/workflows/cargo-tests.yml`, `.github/workflows/rust-cli-build.yml`, `.github/workflows/rust-cli-release.yml`, and `.github/workflows/rust-cli-snapshot.yml` only when `q007_build_cli` and `q005_use_rust` are true
 
 === "GitLab (`gitlab`)"
 
@@ -48,7 +48,7 @@ To change `q001_use_docs` or `q002_docs_engine` on a project you already copied,
         - `.forgejo/workflows/mega-linter.yml`
         - `.forgejo/workflows/copier-template-update.yml`
         - `.forgejo/workflows/starlight-docs.yml` or `.forgejo/workflows/zensical-docs.yml` (per `q002_docs_engine`) only when `q001_use_docs` is true
-        - `.forgejo/workflows/rust-cli-release.yml` only when `q007_build_cli` and `q005_use_rust` are true
+        - `.forgejo/workflows/rust-cli-build.yml`, `.forgejo/workflows/rust-cli-release.yml`, and `.forgejo/workflows/rust-cli-snapshot.yml` only when `q007_build_cli` and `q005_use_rust` are true
     - Runs `mise generate install-script --localize --write` on copy and update.
 
 ## Scaffolded Workflows
@@ -80,15 +80,19 @@ To change `q001_use_docs` or `q002_docs_engine` on a project you already copied,
     - Jobs `preview` (`Preview Copier update`) and `issue` (`Open or refresh update issue`).
     - Setup is in [Check for Copier Template Updates](#check-for-copier-template-updates).
 
-    **Rust CLI Release** (`.github/workflows/rust-cli-release.yml`)
+    **Rust CLI Release** (`.github/workflows/rust-cli-release.yml`), **Rust CLI Snapshot** (`.github/workflows/rust-cli-snapshot.yml`), and **`rust-cli-build.yml`**
 
-    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Rust CLI Release`; triggers on `push` to `main`, `master`, `dev`, and `v*` tags, plus `pull_request`.
-    - Job `build` (`Build (<os>)`) fans out across `ubuntu-latest`, `macos-latest`, and `windows-latest` using `partial: { by: os }`, running `anodizer release --split --targets <os-triples>` on `v*` tags (uploading `anodizer-dist-<os>`) and adding `--snapshot` on non-tag events.
-    - Jobs `release` (`Release`, `anodizer release --merge`), `packslip` (`Sign packslip`), and `publish-packslip` (`Upload packslip`) run only on `v*` tag pushes. Tag releases keep `cancel-in-progress: false` in their own concurrency group.
+    - All three are present only when `q007_build_cli` and `q005_use_rust` are true.
+    - **`rust-cli-build.yml`** (`on: workflow_call`) owns the 3-OS native build matrix (`ubuntu-latest`, `macos-latest`, `windows-latest`) using `partial: { by: os }` and accepts a boolean `snapshot` input (default `false`) plus optional secret `token`.
+      When `snapshot` is `false`, it passes `GITHUB_TOKEN`, runs `anodizer release --split --targets <os-triples>`, and uploads `anodizer-dist-<os>`; when `snapshot` is `true`, it runs `--snapshot` without a token or artifact upload.
+    - **Rust CLI Release** triggers exclusively on `push.tags: [v*]` with no path filter (`cancel-in-progress: false`), calls `./.github/workflows/rust-cli-build.yml` with `snapshot: false`, and runs `release` (`anodizer release --merge`), `packslip` (`Sign packslip`), and `publish-packslip` (`Upload packslip`).
+    - **Rust CLI Snapshot** triggers on `pull_request` and `push` to `main`, `master`, or `dev` only when one of `.anodizer.yaml`, `.cargo/**`, `.config/mise/conf.d/rust.toml`, `.github/workflows/rust-cli-build.yml`, `.github/workflows/rust-cli-snapshot.yml`, `Cargo.lock`, `Cargo.toml`, `benches/**`, `build.rs`, `examples/**`, or `src/**` changes,
+      and calls `./.github/workflows/rust-cli-build.yml` with `snapshot: true`.
 
     **Cargo Multiplatform Test** (`.github/workflows/cargo-tests.yml`)
 
-    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Cargo Multiplatform Test`; runs on pull requests to `main`, `master`, or `dev` and on every push.
+    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Cargo Multiplatform Test`; runs on `pull_request` and `push` to `main`, `master`, or `dev` only when one of `.cargo/**`, `.github/workflows/cargo-tests.yml`, `Cargo.lock`, `Cargo.toml`, `benches/**`, `build.rs`, `examples/**`, `src/**`, or `tests/**` changes
+      (`.config/mise/conf.d/rust.toml` is omitted because it uses the runner's preinstalled stable Rust).
     - Job `cargo-test` (`Test (<os>)`) runs `cargo test --locked` on macOS, Ubuntu, and Windows.
 
 === "GitLab (`gitlab`)"
@@ -155,11 +159,13 @@ To change `q001_use_docs` or `q002_docs_engine` on a project you already copied,
     - Jobs `preview` (`Preview Copier update`) and `issue` (`Open or refresh update issue`).
     - Setup is in [Check for Copier Template Updates](#check-for-copier-template-updates).
 
-    **Rust CLI Release** (`.forgejo/workflows/rust-cli-release.yml`)
+    **Rust CLI Release** (`.forgejo/workflows/rust-cli-release.yml`), **Rust CLI Snapshot** (`.forgejo/workflows/rust-cli-snapshot.yml`), and **`rust-cli-build.yml`**
 
-    - Present only when `q007_build_cli` and `q005_use_rust` are true. Workflow name `Rust CLI Release`; triggers on `push` to `main`, `master`, `dev`, and `v*` tags, plus `pull_request`.
-    - Job `build` (`Build (<os>)`) uses the same native OS matrix (`ubuntu-latest`, `macos-latest`, `windows-latest`) and `--split` / `--split --snapshot` flags as GitHub; your Forgejo instance must provide runners matching the `macos-latest` and `windows-latest` labels.
-    - Job `release` (`Release`) downloads all three shards, runs `anodizer release --merge` with `GITEA_TOKEN: forge.token`, and runs only on `v*` tag pushes (no `packslip` job).
+    - All three are present only when `q007_build_cli` and `q005_use_rust` are true. Local reusable workflows (`./.forgejo/workflows/rust-cli-build.yml`) require **Forgejo v15.0+**.
+    - **`rust-cli-build.yml`** (`on: workflow_call`) uses the same native OS matrix (`ubuntu-latest`, `macos-latest`, `windows-latest`) and `--split` / `--split --snapshot` flags as GitHub; your Forgejo instance must provide runners matching the `macos-latest` and `windows-latest` labels.
+    - **Rust CLI Release** triggers exclusively on `push.tags: [v*]` with no path filter, calls `./.forgejo/workflows/rust-cli-build.yml` with `snapshot: false` and `token: forge.token`, and runs job `release` (`Release`, `anodizer release --merge`, no `packslip` job).
+    - **Rust CLI Snapshot** triggers on `pull_request` and `push` to `main`, `master`, or `dev` only when one of `.anodizer.yaml`, `.cargo/**`, `.config/mise/conf.d/rust.toml`, `.forgejo/workflows/rust-cli-build.yml`, `.forgejo/workflows/rust-cli-snapshot.yml`, `Cargo.lock`, `Cargo.toml`, `benches/**`, `build.rs`, `examples/**`, or `src/**` changes,
+      and calls `./.forgejo/workflows/rust-cli-build.yml` with `snapshot: true`.
 
     <!-- jscpd:ignore-end -->
 
@@ -176,7 +182,6 @@ Copier copies one Docs workflow only when `q001_use_docs` is true. The file is n
 
     The Starlight workflow (`.github/workflows/starlight-docs.yml`) has these path filters for `pull_request` and `push`:
 
-    - `.config/mise/conf.d/starlight-docs.toml`
     - `.github/workflows/starlight-docs.yml`
     - `astro.config.mjs`
     - `bun.lock`
@@ -189,7 +194,7 @@ Copier copies one Docs workflow only when `q001_use_docs` is true. The file is n
 
     Its `build` job checks out the repository and uses `withastro/action` with `build-cmd: bun run docs:build`; commit `bun.lock` before relying on it. Its `deploy` job uses `actions/deploy-pages` with the same ref condition, environment `github-pages`, and `id-token`/`pages` permissions.
 
-    The Zensical workflow (`.github/workflows/zensical-docs.yml`) has these path filters: `.config/mise/conf.d/zensical-docs.toml`, `.github/workflows/zensical-docs.yml`, `docs/src/**`, and `zensical.toml`. Its `build` job runs `jdx/mise-action` and:
+    The Zensical workflow (`.github/workflows/zensical-docs.yml`) has these path filters: `.github/workflows/zensical-docs.yml`, `docs/src/**`, and `zensical.toml`. Its `build` job runs `jdx/mise-action` and:
 
     ```sh
     mise exec pypi:zensical -- zensical build --clean --strict
@@ -206,15 +211,15 @@ Copier copies one Docs workflow only when `q001_use_docs` is true. The file is n
     - The pipeline is a merge request (`CI_PIPELINE_SOURCE` is `merge_request_event`) and one of the paths below changed.
     - `CI_COMMIT_BRANCH` is `CI_DEFAULT_BRANCH` and one of the paths below changed.
 
-    Starlight paths: `.config/mise/conf.d/starlight-docs.toml`,
-    `.gitlab/workflows/starlight-docs.yml`, `astro.config.mjs`, `bun.lock`,
-    `docs/assets/**/*`, `docs/content/**/*`, `docs/content.config.ts`,
-    `docs/public/**/*`, `package.json`, `tsconfig.json`. Its script runs
+    Starlight paths: `.gitlab/workflows/starlight-docs.yml`, `astro.config.mjs`,
+    `bun.lock`, `docs/assets/**/*`, `docs/content/**/*`,
+    `docs/content.config.ts`, `docs/public/**/*`, `package.json`,
+    `tsconfig.json`. Its script runs
     `./bin/mise install`, `./bin/mise run prepare-ci`, and
     `./bin/mise exec -- bun run docs:build`, stores `dist/` for one week, and
     its `pages` job runs `test -d dist` with `pages.publish: dist`.
 
-    Zensical paths: `.config/mise/conf.d/zensical-docs.toml`, `.gitlab/workflows/zensical-docs.yml`, `docs/src/**/*`, `zensical.toml`. Its script runs `./bin/mise install` and:
+    Zensical paths: `.gitlab/workflows/zensical-docs.yml`, `docs/src/**/*`, `zensical.toml`. Its script runs `./bin/mise install` and:
 
     ```sh
     ./bin/mise exec pypi:zensical -- zensical build --clean --strict
@@ -229,11 +234,9 @@ Copier copies one Docs workflow only when `q001_use_docs` is true. The file is n
     The files do not declare `workflow_dispatch`. A push to `main` or `master`,
     or a pull request to `main`, `master`, or `dev`, runs the workflow when one
     of these paths changes. Starlight paths:
-    `.config/mise/conf.d/starlight-docs.toml`,
     `.forgejo/workflows/starlight-docs.yml`, `astro.config.mjs`, `bun.lock`,
     `docs/assets/**`, `docs/content/**`, `docs/content.config.ts`,
     `docs/public/**`, `package.json`, `tsconfig.json`. Zensical paths:
-    `.config/mise/conf.d/zensical-docs.toml`,
     `.forgejo/workflows/zensical-docs.yml`, `docs/src/**`, `zensical.toml`.
 
     The Starlight job runs `mise run prepare-ci` and `mise exec -- bun run docs:build` and publishes `dist/`. The Zensical job runs:
