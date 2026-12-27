@@ -1,5 +1,7 @@
 # Split Rust CLI Release and Snapshot workflows on GitHub and Forgejo
 
+> Superseded in part by [ADR 0007](0007-anodizer-dynamic-target-matrix.md): `rust-cli-build.yml` now derives a per-target matrix dynamically from `.anodizer.yaml` using `partial: { by: target }`.
+
 Previously, **Rust CLI Release** combined `pull_request`, `push.branches` (`main`, `master`, `dev`), and `push.tags` (`v*`) in one workflow with no path filter, which ran full 3-OS native builds on unrelated changes.
 Combining `tags` and `paths` in a single `on.push` trigger also risks skipping `v*` releases on Forgejo, where different filter categories are documented as evaluated with AND logic (unlike GitHub Actions, which ignores `paths` for tag pushes).
 

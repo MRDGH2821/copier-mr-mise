@@ -1,6 +1,6 @@
 # Anodizer split builds by OS on GitHub and Forgejo
 
-> Superseded in part by [ADR 0006](0006-split-rust-cli-release-and-snapshot.md): the native OS matrix stays the same, but PR/branch snapshot builds and `v*` tag releases are now separate workflows sharing a reusable `rust-cli-build.yml` workflow on GitHub and Forgejo.
+> Superseded in part by [ADR 0006](0006-split-rust-cli-release-and-snapshot.md) (workflow split) and [ADR 0007](0007-anodizer-dynamic-target-matrix.md) (`partial: { by: target }` with dynamic `plan` → `build` fan-out); GitLab single-job tag-only behavior remains active.
 
 Generated **Rust CLI Release** workflows previously ran a single
 `anodizer release --clean` job on Linux for `v*` tags only, which required
