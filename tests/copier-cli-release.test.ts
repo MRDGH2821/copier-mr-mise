@@ -42,6 +42,7 @@ type WorkflowJob = {
   needs?: string | string[];
   permissions?: Record<string, string>;
   "runs-on"?: string;
+  secrets?: Record<string, string> | string;
   strategy?: {
     "fail-fast"?: boolean;
     matrix?: { include?: { os: string; runner: string; targets: string }[] };
@@ -53,17 +54,42 @@ type WorkflowJob = {
     with?: Record<string, unknown>;
     env?: Record<string, string>;
   }[];
+  uses?: string;
+  with?: Record<string, unknown>;
 };
 
 type WorkflowDoc = {
   name?: string;
   on?: {
-    push?: { branches?: string[]; tags?: string[] };
-    pull_request?: unknown;
+    push?: { branches?: string[]; paths?: string[]; tags?: string[] };
+    pull_request?: { branches?: string[]; paths?: string[] };
+    workflow_call?: {
+      inputs?: Record<
+        string,
+        { default?: unknown; required?: boolean; type?: string }
+      >;
+      secrets?: Record<string, { required?: boolean }>;
+    };
   };
   concurrency?: { "cancel-in-progress"?: unknown; group?: string };
   jobs?: Record<string, WorkflowJob>;
 };
+
+function expectedSnapshotPaths(provider: "github" | "forgejo"): string[] {
+  return [
+    ".anodizer.yaml",
+    ".cargo/**",
+    ".config/mise/conf.d/rust.toml",
+    `.${provider}/workflows/rust-cli-build.yml`,
+    `.${provider}/workflows/rust-cli-snapshot.yml`,
+    "Cargo.lock",
+    "Cargo.toml",
+    "benches/**",
+    "build.rs",
+    "examples/**",
+    "src/**"
+  ];
+}
 
 const expectedOsMatrix = [
   {
@@ -101,61 +127,38 @@ function parseWorkflow(raw: string): WorkflowDoc {
   };
 }
 
-function expectSplitWorkflow(
-  raw: string,
-  tagRefExpr: string,
+function expectSplitWorkflows(
+  {
+    buildRaw,
+    releaseRaw,
+    snapshotRaw
+  }: { buildRaw: string; releaseRaw: string; snapshotRaw: string },
+  provider: "github" | "forgejo",
   { expectPackslip }: { expectPackslip: boolean }
 ) {
-  const doc = parseWorkflow(raw);
-  expect(doc.name).toBe("Rust CLI Release");
-  expect(doc.on?.push?.branches).toEqual(["main", "master", "dev"]);
-  expect(doc.on?.push?.tags).toEqual(["v*"]);
-  expect("pull_request" in (doc.on ?? {})).toBe(true);
-  expect(raw.includes("workflow_dispatch")).toBe(false);
-  expect(raw.includes("anodizer tag")).toBe(false);
+  const reusablePath = `./.${provider}/workflows/rust-cli-build.yml`;
+  const tokenEnvName = provider === "github" ? "GITHUB_TOKEN" : "GITEA_TOKEN";
+  const expectedTokenExpr =
+    provider === "github"
+      ? "${{ secrets.GITHUB_TOKEN }}"
+      : "${{ forge.token }}";
 
-  expect(String(doc.concurrency?.["cancel-in-progress"])).toContain(
-    `!startsWith(${tagRefExpr}, 'refs/tags/v')`
-  );
-  expect(String(doc.concurrency?.group)).toContain(
-    `startsWith(${tagRefExpr}, 'refs/tags/v')`
-  );
+  const releaseDoc = parseWorkflow(releaseRaw);
+  expect(releaseDoc.name).toBe("Rust CLI Release");
+  expect(releaseDoc.on?.push?.tags).toEqual(["v*"]);
+  expect(releaseDoc.on?.push?.branches).toBeUndefined();
+  expect(releaseDoc.on?.push?.paths).toBeUndefined();
+  expect(releaseDoc.on?.pull_request).toBeUndefined();
+  expect(releaseRaw.includes("workflow_dispatch")).toBe(false);
+  expect(releaseRaw.includes("anodizer tag")).toBe(false);
+  expect(releaseDoc.concurrency?.["cancel-in-progress"]).toBe(false);
+  expect(releaseDoc.jobs?.build?.uses).toBe(reusablePath);
+  expect(releaseDoc.jobs?.build?.with).toEqual({ snapshot: false });
+  expect(releaseDoc.jobs?.build?.secrets).toEqual({
+    token: expectedTokenExpr
+  });
 
-  const build = doc.jobs?.build;
-  expect(build?.strategy?.matrix?.include).toEqual(expectedOsMatrix);
-  expect(build?.["runs-on"]).toBe("${{ matrix.runner }}");
-  const buildSteps = build?.steps ?? [];
-  const releaseBuildStep = buildSteps.find(
-    (step) =>
-      step.with?.args === "release --split --targets ${{ matrix.targets }}"
-  );
-  const snapshotBuildStep = buildSteps.find(
-    (step) =>
-      step.with?.args ===
-      "release --split --snapshot --targets ${{ matrix.targets }}"
-  );
-  expect(releaseBuildStep?.if).toBe(
-    `\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`
-  );
-  expect(
-    Boolean(
-      releaseBuildStep?.env?.GITHUB_TOKEN || releaseBuildStep?.env?.GITEA_TOKEN
-    )
-  ).toBe(true);
-  expect(snapshotBuildStep?.if).toBe(
-    `\${{ !startsWith(${tagRefExpr}, 'refs/tags/v') }}`
-  );
-  expect(snapshotBuildStep?.env).toBeUndefined();
-  const uploadShard = buildSteps.find((step) =>
-    (step.uses ?? "").includes("actions/upload-artifact@")
-  );
-  expect(uploadShard?.if).toBe(
-    `\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`
-  );
-  expect(uploadShard?.with?.name).toBe("anodizer-dist-${{ matrix.os }}");
-
-  const release = doc.jobs?.release;
-  expect(release?.if).toBe(`\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`);
+  const release = releaseDoc.jobs?.release;
   expect(release?.needs).toBe("build");
   const releaseSteps = release?.steps ?? [];
   const downloadSteps = releaseSteps.filter((step) =>
@@ -187,27 +190,82 @@ function expectSplitWorkflow(
     );
     expect(uploadCombined?.with?.name).toBe("anodizer-dist");
     expect(uploadCombined?.with?.path).toBe("dist/");
-    expect(build?.permissions).toEqual({ contents: "read" });
+    expect(releaseDoc.jobs?.build?.permissions).toEqual({ contents: "read" });
     expect(release?.permissions).toEqual({
       actions: "read",
       contents: "write"
     });
-    expect(doc.jobs?.packslip?.if).toBe(
-      `\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`
-    );
-    expect(doc.jobs?.packslip?.permissions).toEqual({
+    expect(releaseDoc.jobs?.packslip?.permissions).toEqual({
       attestations: "write",
       contents: "read",
       "id-token": "write"
     });
-    expect(doc.jobs?.["publish-packslip"]?.if).toBe(
-      `\${{ startsWith(${tagRefExpr}, 'refs/tags/v') }}`
-    );
-    expect(doc.jobs?.["publish-packslip"]?.permissions).toEqual({
+    expect(releaseDoc.jobs?.["publish-packslip"]?.permissions).toEqual({
       contents: "write"
     });
   } else {
-    expect(raw.includes("packslip")).toBe(false);
+    expect(releaseRaw.includes("packslip")).toBe(false);
+  }
+
+  const snapshotDoc = parseWorkflow(snapshotRaw);
+  expect(snapshotDoc.name).toBe("Rust CLI Snapshot");
+  expect(snapshotDoc.on?.pull_request?.branches).toEqual([
+    "main",
+    "master",
+    "dev"
+  ]);
+  expect(snapshotDoc.on?.pull_request?.paths).toEqual(
+    expectedSnapshotPaths(provider)
+  );
+  expect(snapshotDoc.on?.push?.branches).toEqual(["main", "master", "dev"]);
+  expect(snapshotDoc.on?.push?.paths).toEqual(expectedSnapshotPaths(provider));
+  expect(snapshotDoc.on?.push?.tags).toBeUndefined();
+  expect(snapshotRaw.includes("workflow_dispatch")).toBe(false);
+  expect(snapshotRaw.includes("tests/**")).toBe(false);
+  expect(snapshotRaw.includes("README.md")).toBe(false);
+  expect(snapshotRaw.includes("CHANGELOG.md")).toBe(false);
+  expect(snapshotRaw.includes("LICENSE")).toBe(false);
+  expect(snapshotDoc.concurrency?.["cancel-in-progress"]).toBe(true);
+  expect(snapshotDoc.jobs?.build?.uses).toBe(reusablePath);
+  expect(snapshotDoc.jobs?.build?.with).toEqual({ snapshot: true });
+  expect(snapshotDoc.jobs?.build?.secrets).toBeUndefined();
+  if (expectPackslip) {
+    expect(snapshotDoc.jobs?.build?.permissions).toEqual({ contents: "read" });
+  }
+
+  const buildDoc = parseWorkflow(buildRaw);
+  expect(buildDoc.on?.workflow_call?.inputs?.snapshot).toEqual({
+    default: false,
+    required: false,
+    type: "boolean"
+  });
+  expect(buildDoc.on?.workflow_call?.secrets?.token).toEqual({
+    required: false
+  });
+  const build = buildDoc.jobs?.build;
+  expect(build?.strategy?.matrix?.include).toEqual(expectedOsMatrix);
+  expect(build?.["runs-on"]).toBe("${{ matrix.runner }}");
+  const buildSteps = build?.steps ?? [];
+  const releaseBuildStep = buildSteps.find(
+    (step) =>
+      step.with?.args === "release --split --targets ${{ matrix.targets }}"
+  );
+  const snapshotBuildStep = buildSteps.find(
+    (step) =>
+      step.with?.args ===
+      "release --split --snapshot --targets ${{ matrix.targets }}"
+  );
+  expect(releaseBuildStep?.if).toBe("${{ !inputs.snapshot }}");
+  expect(releaseBuildStep?.env?.[tokenEnvName]).toBe("${{ secrets.token }}");
+  expect(snapshotBuildStep?.if).toBe("${{ inputs.snapshot }}");
+  expect(snapshotBuildStep?.env).toBeUndefined();
+  const uploadShard = buildSteps.find((step) =>
+    (step.uses ?? "").includes("actions/upload-artifact@")
+  );
+  expect(uploadShard?.if).toBe("${{ !inputs.snapshot }}");
+  expect(uploadShard?.with?.name).toBe("anodizer-dist-${{ matrix.os }}");
+  if (expectPackslip) {
+    expect(build?.permissions).toEqual({ contents: "read" });
   }
 }
 
@@ -215,8 +273,17 @@ const expectedSlug = "my-cool-cli-app";
 
 const cliArtifacts = [
   ".anodizer.yaml",
+  ".github/workflows/rust-cli-build.yml",
   ".github/workflows/rust-cli-release.yml",
+  ".github/workflows/rust-cli-snapshot.yml",
   ".github/workflows/cargo-tests.yml"
+] as const;
+
+const forgejoCliArtifacts = [
+  ".anodizer.yaml",
+  ".forgejo/workflows/rust-cli-build.yml",
+  ".forgejo/workflows/rust-cli-release.yml",
+  ".forgejo/workflows/rust-cli-snapshot.yml"
 ] as const;
 
 const removedCargoDistArtifacts = [
@@ -275,19 +342,22 @@ test("CLI on ships slug, lean anodizer, Rust CLI Release; cargo-dist gone", asyn
       false
     );
 
-    const workflow = await readFile(
-      join(project, ".github/workflows/rust-cli-release.yml"),
-      "utf8"
-    );
-    expectSplitWorkflow(workflow, "github.ref", { expectPackslip: true });
-    expect(workflow).toContain("jdx/packslip@");
-    expect(workflow).toContain(
+    const [buildRaw, releaseRaw, snapshotRaw] = await Promise.all([
+      readFile(join(project, ".github/workflows/rust-cli-build.yml"), "utf8"),
+      readFile(join(project, ".github/workflows/rust-cli-release.yml"), "utf8"),
+      readFile(join(project, ".github/workflows/rust-cli-snapshot.yml"), "utf8")
+    ]);
+    expectSplitWorkflows({ buildRaw, releaseRaw, snapshotRaw }, "github", {
+      expectPackslip: true
+    });
+    expect(releaseRaw).toContain("jdx/packslip@");
+    expect(releaseRaw).toContain(
       `artifacts: dist/${expectedSlug}-*.tar.gz dist/${expectedSlug}-*.zip`
     );
-    expect(workflow).toContain(`bin: ${expectedSlug}`);
-    expect(workflow.includes("download:")).toBe(false);
-    expect(workflow).toContain("upload: false");
-    expect(workflow).toContain("publish-packslip");
+    expect(releaseRaw).toContain(`bin: ${expectedSlug}`);
+    expect(releaseRaw.includes("download:")).toBe(false);
+    expect(releaseRaw).toContain("upload: false");
+    expect(releaseRaw).toContain("publish-packslip");
 
     const rustTools = await readRustTools(project);
     expect("cargo-dist" in rustTools.tools).toBe(false);
@@ -370,23 +440,35 @@ test("Forgejo CLI on ships anodizer-only Rust CLI Release without packslip", asy
       "q007_build_cli=true"
     ]);
 
-    expect(
-      await Bun.file(
-        join(project, ".forgejo/workflows/rust-cli-release.yml")
-      ).exists()
-    ).toBe(true);
+    const presentFlags = await Promise.all(
+      forgejoCliArtifacts.map((relativePath) =>
+        Bun.file(join(project, relativePath)).exists()
+      )
+    );
+    for (const flag of presentFlags) {
+      expect(flag).toBe(true);
+    }
     expect(
       await Bun.file(
         join(project, ".github/workflows/rust-cli-release.yml")
       ).exists()
     ).toBe(false);
 
-    const workflow = await readFile(
-      join(project, ".forgejo/workflows/rust-cli-release.yml"),
-      "utf8"
-    );
-    expectSplitWorkflow(workflow, "forge.ref", { expectPackslip: false });
-    expect(workflow).toContain("anodizer-action@");
+    const [buildRaw, releaseRaw, snapshotRaw] = await Promise.all([
+      readFile(join(project, ".forgejo/workflows/rust-cli-build.yml"), "utf8"),
+      readFile(
+        join(project, ".forgejo/workflows/rust-cli-release.yml"),
+        "utf8"
+      ),
+      readFile(
+        join(project, ".forgejo/workflows/rust-cli-snapshot.yml"),
+        "utf8"
+      )
+    ]);
+    expectSplitWorkflows({ buildRaw, releaseRaw, snapshotRaw }, "forgejo", {
+      expectPackslip: false
+    });
+    expect(buildRaw).toContain("anodizer-action@");
 
     const anodizer = await readFile(join(project, ".anodizer.yaml"), "utf8");
     expectAnodizerCrate(anodizer);
@@ -407,11 +489,44 @@ test("Forgejo CLI off omits Forgejo Rust CLI Release", async () => {
       "q007_build_cli=false"
     ]);
 
-    expect(
-      await Bun.file(
-        join(project, ".forgejo/workflows/rust-cli-release.yml")
-      ).exists()
-    ).toBe(false);
+    const absentFlags = await Promise.all(
+      forgejoCliArtifacts.map((relativePath) =>
+        Bun.file(join(project, relativePath)).exists()
+      )
+    );
+    for (const flag of absentFlags) {
+      expect(flag).toBe(false);
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
+
+test("Rust off omits CLI workflows even when q007_build_cli is true", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-cli-rust-off-"));
+  try {
+    const source = await stageTemplate(root);
+    await Promise.all(
+      [
+        { artifacts: cliArtifacts, ci: "github" },
+        { artifacts: forgejoCliArtifacts, ci: "forgejo" }
+      ].map(async ({ artifacts, ci }) => {
+        const project = join(root, `rust-off-${ci}`);
+        renderCliProject(source, project, [
+          `q000_ci=${ci}`,
+          "q005_use_rust=false",
+          "q007_build_cli=true"
+        ]);
+        const absentFlags = await Promise.all(
+          artifacts.map((relativePath) =>
+            Bun.file(join(project, relativePath)).exists()
+          )
+        );
+        for (const flag of absentFlags) {
+          expect(flag).toBe(false);
+        }
+      })
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -496,10 +611,10 @@ test("CLI on with AI ships capa rust-cli-release rule", async () => {
     expect(await Bun.file(rulePath).exists()).toBe(true);
     const rule = await readFile(rulePath, "utf8");
     expect(rule).toContain("Rust CLI Release");
+    expect(rule).toContain("Rust CLI Snapshot");
     expect(rule.toLowerCase()).toContain("anodizer");
     expect(rule.toLowerCase()).toContain("early tag");
     expect(rule.toLowerCase()).toContain("merge commit");
-    expect(rule).toContain("split snapshot build checks");
     expect(rule).toContain("pull requests");
     expect(rule).toContain("`v*` tag");
     expect(rule).toContain("GitLab");
