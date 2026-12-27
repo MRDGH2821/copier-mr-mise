@@ -56,7 +56,7 @@ If a whole path should be skipped, add it to `ignorePaths` rather than allowing 
 
 ### typos
 
-[`typos`](https://github.com/crate-ci/typos) checks source code and is configured in `.typos.toml`. That file excludes lockfiles, `.mise`, `.config/cspell.json`, and similar generated paths, and adds a `[type.changelog]` rule that ignores the commit-hash links in generated `CHANGELOG.md` files.
+[`typos`](https://github.com/crate-ci/typos) checks source code and is configured in `.typos.toml`. That file excludes lockfiles, `.mise`, `.config/cspell.json`, `.config/cspell.yaml` (when present), and similar generated paths, and adds a `[type.changelog]` rule that ignores the commit-hash links in generated `CHANGELOG.md` files.
 
 typos reports the file and the misspelling it suggests; `hk fix --step typos` (or `mise run fmt`) applies the corrections with `typos --force-exclude --write-changes`, replacing a common misspelling with the correct spelling in the files it scans.
 
@@ -75,7 +75,7 @@ The `check-placeholders` step fails when a checked file contains one of these ex
 - `FILL_ME_IN`
 - `NOCOMMIT`
 
-The markers are matched literally, so a lowercase `changeme` is not reported. The step skips `.config/cspell.json`, `.config/hk.pkl`, `src/hk-hooks/**`, and `template/**` (the last two only exist in the template repository).
+The markers are matched literally, so a lowercase `changeme` is not reported. The step skips `.config/cspell.json`, `.config/cspell.yaml` (when present), `.config/hk.pkl`, `src/hk-hooks/**`, and `template/**` (the last two only exist in the template repository).
 
 Replace the marker with the real value. If the marker is legitimate content — for example, a documentation page that shows the placeholder a user must replace — add that file to the step's `exclude` list in `.config/hk.pkl`. Be aware that `.config/hk.pkl` is generated from the template, so a later `copier update` may overwrite a local edit.
 
