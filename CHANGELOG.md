@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.41.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.40.0..v0.41.0) - 2026-12-27
+
+### Documentation
+
+- **(copier)** document split Rust CLI workflows and docs path filters - ([01f2ded](https://github.com/MRDGH2821/copier-mr-mise/commit/01f2ded778ca2c65a522fd13f265d3c2a77dab2d)) - MRDGH2821
+- **(copier)** record ADR 0007 and dynamic target matrix docs - ([04d2a45](https://github.com/MRDGH2821/copier-mr-mise/commit/04d2a452f5f49ffcdb754914ae7aacdbd829119b)) - MRDGH2821
+
+### Features
+
+- **(copier)** split Rust CLI release and snapshot workflows - ([8366e58](https://github.com/MRDGH2821/copier-mr-mise/commit/8366e58ebb4ad2febd6580ddd026fef4bf6544c0)) - MRDGH2821
+- **(copier)** drive Rust CLI build matrix dynamically by target - ([23cd160](https://github.com/MRDGH2821/copier-mr-mise/commit/23cd160ca83016301a1835043768203dd44f235b)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #152 from MRDGH2821/chore/release-v0.40.0 - ([934f90d](https://github.com/MRDGH2821/copier-mr-mise/commit/934f90da8acd1a05a1c113ef084df40e28762b43)) - Mihir Rabade
+
+### Ci
+
+- **(copier)** restrict cargo-tests workflow by branch and Rust paths - ([5e294da](https://github.com/MRDGH2821/copier-mr-mise/commit/5e294da6fa04a6be555ed1cf3ce97c9a3177b7d4)) - MRDGH2821
+- **(copier)** drop .config and mise lockfile triggers from docs workflows - ([ec242d8](https://github.com/MRDGH2821/copier-mr-mise/commit/ec242d865850d13eb4af0ad104bdb11389b30e4a)) - MRDGH2821
+
+---
+
 ## [0.40.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.39.0..v0.40.0) - 2026-12-27
 
 ### Bug Fixes
