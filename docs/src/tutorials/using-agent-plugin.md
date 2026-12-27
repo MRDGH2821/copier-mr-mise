@@ -1,6 +1,6 @@
 # Use the Agent Plugin
 
-This tutorial installs `tag-message`, `prepare-release`, and `file-copier-mr-mise-feedback`, then uses them to draft a release tag note, prepare a release branch, and file template feedback.
+This tutorial installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, and `update-repo-metadata`, then uses them to draft a release tag note, prepare a release branch, file template feedback, and update repository metadata.
 
 A generated project and this template repository install those skills with the same command. The Capa configuration that names the source is different.
 
@@ -13,7 +13,7 @@ A generated project and this template repository install those skills with the s
 
 ## 1. Install the skills in a generated project
 
-For these three skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message`, `prepare-release`, or `file-copier-mr-mise-feedback`:
+For these four skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, or `update-repo-metadata`:
 
 ```yaml
 - def:
@@ -29,7 +29,7 @@ Run this command from the repository root:
 mise run ai-setup
 ```
 
-`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message`, `prepare-release`, and `file-copier-mr-mise-feedback` into `.agents/skills/`.
+`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, and `update-repo-metadata` into `.agents/skills/`.
 
 The generated project does not contain `plugins/copier-mr-mise/`. Copier does not copy that directory.
 
@@ -37,7 +37,7 @@ Restart the agent session after the install so it loads the new skills.
 
 ## 2. Install the skills in this template repository
 
-This repository is the Copier template, not a generated project. Its `.config/capa/config.yaml` points at local directories for these three skills:
+This repository is the Copier template, not a generated project. Its `.config/capa/config.yaml` points at local directories for these four skills:
 
 <!-- jscpd:ignore-start -->
 
@@ -53,6 +53,10 @@ This repository is the Copier template, not a generated project. Its `.config/ca
 - def:
     path: plugins/copier-mr-mise/skills/file-copier-mr-mise-feedback
   id: file-copier-mr-mise-feedback
+  type: local
+- def:
+    path: plugins/copier-mr-mise/skills/update-repo-metadata
+  id: update-repo-metadata
   type: local
 ```
 
@@ -101,6 +105,20 @@ The skill drafts and files feedback issues against `MRDGH2821/copier-mr-mise`:
 2. When `gh` is available and authenticated, it searches open issues in `MRDGH2821/copier-mr-mise` for duplicates. When `gh` is unavailable or unauthenticated, it states that the remote duplicate check was skipped, prints ready-to-paste drafts and suggested `gh issue create -R MRDGH2821/copier-mr-mise --body-file <file>` commands, and stops.
 3. It splits unrelated items into separate drafts formatted to match the bug report (`[BUG]: `) or feature request (`[REQUEST]: `) templates, separates verified facts from open design questions, and ends each draft with an `Assisted-by:` attribution trailer.
 4. It asks for explicit approval before posting with `--body-file`, tries to apply `bug` or `enhancement` plus `needs-triage`, and falls back to creating the issue without labels if caller permissions block labeling.
+
+## 6. Update repo metadata
+
+The skill sets `disable-model-invocation: true`. Start it with the slash command:
+
+```text
+/update-repo-metadata
+```
+
+The skill proposes a description and merged topic list for the active **CI provider** (GitHub, GitLab, or Forgejo/Gitea):
+
+1. It reads the remote URL and maintained files (`README.md`, manifests, tool configs), then fetches the current description and topics.
+2. It merges topics by default (keeping relevant existing ones, adding grounded ones, and listing suggested removals) and enforces lowercase kebab-case limits.
+3. It asks for explicit approval before updating remote metadata, then re-fetches to verify the result.
 
 ## Next steps
 
