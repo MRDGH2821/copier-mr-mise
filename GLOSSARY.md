@@ -45,7 +45,7 @@ The CI workflow that merges, publishes, and signs release assets when a `v*` ver
 _Avoid_: release.yml, cargo-dist release, packslip workflow (as a separate release job)
 
 **Rust CLI Snapshot**:
-The CI workflow on GitHub and Forgejo that runs split native-OS Rust CLI snapshot builds on `main`, `master`, or `dev` pushes and pull requests when Rust build paths change. Calls the shared reusable `rust-cli-build.yml` workflow with `snapshot: true`.
+The CI workflow on GitHub and Forgejo that runs dynamic per-target Rust CLI snapshot builds on `main`, `master`, or `dev` pushes and pull requests when Rust build paths change. Calls the shared reusable `rust-cli-build.yml` workflow with `snapshot: true`.
 _Avoid_: PR release workflow, rust-cli-check
 
 **Cargo Multiplatform Test**:

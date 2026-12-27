@@ -34,20 +34,22 @@ function expectAnodizerCrate(anodizer: string) {
     defaults && isRecord(defaults.crates) ? defaults.crates : undefined;
   expect(parsed.crates).toEqual([{ name: expectedSlug, path: "." }]);
   expect(defaultCrates?.tag_template).toBe("v{{ Version }}");
-  expect(parsed.partial).toEqual({ by: "os" });
+  expect(parsed.partial).toEqual({ by: "target" });
 }
 
 type WorkflowJob = {
   if?: string;
   needs?: string | string[];
+  outputs?: Record<string, string>;
   permissions?: Record<string, string>;
   "runs-on"?: string;
   secrets?: Record<string, string> | string;
   strategy?: {
     "fail-fast"?: boolean;
-    matrix?: { include?: { os: string; runner: string; targets: string }[] };
+    matrix?: string;
   };
   steps?: {
+    id?: string;
     if?: string;
     name?: string;
     uses?: string;
@@ -90,24 +92,6 @@ function expectedSnapshotPaths(provider: "github" | "forgejo"): string[] {
     "src/**"
   ];
 }
-
-const expectedOsMatrix = [
-  {
-    os: "linux",
-    runner: "ubuntu-latest",
-    targets: "x86_64-unknown-linux-gnu,aarch64-unknown-linux-gnu"
-  },
-  {
-    os: "macos",
-    runner: "macos-latest",
-    targets: "x86_64-apple-darwin,aarch64-apple-darwin"
-  },
-  {
-    os: "windows",
-    runner: "windows-latest",
-    targets: "x86_64-pc-windows-msvc,aarch64-pc-windows-msvc"
-  }
-];
 
 function parseWorkflow(raw: string): WorkflowDoc {
   const parsed = asRecord(Bun.YAML.parse(raw), "workflow");
@@ -164,21 +148,10 @@ function expectSplitWorkflows(
   const downloadSteps = releaseSteps.filter((step) =>
     (step.uses ?? "").includes("actions/download-artifact@")
   );
-  expect(downloadSteps.length).toBeGreaterThan(0);
-  if (expectPackslip) {
-    expect(downloadSteps[0]?.with?.pattern).toBe("anodizer-dist-*");
-    expect(downloadSteps[0]?.with?.["merge-multiple"]).toBe(true);
-    expect(downloadSteps[0]?.with?.path).toBe("dist");
-  } else {
-    expect(downloadSteps.map((step) => step.with?.name)).toEqual([
-      "anodizer-dist-linux",
-      "anodizer-dist-macos",
-      "anodizer-dist-windows"
-    ]);
-    for (const step of downloadSteps) {
-      expect(step.with?.path).toBe("dist");
-    }
-  }
+  expect(downloadSteps).toHaveLength(1);
+  expect(downloadSteps[0]?.with?.pattern).toBe("anodizer-dist-*");
+  expect(downloadSteps[0]?.with?.["merge-multiple"]).toBe(true);
+  expect(downloadSteps[0]?.with?.path).toBe("dist");
   const mergeStep = releaseSteps.find((step) =>
     (step.uses ?? "").includes("anodizer-action@")
   );
@@ -242,18 +215,41 @@ function expectSplitWorkflows(
   expect(buildDoc.on?.workflow_call?.secrets?.token).toEqual({
     required: false
   });
+  const plan = buildDoc.jobs?.plan;
+  expect(plan?.["runs-on"]).toBe("ubuntu-latest");
+  expect(plan?.outputs?.matrix).toBe(
+    "${{ steps.anodizer.outputs.split-matrix }}"
+  );
+  if (provider === "github") {
+    expect(plan?.permissions).toEqual({ contents: "read" });
+  }
+  const planSteps = plan?.steps ?? [];
+  expect(
+    planSteps.some((step) => (step.uses ?? "").includes("actions/checkout@"))
+  ).toBe(true);
+  const planAnodizerStep = planSteps.find((step) =>
+    (step.uses ?? "").includes("anodizer-action@")
+  );
+  expect(planAnodizerStep?.id).toBe("anodizer");
+  expect(planAnodizerStep?.with?.["install-only"]).toBe(true);
+
   const build = buildDoc.jobs?.build;
-  expect(build?.strategy?.matrix?.include).toEqual(expectedOsMatrix);
-  expect(build?.["runs-on"]).toBe("${{ matrix.runner }}");
+  expect(build?.name).toBe("Build (${{ matrix.target }})");
+  expect(build?.needs).toBe("plan");
+  expect(build?.strategy?.["fail-fast"]).toBe(false);
+  expect(build?.strategy?.matrix).toBe(
+    "${{ fromJson(needs.plan.outputs.matrix) }}"
+  );
+  expect(build?.["runs-on"]).toBe("${{ matrix.os }}");
   const buildSteps = build?.steps ?? [];
   const releaseBuildStep = buildSteps.find(
     (step) =>
-      step.with?.args === "release --split --targets ${{ matrix.targets }}"
+      step.with?.args === "release --split --targets ${{ matrix.target }}"
   );
   const snapshotBuildStep = buildSteps.find(
     (step) =>
       step.with?.args ===
-      "release --split --snapshot --targets ${{ matrix.targets }}"
+      "release --split --snapshot --targets ${{ matrix.target }}"
   );
   expect(releaseBuildStep?.if).toBe("${{ !inputs.snapshot }}");
   expect(releaseBuildStep?.env?.[tokenEnvName]).toBe("${{ secrets.token }}");
@@ -263,7 +259,7 @@ function expectSplitWorkflows(
     (step.uses ?? "").includes("actions/upload-artifact@")
   );
   expect(uploadShard?.if).toBe("${{ !inputs.snapshot }}");
-  expect(uploadShard?.with?.name).toBe("anodizer-dist-${{ matrix.os }}");
+  expect(uploadShard?.with?.name).toBe("anodizer-dist-${{ matrix.target }}");
   if (expectPackslip) {
     expect(build?.permissions).toEqual({ contents: "read" });
   }
