@@ -157,10 +157,8 @@ test("renders a project-local Capa config for each CI provider and AI gate", asy
           );
         }
         expect(ids(config.plugins).includes("taste-skill")).toBe(useTaste);
-        expect(ids(config.skills).includes("documentation-writer")).toBe(
-          useDocs
-        );
-        expect(ids(config.skills).includes("docs-guard")).toBe(useDocs);
+        expect(ids(config.skills).includes("documentation-writer")).toBe(false);
+        expect(ids(config.skills).includes("docs-guard")).toBe(false);
         expect(ids(config.skills).includes("technical-writing-pro-max")).toBe(
           useDocs
         );
