@@ -1,6 +1,6 @@
 # Use the Agent Plugin
 
-This tutorial installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, and `update-repo-metadata`, then uses them to draft a release tag note, prepare a release branch, file template feedback, and update repository metadata.
+This tutorial installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, and `suggest-skill`, then uses them to draft a release tag note, prepare a release branch, file template feedback, update repository metadata, and recommend installed skills.
 
 A generated project and this template repository install those skills with the same command. The Capa configuration that names the source is different.
 
@@ -13,7 +13,7 @@ A generated project and this template repository install those skills with the s
 
 ## 1. Install the skills in a generated project
 
-For these four skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, or `update-repo-metadata`:
+For these five skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, or `suggest-skill`:
 
 ```yaml
 - def:
@@ -29,7 +29,7 @@ Run this command from the repository root:
 mise run ai-setup
 ```
 
-`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, and `update-repo-metadata` into `.agents/skills/`.
+`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, and `suggest-skill` into `.agents/skills/`.
 
 The generated project does not contain `plugins/copier-mr-mise/`. Copier does not copy that directory.
 
@@ -37,7 +37,7 @@ Restart the agent session after the install so it loads the new skills.
 
 ## 2. Install the skills in this template repository
 
-This repository is the Copier template, not a generated project. Its `.config/capa/config.yaml` points at local directories for these four skills:
+This repository is the Copier template, not a generated project. Its `.config/capa/config.yaml` points at local directories for these five skills:
 
 <!-- jscpd:ignore-start -->
 
@@ -57,6 +57,10 @@ This repository is the Copier template, not a generated project. Its `.config/ca
 - def:
     path: plugins/copier-mr-mise/skills/update-repo-metadata
   id: update-repo-metadata
+  type: local
+- def:
+    path: plugins/copier-mr-mise/skills/suggest-skill
+  id: suggest-skill
   type: local
 ```
 
@@ -120,6 +124,20 @@ The skill proposes a description and merged topic list for the active **CI provi
 2. It merges topics by default (keeping relevant existing ones, adding grounded ones, and listing suggested removals) and enforces lowercase kebab-case limits.
 3. It asks for explicit approval before updating remote metadata, then re-fetches to verify the result.
 4. If the required CLI or token is missing or unauthenticated, it still drafts the proposal locally and prints ready-to-run command(s). If the update fails on permissions or auth, it reports the exact error and leaves the command for you to run.
+
+## 7. Suggest an installed skill
+
+The skill sets `disable-model-invocation: true`. Start it with the slash command:
+
+```text
+/suggest-skill <situation>
+```
+
+It reads only live YAML frontmatter from installed `SKILL.md` files across project, plugin-source, and user skill directories:
+
+1. It classifies the task type, source, and artifact, then ranks **domain** skills ahead of **process** skills using an evidence gate.
+2. It prints the top 1–3 matches with exact invocation forms (marking `disable-model-invocation: true` skills as `slash-only`) and a one-line reason, without auto-invoking or modifying files.
+3. If no installed skill clears the evidence gate, it reports that and points to `/find-skills` (when installed) or `https://skills.sh/`. If `python3` is unavailable, it falls back to reading frontmatter with the host's file tools.
 
 ## Next steps
 
