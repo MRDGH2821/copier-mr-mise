@@ -108,6 +108,10 @@ skills:
     id: update-repo-metadata
     type: local
   - def:
+      path: plugins/copier-mr-mise/skills/suggest-skill
+    id: suggest-skill
+    type: local
+  - def:
       description: Guide for managing capabilities with capa CLI
       repo: infragate/capa@capabilities-manager
     id: capabilities-manager
