@@ -26,6 +26,7 @@ scopes = [
   "github",
   "hk",
   "jscpd",
+  "main",
   "megalinter",
   "mise",
   "pre-commit",
