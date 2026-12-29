@@ -4,6 +4,44 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.42.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.41.0..v0.42.0) - 2026-12-29
+
+### Documentation
+
+- **(copier)** document suggest-skill plugin skill - ([f31d7ff](https://github.com/MRDGH2821/copier-mr-mise/commit/f31d7ff1c7f3382de2bd1be3b17c02f6f85bc54b)) - MRDGH2821
+- **(copier)** add DeepSeek to AI attribution provider table - ([7614212](https://github.com/MRDGH2821/copier-mr-mise/commit/7614212b65bcb64debd8fd4364548b5eff3bd2b6)) - MRDGH2821
+- add skill-router research notes and cspell entry - ([f59f359](https://github.com/MRDGH2821/copier-mr-mise/commit/f59f359138ff4bbedbecb0b4b659b5c9d74c78af)) - MRDGH2821
+- record agent work log for #161 - ([39d580c](https://github.com/MRDGH2821/copier-mr-mise/commit/39d580c13df3851288497ef9d45bdd6336b871a8)) - MRDGH2821
+- record agent work log for #160 - ([59e63f7](https://github.com/MRDGH2821/copier-mr-mise/commit/59e63f70af9d3d4c6293762f4b093a99ab1f5f7d)) - MRDGH2821
+
+### Features
+
+- **(copier)** add suggest-skill plugin skill - ([1b21a28](https://github.com/MRDGH2821/copier-mr-mise/commit/1b21a28470ad5e5333a870791b407fcc78355193)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #159 from MRDGH2821/chore/release-v0.41.0 - ([b9b15ef](https://github.com/MRDGH2821/copier-mr-mise/commit/b9b15ef5c13f8409c8da6b37a270d3bd630e5942)) - Mihir Rabade
+- merge pull request #163 from MRDGH2821/MRDGH2821/feat/suggest-skill - ([bc24886](https://github.com/MRDGH2821/copier-mr-mise/commit/bc24886e5a81f83d78dbfc05c492f33af8dd71d2)) - Mihir Rabade
+- merge pull request #164 from MRDGH2821/MRDGH2821/refactor/single-docs-skill - ([4e8ed22](https://github.com/MRDGH2821/copier-mr-mise/commit/4e8ed228edd029fd48df9fcfc3cd73050f1b7cac)) - Mihir Rabade
+- merge pull request #165 from MRDGH2821/MRDGH2821/feat/ai-attribution-deepseek - ([d3dff9d](https://github.com/MRDGH2821/copier-mr-mise/commit/d3dff9d58a93a874a78cb6d5137d44520670bff4)) - Mihir Rabade
+- merge pull request #166 from MRDGH2821/MRDGH2821/fix/jscpd-test-clones - ([7c4f351](https://github.com/MRDGH2821/copier-mr-mise/commit/7c4f3515be5372a3783ed4daf1f8e61d30bd23d0)) - Mihir Rabade
+
+### Refactoring
+
+- **(copier)** tighten suggest-skill and extract frontmatter scanner - ([b4c4d66](https://github.com/MRDGH2821/copier-mr-mise/commit/b4c4d6619c085eba95270a1590ae289381ecb206)) - MRDGH2821
+- **(copier)** keep only technical-writing-pro-max docs skill - ([a1369b0](https://github.com/MRDGH2821/copier-mr-mise/commit/a1369b091b8d438803c7cb7433b8fa28a71a0c86)) - MRDGH2821
+
+### Tests
+
+- **(jscpd)** deduplicate copier test helpers - ([f5d6ac0](https://github.com/MRDGH2821/copier-mr-mise/commit/f5d6ac04ebc34dd76c4823e860d9b9d2fc037de5)) - MRDGH2821
+
+### Build
+
+- **(mise)** add bump script - ([b967121](https://github.com/MRDGH2821/copier-mr-mise/commit/b967121877ac24afa985a26480135181b6268996)) - MRDGH2821
+- **(mise)** update pins - ([c92c844](https://github.com/MRDGH2821/copier-mr-mise/commit/c92c8443abe1a97e301092ed421a77b037d0f01f)) - MRDGH2821
+
+---
+
 ## [0.41.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.40.0..v0.41.0) - 2026-12-27
 
 ### Documentation

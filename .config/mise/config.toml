@@ -18,6 +18,7 @@ lockfile_auto_prune = true
 use_git_credentials = true
 
 [tasks]
+bump = ["mise up --bump", "mise lock --upgrade", { task = "sync:mise" }]
 check = [
   "mise run pkl:gen && git diff --exit-code -- src/hk-hooks/MrHkHooks.pkl",
   "mise run pkl:test",
@@ -70,7 +71,7 @@ pkl = "0.33.2"
 "pypi:toml-sort" = "0.26.0"
 python = "3.15.3"
 rumdl = "0.4.4"
-tombi = "1.12.7"
+tombi = "1.12.9"
 typos = "1.53.0"
 uv = "0.14.0"
 yq = "4.55.1"
