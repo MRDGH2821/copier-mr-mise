@@ -592,6 +592,16 @@ test("GitLab CLI off omits GitLab Rust CLI Release", async () => {
   }
 }, 120_000);
 
+async function readCapaRules(project: string) {
+  const config = asRecord(
+    Bun.YAML.parse(
+      await readFile(join(project, ".config/capa/config.yaml"), "utf8")
+    ),
+    "capa config"
+  );
+  return Array.isArray(config.rules) ? config.rules.filter(isRecord) : [];
+}
+
 test("CLI on with AI ships capa rust-cli-release rule", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-cli-capa-on-"));
   try {
@@ -615,15 +625,7 @@ test("CLI on with AI ships capa rust-cli-release rule", async () => {
     expect(rule).toContain("`v*` tag");
     expect(rule).toContain("GitLab");
 
-    const config = asRecord(
-      Bun.YAML.parse(
-        await readFile(join(project, ".config/capa/config.yaml"), "utf8")
-      ),
-      "capa config"
-    );
-    const rules = Array.isArray(config.rules)
-      ? config.rules.filter(isRecord)
-      : [];
+    const rules = await readCapaRules(project);
     const rustCliRule = rules.find((entry) => entry.id === "rust-cli-release");
     expect(rustCliRule?.path).toBe("./rules/rust-cli-release.md");
   } finally {
@@ -648,15 +650,7 @@ test("CLI off with AI omits capa rust-cli-release rule", async () => {
       ).exists()
     ).toBe(false);
 
-    const config = asRecord(
-      Bun.YAML.parse(
-        await readFile(join(project, ".config/capa/config.yaml"), "utf8")
-      ),
-      "capa config"
-    );
-    const rules = Array.isArray(config.rules)
-      ? config.rules.filter(isRecord)
-      : [];
+    const rules = await readCapaRules(project);
     expect(rules.some((entry) => entry.id === "rust-cli-release")).toBe(false);
   } finally {
     await rm(root, { recursive: true, force: true });

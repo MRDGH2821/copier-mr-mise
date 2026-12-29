@@ -1,11 +1,14 @@
 import { expect, test } from "bun:test";
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
-import { asRecord, envWithoutGit, isRecord } from "./copier-helpers";
-
-const repo = resolve(import.meta.dir, "..");
+import {
+  asRecord,
+  envWithoutGit,
+  isRecord,
+  stageTemplate
+} from "./copier-helpers";
 
 function run(args: string[], cwd: string) {
   const result = Bun.spawnSync(args, {
@@ -20,17 +23,50 @@ function run(args: string[], cwd: string) {
   return result.stdout;
 }
 
+function initGitRepo(dir: string, hooksPath: string, message: string) {
+  run(["git", "init", "-q"], dir);
+  run(["git", "config", "core.hooksPath", hooksPath], dir);
+  run(["git", "config", "user.name", "Test"], dir);
+  run(["git", "config", "user.email", "test@example.invalid"], dir);
+  run(["git", "config", "commit.gpgsign", "false"], dir);
+  run(["git", "add", "-A"], dir);
+  run(["git", "commit", "-qm", message, "--allow-empty"], dir);
+}
+
+function commitAndUpdate(
+  project: string,
+  hooksPath: string,
+  root: string,
+  extraData: string[] = []
+) {
+  initGitRepo(project, hooksPath, "initial");
+  run(
+    [
+      "mise",
+      "exec",
+      "copier@latest",
+      "--",
+      "copier",
+      "update",
+      "--defaults",
+      "--skip-tasks",
+      "--trust",
+      "--vcs-ref",
+      "HEAD",
+      ...extraData,
+      project
+    ],
+    root
+  );
+}
+
 test("updates Python projects without losing custom mise tasks", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-update-"));
-  const source = join(root, "source");
+  const hooksPath = join(root, "empty-hooks");
 
   try {
-    await mkdir(source);
-    await mkdir(join(root, "empty-hooks"));
-    await cp(join(repo, "copier.yml"), join(source, "copier.yml"));
-    await cp(join(repo, "template"), join(source, "template"), {
-      recursive: true
-    });
+    await mkdir(hooksPath);
+    const source = await stageTemplate(root);
     const templateConfig = join(
       source,
       "template/.config/mise/conf.d/python.toml"
@@ -39,13 +75,7 @@ test("updates Python projects without losing custom mise tasks", async () => {
     const uvBlock = "[deps.uv]\nauto = true\n\n";
     expect(currentConfig).toContain(uvBlock);
     await writeFile(templateConfig, currentConfig.replace(uvBlock, ""));
-    run(["git", "init", "-q"], source);
-    run(["git", "config", "core.hooksPath", join(root, "empty-hooks")], source);
-    run(["git", "config", "user.name", "Test"], source);
-    run(["git", "config", "user.email", "test@example.invalid"], source);
-    run(["git", "config", "commit.gpgsign", "false"], source);
-    run(["git", "add", "-A"], source);
-    run(["git", "commit", "-qm", "baseline"], source);
+    initGitRepo(source, hooksPath, "baseline");
     run(["git", "-c", "tag.gpgSign=false", "tag", "v0.31.1"], source);
     await writeFile(templateConfig, currentConfig);
     run(["git", "add", "-A"], source);
@@ -93,44 +123,7 @@ test("updates Python projects without losing custom mise tasks", async () => {
             `${await readFile(config, "utf8")}\n[tasks.custom-check]\nrun = "custom-command"\n`
           );
         }
-        run(["git", "init", "-q"], project);
-        run(
-          ["git", "config", "core.hooksPath", join(root, "empty-hooks")],
-          project
-        );
-        run(["git", "add", "-A"], project);
-        run(
-          [
-            "git",
-            "-c",
-            "user.name=Test",
-            "-c",
-            "user.email=test@example.invalid",
-            "-c",
-            "commit.gpgsign=false",
-            "commit",
-            "-qm",
-            "initial"
-          ],
-          project
-        );
-        run(
-          [
-            "mise",
-            "exec",
-            "copier@latest",
-            "--",
-            "copier",
-            "update",
-            "--defaults",
-            "--skip-tasks",
-            "--trust",
-            "--vcs-ref",
-            "HEAD",
-            project
-          ],
-          root
-        );
+        commitAndUpdate(project, hooksPath, root);
         const updated = asRecord(
           Bun.TOML.parse(await readFile(config, "utf8")),
           "updated mise config"
@@ -168,22 +161,12 @@ test("updates Python projects without losing custom mise tasks", async () => {
 
 test("keeps an existing Zensical docs project when q002_docs_engine=zensical is supplied on update", async () => {
   const root = await mkdtemp(join(tmpdir(), "copier-update-docs-"));
-  const source = join(root, "source");
+  const hooksPath = join(root, "empty-hooks");
 
   try {
-    await mkdir(source);
-    await mkdir(join(root, "empty-hooks"));
-    await cp(join(repo, "copier.yml"), join(source, "copier.yml"));
-    await cp(join(repo, "template"), join(source, "template"), {
-      recursive: true
-    });
-    run(["git", "init", "-q"], source);
-    run(["git", "config", "core.hooksPath", join(root, "empty-hooks")], source);
-    run(["git", "config", "user.name", "Test"], source);
-    run(["git", "config", "user.email", "test@example.invalid"], source);
-    run(["git", "config", "commit.gpgsign", "false"], source);
-    run(["git", "add", "-A"], source);
-    run(["git", "commit", "-qm", "baseline"], source);
+    await mkdir(hooksPath);
+    const source = await stageTemplate(root);
+    initGitRepo(source, hooksPath, "baseline");
     run(["git", "-c", "tag.gpgSign=false", "tag", "v0.38.0"], source);
     const readme = join(source, "template/README.md.jinja");
     await writeFile(readme, `${await readFile(readme, "utf8")}\n`);
@@ -222,46 +205,10 @@ test("keeps an existing Zensical docs project when q002_docs_engine=zensical is 
       answersPath,
       answers.replace(/^q002_docs_engine:.*\n/m, "")
     );
-    run(["git", "init", "-q"], project);
-    run(
-      ["git", "config", "core.hooksPath", join(root, "empty-hooks")],
-      project
-    );
-    run(["git", "add", "-A"], project);
-    run(
-      [
-        "git",
-        "-c",
-        "user.name=Test",
-        "-c",
-        "user.email=test@example.invalid",
-        "-c",
-        "commit.gpgsign=false",
-        "commit",
-        "-qm",
-        "initial"
-      ],
-      project
-    );
-    run(
-      [
-        "mise",
-        "exec",
-        "copier@latest",
-        "--",
-        "copier",
-        "update",
-        "--defaults",
-        "--skip-tasks",
-        "--trust",
-        "--vcs-ref",
-        "HEAD",
-        "--data",
-        "q002_docs_engine=zensical",
-        project
-      ],
-      root
-    );
+    commitAndUpdate(project, hooksPath, root, [
+      "--data",
+      "q002_docs_engine=zensical"
+    ]);
     expect(await Bun.file(join(project, "zensical.toml")).exists()).toBe(true);
     expect(await Bun.file(join(project, "astro.config.mjs")).exists()).toBe(
       false
