@@ -18,6 +18,7 @@ lockfile_auto_prune = true
 use_git_credentials = true
 
 [tasks]
+bump = ["mise up --bump", "mise lock --upgrade"]
 check = [
   "mise run pkl:gen && git diff --exit-code -- src/hk-hooks/MrHkHooks.pkl",
   "mise run pkl:test",
