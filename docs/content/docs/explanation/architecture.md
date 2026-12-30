@@ -72,3 +72,4 @@ Every tool in the generated project has one obvious home there: `mise` and its f
 - [Design of Optional Stacks](/copier-mr-mise/explanation/optional-stacks/) — why each optional bundle is self-contained.
 - [ADR 0001: Docs source lives under `docs/src`](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0001-docs-source-under-docs-src.md)
 - [ADR 0002: No mise lockfile in the Copier template](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0002-no-template-mise-lockfile.md)
+- [ADR 0004: Docs source layout is engine-specific](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0004-docs-source-layout-per-engine.md)

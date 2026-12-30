@@ -141,11 +141,14 @@ All entries below are part of the `q010_use_ai=true` stack.
 | `technical-writing-pro-max` | `technical-writing-pro-max` | `meharshit/technical-writing-pro-max-skill::skills/technical-writing-pro-max` | `q001_use_docs`           |
 | `cli-for-agents`            | `cli-for-agents`            | `pproenca/dot-skills::skills/.experimental/cli-for-agents`                    | `q007_build_cli`          |
 | `unix-cli`                  | `unix-cli`                  | `pproenca/dot-skills::skills/.experimental/unix-cli`                          | `q007_build_cli`          |
+| `cli-developer`             | `cli-developer`             | `jeffallan/claude-skills@cli-developer`                                       | `q007_build_cli`          |
+| `rust-engineer`             | `rust-engineer`             | `jeffallan/claude-skills@rust-engineer`                                       | `q005_use_rust`           |
+| `python-pro`                | `python-pro`                | `jeffallan/claude-skills@python-pro`                                          | `q005_use_python`         |
 
 The `CI provider` values Copier accepts are `github`, `gitlab`, and `forgejo`.
-On Forgejo, no `gh`, `glab`, or `gitlab-pipeline-watch` skill or plugin is added, so the stack keeps its always-included set (plus `cli-for-agents` and `unix-cli` when `q007_build_cli` is `true`).
-With `q010_use_ai=true` and `q001_use_docs=true`, the `Docs stack` is independent of the AI stack and adds `technical-writing-pro-max` regardless of the `CI provider`.
-Only the `technical-writing-pro-max` router skill is installed by default. Downstream repositories can add its sister skills on demand with `capabilities-manager`.
+On Forgejo, no `gh`, `glab`, or `gitlab-pipeline-watch` skill or plugin is added, so the stack keeps its always-included set (plus the enabled optional-stack skills: `cli-for-agents`, `unix-cli`, and `cli-developer` for `q007_build_cli`, `rust-engineer` for `q005_use_rust`, and `python-pro` for `q005_use_python`).
+With `q010_use_ai=true` and `q001_use_docs=true`, the `Docs stack` adds `technical-writing-pro-max` regardless of the `CI provider`.
+Generated projects install only the `technical-writing-pro-max` router skill by default; add sister skills on demand with `capabilities-manager`. (This template repository's own `.config/capa/config.yaml` also installs 22 TWPM sister skills.)
 
 ## Use the optional taste skill
 

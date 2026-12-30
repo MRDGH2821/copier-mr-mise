@@ -114,7 +114,7 @@ To protect different branches, override the step's check command in `.config/hk.
 The `commit-msg` hook runs four steps:
 
 1. `check-conventional-commit` — runs `hk util check-conventional-commit` and accepts these types: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`. The title must be `<type>(<scope>): <description>`; the scope is optional.
-2. `cocogitto-commit-msg` — runs `cog --quiet verify --file <message>` and enforces the `scopes` list in `cog.toml`: `cocogitto`, `copier`, `cspell`, `github`, `hk`, `jscpd`, `megalinter`, `mise`, `pre-commit`, `prettier`, `treefmt`, `version`, `vscode`, `zed`.
+2. `cocogitto-commit-msg` — runs `cog --quiet verify --file <message>` and enforces the `scopes` list in `cog.toml`: `cocogitto`, `copier`, `cspell`, `github`, `hk`, `jscpd`, `megalinter`, `mise`, `pre-commit`, `prettier`, `treefmt`, `version`, `vscode`, `zed` (this template repository's root `cog.toml` also allows `main`).
 3. `cspell` — checks the message for unknown words.
 4. `typos` — checks the message for misspellings.
 
@@ -160,7 +160,7 @@ Markdown is linted and formatted by [rumdl](https://rumdl.dev/) using `.config/r
 
 The 400-character limit is deliberate: it lets prose lines stay long without being wrapped at 80. A 300-character line passes; a 500-character line fails with `[MD013] Line length 500 exceeds 400 characters`. Wrap or restructure the sentence, or change the MD013 setting in `.config/rumdl.toml` if the whole project genuinely needs a different limit.
 
-Markdown files should start with the heading level expected by MD041 (level 1 by default; `.config/capa/rules/.rumdl.toml` and `.config/capa/instructions/.rumdl.toml` override it to level 2), and rumdl flags a file that does not. Apply the automatic fixes with:
+Markdown files should start with the heading level expected by MD041 (level 1 by default; `.config/capa/rules/.rumdl.toml` and `.config/capa/instructions/.rumdl.toml` override it to level 2), or define a `title` in YAML frontmatter (as Starlight Docs pages do), and rumdl flags a file that does not. Apply the automatic fixes with:
 
 ```sh
 hk fix --step rumdl
