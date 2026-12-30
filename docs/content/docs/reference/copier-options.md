@@ -1,4 +1,7 @@
-# Copier Options and Tasks
+---
+description: Complete reference for copier.yml metadata, questions, conditional exclusions, migrations, and post-copy tasks.
+title: Copier Options and Tasks
+---
 
 This page documents every question, conditional exclusion, migration, and post-copy task that Copier applies to this template. All of them are defined in `copier.yml`; the files that get copied are rendered from `template/`, which `copier.yml` selects with `_subdirectory: template`.
 

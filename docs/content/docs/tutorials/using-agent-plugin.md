@@ -1,4 +1,7 @@
-# Use the Agent Plugin
+---
+description: Install and use the copier-mr-mise agent plugin skills via Capa in a generated project or this template repository.
+title: Use the Agent Plugin
+---
 
 This tutorial installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, and `which-skill`, then uses them to draft a release tag note, prepare a release branch, file template feedback, update repository metadata, and recommend installed skills.
 
@@ -141,5 +144,5 @@ It reads only live YAML frontmatter from installed `SKILL.md` files across proje
 
 ## Next steps
 
-- Read [Bump a release](../how-to/bump-release.md) for the `cog bump` commands and the `cog.toml` hooks in a generated project.
-- Read [Tools, tasks, and hooks](../reference/tooling-and-tasks.md) for the hook list.
+- Read [Bump a release](/copier-mr-mise/how-to/bump-release/) for the `cog bump` commands and the `cog.toml` hooks in a generated project.
+- Read [Tools, tasks, and hooks](/copier-mr-mise/reference/tooling-and-tasks/) for the hook list.

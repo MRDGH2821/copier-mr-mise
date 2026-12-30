@@ -1,4 +1,7 @@
-# Repository Layout
+---
+description: Top-level layout of copier-mr-mise and every file scaffolded from template/ into generated projects.
+title: Repository Layout
+---
 
 This repository is the Copier template itself. Files copied into generated projects live under `template/` (`_subdirectory: template` in `copier.yml`); everything else runs this repository. When a configuration exists at both the root and under `template/`, the root copy runs this repository and the template copy runs generated projects, so both must stay aligned.
 
@@ -9,14 +12,15 @@ This repository is the Copier template itself. Files copied into generated proje
 | `.agents/`           | Agent skills, research notes, and instructions used while developing this template; not copied to generated projects.                                                                                                                                   |
 | `.config/mise/`      | Pinned tools (`config.toml`), modular stack configs (`conf.d/`), and lockfiles.                                                                                                                                                                         |
 | `.config/hk.pkl`     | This repository's `hk` configuration; it imports `../src/hk-hooks/MrHkHooks.pkl`.                                                                                                                                                                       |
-| `.github/workflows/` | CI workflows (`mega-linter.yml`, `zensical-docs.yml`, etc.) for this repository.                                                                                                                                                                        |
+| `.github/workflows/` | CI workflows (`mega-linter.yml`, `starlight-docs.yml`, etc.) for this repository.                                                                                                                                                                       |
+| `astro.config.mjs`   | Starlight Astro configuration for this repository's Docs site.                                                                                                                                                                                          |
 | `cog.toml`           | Cocogitto Conventional Commits scopes and release hooks.                                                                                                                                                                                                |
 | `copier.yml`         | Copier questions, `_exclude` rules, `_migrations`, and `_tasks`.                                                                                                                                                                                        |
-| `docs/`              | The Zensical Docs site; `docs/src/` is the Docs source and `zensical.toml` configures it.                                                                                                                                                               |
+| `docs/`              | The Starlight Docs site; `docs/content/docs/` is the Docs source, alongside `docs/content.config.ts`, `docs/assets/`, and `docs/public/`.                                                                                                               |
 | `plugins/`           | Agent plugin (`copier-mr-mise`) with `file-copier-mr-mise-feedback` (explicit `/file-copier-mr-mise-feedback`, with local-draft fallback when `gh` is unavailable), `prepare-release`, `tag-message`, `update-repo-metadata`, and `which-skill` skills. |
 | `src/`               | Shared `hk` Pkl package (`src/hk-hooks/`) and maintenance scripts (`src/scripts/`).                                                                                                                                                                     |
 | `template/`          | Files scaffolded into generated projects; the `_subdirectory` Copier copies.                                                                                                                                                                            |
-| `zensical.toml`      | Zensical configuration for this repository's Docs site.                                                                                                                                                                                                 |
+| `tsconfig.json`      | Astro strict TypeScript configuration for this repository's Docs site.                                                                                                                                                                                  |
 
 ## Generated Project Files
 
@@ -114,4 +118,4 @@ The CI directory itself is excluded when a different provider is selected.
 
 - `src/hk-hooks/`, `src/scripts/`, and `plugins/` are maintainer-only. Generated projects import `src/hk-hooks/MrHkHooks.pkl` at a pinned `v*` tag through `.config/hk.pkl.jinja`.
 - The root `.config/hk.pkl` and the maintainer-only tasks in the root `.config/mise/config.toml` are not copied; `template/.config/hk.pkl.jinja` and `template/.config/mise/config.toml` are.
-- The repository-root `.agents/`, `.github/workflows/`, `docs/`, and `zensical.toml` are not copied. The Docs stack files come from `template/`, and the agent plugin comes from the Capa configuration's plugin reference rather than a copied directory.
+- The repository-root `.agents/`, `.github/workflows/`, `astro.config.mjs`, `docs/`, and `tsconfig.json` are not copied. The Docs stack files come from `template/`, and the agent plugin comes from the Capa configuration's plugin reference rather than a copied directory.

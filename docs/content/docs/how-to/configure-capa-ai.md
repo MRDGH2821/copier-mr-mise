@@ -1,4 +1,7 @@
-# Configure the Capa AI Stack
+---
+description: Enable, run, and customize the Capa AI stack in a generated project by editing sources under .config/capa/.
+title: Configure the Capa AI Stack
+---
 
 The Capa AI stack turns one declarative configuration into the skills, rules, plugins, MCP servers, and hooks that your AI coding assistant uses. This guide explains how to enable it in a generated project, run its setup, and customize it by editing the sources under `.config/capa/` instead of the generated agent files.
 
@@ -24,7 +27,7 @@ From the project root, the stack consists of:
 The supported providers are `antigravity`, `claude-code`, and `codex`, listed in the `providers` key of `.config/capa/config.yaml`.
 Add more [providers](https://capa.sh/resources/providers/) if needed. The stack requires `mise` and `hk` (`options.requiresCommands`).
 
-When `q010_use_ai` is `false`, these files are absent. See [Enable or Toggle Optional Stacks](enable-optional-stacks.md) for the stack overview.
+When `q010_use_ai` is `false`, these files are absent. See [Enable or Toggle Optional Stacks](/copier-mr-mise/how-to/enable-optional-stacks/) for the stack overview.
 
 ## Run the setup
 

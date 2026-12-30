@@ -1,4 +1,7 @@
-# Bump a Release
+---
+description: Use Cocogitto and git-cliff to bump versions, update CHANGELOG.md, and create signed release tags.
+title: Bump a Release
+---
 
 A generated project uses [Cocogitto](https://docs.cocogitto.io/) (`cog`) to pick the next version from Conventional Commits, and git-cliff to write `CHANGELOG.md`.
 
@@ -11,7 +14,7 @@ This page is for a generated project. It does not describe the bump hooks in the
 1. Read `pre_bump_hooks` and `post_bump_hooks` in the root `cog.toml`.
 2. Make sure that the working tree is clean and that `cog check` passes.
 3. Make sure that Git can sign tags. After the bump commit, `post_bump_hooks` runs `git tag {{version_tag}} {{version_tag}}^{} --force --sign`.
-4. Set `[changelog].remote` in `cog.toml` to the Git host, for example `github.com`. Set `owner` and `repo` in each remote block of `.config/cliff.toml`. The [first-project tutorial](../tutorials/first-project.md) lists those fields.
+4. Set `[changelog].remote` in `cog.toml` to the Git host, for example `github.com`. Set `owner` and `repo` in each remote block of `.config/cliff.toml`. The [first-project tutorial](/copier-mr-mise/tutorials/first-project/) lists those fields.
 
 `tag_prefix` is `v`. A release tag looks like `v0.1.0`.
 

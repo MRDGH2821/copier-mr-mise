@@ -1,4 +1,7 @@
-# Update an Existing Project
+---
+description: Pull template improvements, updated tool pins, and migrations into an existing project with copier update.
+title: Update an Existing Project
+---
 
 Use `copier update` to pull template improvements, updated tool pins, and migrations into a repository that was previously scaffolded from `copier-mr-mise`.
 

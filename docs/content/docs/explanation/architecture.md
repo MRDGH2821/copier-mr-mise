@@ -1,4 +1,7 @@
-# How the Template Works
+---
+description: How mise, hk, Cocogitto, MegaLinter, and Copier fit together in generated projects and this repository.
+title: How the Template Works
+---
 
 A repository generated from `copier-mr-mise` is a small set of layers. Each layer has one job, and the layers meet at explicit seams. This page explains why the generated tree looks the way it does, and how `copier update` keeps it aligned with the template as the template improves.
 
@@ -48,7 +51,7 @@ That is the main reason the template stays a single source of truth: the root re
 `template/` are two views of the same configuration. Changes tested in the root flow to new
 projects immediately and to existing projects on their next `copier update`.
 
-For contributors, [Test and Sync Template Changes](../how-to/maintain-template.md) covers the
+For contributors, [Test and Sync Template Changes](/copier-mr-mise/how-to/maintain-template/) covers the
 root-vs-`template/` diff task, render tests, and the full check suite.
 
 ## The `.config/` directory convention
@@ -66,6 +69,6 @@ Every tool in the generated project has one obvious home there: `mise` and its f
 ## Where to go next
 
 - [GLOSSARY.md](https://github.com/MRDGH2821/copier-mr-mise/blob/main/GLOSSARY.md) — the shared vocabulary for this project, including `Docs site`, `Docs source`, and `Docs stack`.
-- [Design of Optional Stacks](optional-stacks.md) — why each optional bundle is self-contained.
+- [Design of Optional Stacks](/copier-mr-mise/explanation/optional-stacks/) — why each optional bundle is self-contained.
 - [ADR 0001: Docs source lives under `docs/src`](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0001-docs-source-under-docs-src.md)
 - [ADR 0002: No mise lockfile in the Copier template](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0002-no-template-mise-lockfile.md)

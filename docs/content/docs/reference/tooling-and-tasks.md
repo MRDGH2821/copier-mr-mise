@@ -1,4 +1,7 @@
-# Tools, Tasks, and Hooks
+---
+description: Reference for mise tasks, hk step groups, Git hooks, custom mr-hk-hooks builtins, the agent plugin, and Cocogitto.
+title: Tools, Tasks, and Hooks
+---
 
 Generated projects and this template repository share some tasks but not all. This page lists the `mise` tasks a generated project receives first, then the tasks that exist only in the template repository, then the `hk` groups, Git hooks, custom builtins, agent plugin, and Cocogitto configuration.
 
@@ -89,7 +92,17 @@ It enforces a single newline at the end of each file. Because it is declared wit
 
 `check_placeholders`, `cspell_sort`, `gitignore_tidy`, `jscpd_sort`, `key_sort`, `sort_markdown_tables`, and `toml_sort` are the complete set of custom builtins. The `sorting` and `repository-checks` groups combine them with `hk` builtins such as `keep-sorted` and `ls-lint`; other groups use builtins such as `pkl`, `tombi`, `ryl`, and `rumdl`.
 
-In this repository, `.config/hk.pkl` adds `docs/src/explanation/optional-stacks.md`, `docs/src/reference/copier-options.md`, and `tests/copier-docs.test.ts` to the `check-placeholders` exclusions because they intentionally mention the placeholder marker.
+In this repository, `.config/hk.pkl` adds the following paths to the
+`check-placeholders` exclusions because they intentionally mention the
+placeholder marker:
+
+- `docs/content/docs/explanation/optional-stacks.md`
+- `docs/content/docs/how-to/enable-optional-stacks.mdx`
+- `docs/content/docs/how-to/hk-and-megalinter.md`
+- `docs/content/docs/reference/copier-options.md`
+- `docs/content/docs/reference/tooling-and-tasks.md`
+- `docs/content/docs/tutorials/first-project.md`
+- `tests/copier-docs.test.ts`
 
 ## Agent Plugin (`plugins/copier-mr-mise/`)
 

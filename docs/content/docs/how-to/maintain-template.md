@@ -1,4 +1,7 @@
-# Test and Sync Template Changes
+---
+description: Compare root and template/ files, render test copies, update pinned CI refs, and run the repository check suite.
+title: Test and Sync Template Changes
+---
 
 If you are contributing to `copier-mr-mise` itself, changes to shared tooling must stay aligned between the repository root and `template/`.
 

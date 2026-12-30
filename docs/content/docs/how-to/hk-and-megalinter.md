@@ -1,8 +1,11 @@
-# Work with hk Hooks and MegaLinter
+---
+description: Run hk checks and fixes locally, understand MegaLinter in CI, and recover from common hook failures.
+title: Work with hk Hooks and MegaLinter
+---
 
 A generated project runs [hk](https://hk.jdx.dev/) as Git hooks and `mise` tasks, and [MegaLinter](https://megalinter.io/) in CI. This page describes the everyday loop — run the checks, apply the fixes, and recover from the failures you are most likely to hit — without bypassing a check.
 
-Paths are the ones in a generated project (`.config/hk.pkl`, `.config/cspell.json`, and so on). The template definition keeps the corresponding files under `template/` (some as Jinja templates); if you are changing the template itself, see [Test and Sync Template Changes](maintain-template.md).
+Paths are the ones in a generated project (`.config/hk.pkl`, `.config/cspell.json`, and so on). The template definition keeps the corresponding files under `template/` (some as Jinja templates); if you are changing the template itself, see [Test and Sync Template Changes](/copier-mr-mise/how-to/maintain-template/).
 
 ## The check loop
 
@@ -79,7 +82,7 @@ The markers are matched literally, so a lowercase `changeme` is not reported. Th
 
 Replace the marker with the real value. If the marker is legitimate content — for example, a documentation page that shows the placeholder a user must replace — add that file to the step's `exclude` list in `.config/hk.pkl`. Be aware that `.config/hk.pkl` is generated from the template, so a later `copier update` may overwrite a local edit.
 
-A freshly generated project can also contain `__FILL_ME_IN__` in `cog.toml` and `.config/cliff.toml`. Those are placeholders to fill in, not markers to exempt; replace them before committing (the [Your First Project](../tutorials/first-project.md) tutorial walks through this).
+A freshly generated project can also contain `__FILL_ME_IN__` in `cog.toml` and `.config/cliff.toml`. Those are placeholders to fill in, not markers to exempt; replace them before committing (the [Your First Project](/copier-mr-mise/tutorials/first-project/) tutorial walks through this).
 
 Run just this step while working on the failure:
 
