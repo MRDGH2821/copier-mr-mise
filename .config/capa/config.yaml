@@ -108,8 +108,8 @@ skills:
     id: update-repo-metadata
     type: local
   - def:
-      path: plugins/copier-mr-mise/skills/suggest-skill
-    id: suggest-skill
+      path: plugins/copier-mr-mise/skills/which-skill
+    id: which-skill
     type: local
   - def:
       description: Guide for managing capabilities with capa CLI

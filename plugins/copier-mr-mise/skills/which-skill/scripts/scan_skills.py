@@ -40,7 +40,7 @@ def main() -> None:
             name_m = re.search(r"(?m)^name:\s*(.+)$", text)
             name = (name_m.group(1) if name_m else md.parent.name).strip().strip("\"'")
             key = name.casefold()
-            if key == "suggest-skill" or key in seen:
+            if key == "which-skill" or key in seen:
                 continue
             seen.add(key)
             desc_m = re.search(r"(?ms)^description:\s*(.*?)(?=^[a-zA-Z_-]+:|\Z)", text)
