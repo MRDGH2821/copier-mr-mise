@@ -80,6 +80,7 @@ local repository_checks = new Group {
             "docs/content/docs/explanation/optional-stacks.md",
             "docs/content/docs/how-to/enable-optional-stacks.mdx",
             "docs/content/docs/how-to/hk-and-megalinter.md",
+            "docs/content/docs/how-to/migrate-zensical-to-starlight.md",
             "docs/content/docs/reference/copier-options.md",
             "docs/content/docs/reference/tooling-and-tasks.md",
             "docs/content/docs/tutorials/first-project.md",
