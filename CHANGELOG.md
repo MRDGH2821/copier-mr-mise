@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.43.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.42.1..v0.43.0) - 2026-12-30
+
+### Documentation
+
+- **(copier)** update plugin docs for which-skill - ([9efeb08](https://github.com/MRDGH2821/copier-mr-mise/commit/9efeb0850f87f75219301d4f317e0e6918eff639)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- merge pull request #170 from MRDGH2821/chore/release-v0.42.1 - ([9a7700b](https://github.com/MRDGH2821/copier-mr-mise/commit/9a7700baf4d20191ab3ca0e379ae05d43318b43a)) - Mihir Rabade
+- merge pull request #171 from MRDGH2821/MRDGH2821/refactor/which-skill - ([d15e12c](https://github.com/MRDGH2821/copier-mr-mise/commit/d15e12cffd0890191ee886c7864d4d3aea34e11c)) - Mihir Rabade
+
+### Refactoring
+
+- **(copier)** rename suggest-skill to which-skill - ([167287e](https://github.com/MRDGH2821/copier-mr-mise/commit/167287eac8ed888df989772cdb72b1c4f7d7a03e)) - MRDGH2821
+
+---
+
 ## [0.42.1](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.42.0..v0.42.1) - 2026-12-30
 
 ### Bug Fixes
