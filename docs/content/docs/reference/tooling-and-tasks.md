@@ -20,7 +20,7 @@ These are the tasks a generated project exposes. They come from `template/.confi
 | `ai-setup`             | `capa install --yes`                       | Optional: requires `q010_use_ai`. Defined in `.config/mise/conf.d/ai.toml`; installs or refreshes agent skills and MCP configuration. It also runs from the `postinstall` hook. |
 | `docs`                 | `zensical serve` or `bun run docs:dev`     | Optional: requires `q001_use_docs`. Defined in `.config/mise/conf.d/zensical-docs.toml` or `starlight-docs.toml`; serves the Docs site with live reload.                        |
 
-Generated projects do not define `test`, `diff:template`, `pkl:*`, `sync:mise`, or `update-ci-refs`; those are maintainer tasks in the next section.
+Generated projects do not define `bump`, `test`, `diff:template`, `pkl:*`, `sync:mise`, or `update-ci-refs`; those are maintainer tasks in the next section.
 
 ## Maintainer `mise` Tasks (Template Repository Only)
 
@@ -69,6 +69,13 @@ Steps with a `depends` entry wait for the named step before running. The optiona
 
 It enforces a single newline at the end of each file. Because it is declared with `exclusive = true`, `hk` runs it after earlier steps and blocks later steps until it finishes, so it is not bundled with any group.
 
+### Maintainer-only `template_checks` group
+
+This repository's root `.config/hk.pkl` adds a `template_checks` group that generated projects do not receive:
+
+- `check-docs` — read-only step running `bun run check:docs` (`src/scripts/check-docs.ts`) once per invocation to verify Copier options/exclusions, `mise exec --no-deps`, `mise` tasks, `mr-hk-hooks` builtins, `hk` step groups, `cog.toml` scopes, and template Capa inventories against the Docs site.
+- `sync-pins` — runs `bun run sync:mise --check` (fix runs `bun run sync:mise`) when root or template `mise` configs change.
+
 ## Git Hooks
 
 | Hook         | Steps                                                                  | Notes                                                                                                                                                                                                                             |
@@ -100,6 +107,7 @@ placeholder marker:
 - `docs/content/docs/explanation/optional-stacks.md`
 - `docs/content/docs/how-to/enable-optional-stacks.mdx`
 - `docs/content/docs/how-to/hk-and-megalinter.md`
+- `docs/content/docs/how-to/migrate-zensical-to-starlight.md`
 - `docs/content/docs/reference/copier-options.md`
 - `docs/content/docs/reference/tooling-and-tasks.md`
 - `docs/content/docs/tutorials/first-project.md`
