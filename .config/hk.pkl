@@ -113,6 +113,32 @@ local formatting = new Group {
 
 local template_checks = new Group {
   steps {
+    ["check-docs"] = new Step {
+      glob =
+        List(
+          "cog.toml",
+          "copier.yml",
+          ".config/mise/config.toml",
+          ".config/mise/conf.d/*.toml",
+          "docs/content/docs/how-to/configure-capa-ai.md",
+          "docs/content/docs/reference/copier-options.md",
+          "docs/content/docs/reference/tooling-and-tasks.md",
+          "src/hk-hooks/MrHkHooks.pkl",
+          "src/scripts/check-docs.ts",
+          "template/cog.toml.jinja",
+          "template/.config/capa/config.yaml.jinja",
+          "template/.config/capa/instructions/*.md",
+          "template/.config/capa/rules/*.md",
+          "template/.config/hk.pkl.jinja",
+          "template/.config/mise/config.toml",
+          "template/.config/mise/conf.d/*.toml",
+          "template/.config/mise/conf.d/*.toml.jinja",
+        )
+      check = new CommandSpec {
+        command = "bun run check:docs"
+        effect = "read"
+      }
+    }
     ["sync-pins"] = new Step {
       glob =
         List(
