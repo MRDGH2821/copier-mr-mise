@@ -162,5 +162,21 @@ skills:
       repo: pproenca/dot-skills::skills/.experimental/unix-cli
     id: unix-cli
     type: github
+  - def:
+      repo: jeffallan/claude-skills@cli-developer
+    id: cli-developer
+    type: github
+{% endif %}
+{% if q005_use_rust %}
+  - def:
+      repo: jeffallan/claude-skills@rust-engineer
+    id: rust-engineer
+    type: github
+{% endif %}
+{% if q005_use_python %}
+  - def:
+      repo: jeffallan/claude-skills@python-pro
+    id: python-pro
+    type: github
 {% endif %}
 tools: []
