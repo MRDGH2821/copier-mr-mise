@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.42.1](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.42.0..v0.42.1) - 2026-12-30
+
+### Bug Fixes
+
+- **(copier)** pass TARGET to split shard builds - ([85dc5f3](https://github.com/MRDGH2821/copier-mr-mise/commit/85dc5f31bb54617ec0875ce15273edd5f1bae554)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- **(cocogitto)** add commit scope - ([1da3273](https://github.com/MRDGH2821/copier-mr-mise/commit/1da3273fa30ae03fedff063ccb6dfea1599df784)) - MRDGH2821
+- merge pull request #167 from MRDGH2821/chore/release-v0.42.0 - ([5cd624e](https://github.com/MRDGH2821/copier-mr-mise/commit/5cd624e1e4fcf654fc8721fb589b63164213d664)) - Mihir Rabade
+- merge pull request #169 from MRDGH2821/MRDGH2821/fix/rust-cli-split-target-env - ([14247a7](https://github.com/MRDGH2821/copier-mr-mise/commit/14247a728ace1944d20fa114fb7212ba92dcfeb4)) - Mihir Rabade
+
+### Build
+
+- **(mise)** update pins - ([726f863](https://github.com/MRDGH2821/copier-mr-mise/commit/726f863016cee4a7941fe3ca95f01d50eed88ac2)) - MRDGH2821
+
+---
+
 ## [0.42.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.41.0..v0.42.0) - 2026-12-29
 
 ### Documentation
