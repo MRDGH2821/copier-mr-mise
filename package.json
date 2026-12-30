@@ -7,6 +7,7 @@
     "astro": "astro",
     "bump:hk-template": "bun src/scripts/bump-hk-template.ts",
     "bump:plugin": "bun src/scripts/bump-plugin.ts",
+    "check:docs": "bun src/scripts/check-docs.ts",
     "diff:template": "bun src/scripts/diff-template.ts",
     "diff:template-file": "bun src/scripts/diff-template-file.ts",
     "docs:build": "astro build",
