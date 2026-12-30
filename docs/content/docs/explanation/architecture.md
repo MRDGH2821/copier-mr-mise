@@ -39,7 +39,7 @@ Commit scopes such as `copier`, `mise`, `hk`, and `megalinter` come from `cog.to
 
 ### MegaLinter and `CI provider` workflows — broad CI enforcement
 
-MegaLinter runs a broad set of linters in the workflow for your chosen `CI provider` (`github`, `gitlab`, or `forgejo`). It is the safety net that runs on pull requests and pushes, including checks that are slow or need a full filesystem. Action and workflow SHAs are pinned by `refpinner` so the pipeline is reproducible.
+MegaLinter runs a broad set of linters in the workflow for your chosen `CI provider` (`github`, `gitlab`, or `forgejo`). It is the safety net that runs on pull requests and pushes, including checks that are slow or need a full filesystem. Action and workflow SHAs and container image digests in both root and `template/` workflows are pinned and updated by `refpinner` so the pipeline is reproducible.
 
 Local `hk` checks are fast and targeted; MegaLinter is broader and slower. Together they cover the common cases before review and catch the rest in CI.
 
