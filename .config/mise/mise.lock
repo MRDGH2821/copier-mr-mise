@@ -699,74 +699,75 @@ url_api = "https://api.github.com/repos/MRDGH2821/refpinner/releases/assets/8431
 provenance = "github-attestations"
 
 [[tools."github:infragate/capa"]]
-version = "3.1.0"
+version = "3.1.2"
 backend = "github:infragate/capa"
-specifiers = ["3.1.0"]
+specifiers = ["3.1.2"]
 
 [tools."github:infragate/capa"."platforms.linux-arm64"]
-checksum = "sha256:29bf7a85e8ece35284d30c5705edb1bfdd2401e21a2b6c06ef0e86ee5af7d2e5"
+checksum = "sha256:754c649d602ac078a13f9eaee5663b9f30059a680a3a09255544d357420a65d2"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-aarch64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990757"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-aarch64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952972"
 
 [tools."github:infragate/capa"."platforms.linux-arm64-musl"]
-checksum = "sha256:29bf7a85e8ece35284d30c5705edb1bfdd2401e21a2b6c06ef0e86ee5af7d2e5"
+checksum = "sha256:754c649d602ac078a13f9eaee5663b9f30059a680a3a09255544d357420a65d2"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-aarch64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990757"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-aarch64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952972"
 
 [tools."github:infragate/capa"."platforms.linux-x64"]
-checksum = "sha256:9ba23892dffe6cf1d99713f78192f3eab993d49b8d7ecf7c76c0544c6c9e482f"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990755"
+checksum = "sha256:836ef0aae7fd9bfef16747e96b4dfd67860d962e263d469d29c297ff13504155"
+checksum_source = "mise-versions"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952978"
 
 [tools."github:infragate/capa"."platforms.linux-x64-baseline"]
-checksum = "sha256:9ba23892dffe6cf1d99713f78192f3eab993d49b8d7ecf7c76c0544c6c9e482f"
+checksum = "sha256:836ef0aae7fd9bfef16747e96b4dfd67860d962e263d469d29c297ff13504155"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990755"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952978"
 
 [tools."github:infragate/capa"."platforms.linux-x64-musl"]
-checksum = "sha256:9ba23892dffe6cf1d99713f78192f3eab993d49b8d7ecf7c76c0544c6c9e482f"
+checksum = "sha256:836ef0aae7fd9bfef16747e96b4dfd67860d962e263d469d29c297ff13504155"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990755"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952978"
 
 [tools."github:infragate/capa"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:9ba23892dffe6cf1d99713f78192f3eab993d49b8d7ecf7c76c0544c6c9e482f"
+checksum = "sha256:836ef0aae7fd9bfef16747e96b4dfd67860d962e263d469d29c297ff13504155"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990755"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-x86_64-unknown-linux-gnu"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952978"
 
 [tools."github:infragate/capa"."platforms.macos-arm64"]
-checksum = "sha256:073cf945f1ed16cc12ed337bff3eba03d59d91d5fa52c9c936fd204b68e08ae0"
+checksum = "sha256:079cd9a75ce03e94d4331c4c6698d066722a9b7c6f66db5cbceb4f19cabee320"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-aarch64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990756"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-aarch64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952976"
 
 [tools."github:infragate/capa"."platforms.macos-x64"]
-checksum = "sha256:e2b44af2eb9c1532d1fe91d76f0613f31d0cf684f4ca734c6ab6354f4f10bc41"
+checksum = "sha256:8d957fbb98746a34918ee17f4af22b515ce058452f679a273eb02dfd3d44b13b"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990753"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-x86_64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952974"
 
 [tools."github:infragate/capa"."platforms.macos-x64-baseline"]
-checksum = "sha256:e2b44af2eb9c1532d1fe91d76f0613f31d0cf684f4ca734c6ab6354f4f10bc41"
+checksum = "sha256:8d957fbb98746a34918ee17f4af22b515ce058452f679a273eb02dfd3d44b13b"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-apple-darwin"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990753"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-x86_64-apple-darwin"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952974"
 
 [tools."github:infragate/capa"."platforms.windows-x64"]
-checksum = "sha256:e8e5a762e6dea238b6408ad844d6702af8777649d6ac878a943016d559580cf9"
+checksum = "sha256:b44adf4c7139f73d9fded6c9e91cecebc0388d14ecd59589ef06b2e8b634c92d"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-pc-windows-msvc.exe"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990752"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-x86_64-pc-windows-msvc.exe"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952981"
 
 [tools."github:infragate/capa"."platforms.windows-x64-baseline"]
-checksum = "sha256:e8e5a762e6dea238b6408ad844d6702af8777649d6ac878a943016d559580cf9"
+checksum = "sha256:b44adf4c7139f73d9fded6c9e91cecebc0388d14ecd59589ef06b2e8b634c92d"
 checksum_source = "mise-versions"
-url = "https://github.com/infragate/capa/releases/download/v3.1.0/capa-x86_64-pc-windows-msvc.exe"
-url_api = "https://api.github.com/repos/infragate/capa/releases/assets/892990752"
+url = "https://github.com/infragate/capa/releases/download/v3.1.2/capa-x86_64-pc-windows-msvc.exe"
+url_api = "https://api.github.com/repos/infragate/capa/releases/assets/965952981"
 
 [[tools.hk]]
 version = "2.19.0"
@@ -1112,74 +1113,74 @@ url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/930763902"
 provenance = "github-attestations"
 
 [[tools.tombi]]
-version = "1.12.9"
+version = "1.12.10"
 backend = "aqua:tombi-toml/tombi"
-specifiers = ["1.12.9"]
+specifiers = ["1.12.10"]
 
 [tools.tombi."platforms.linux-arm64"]
-checksum = "sha256:44b1be2f4dc0ba2292e145246328dab234632c2863f4ac06ab36c394656bd74b"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252257"
+checksum = "sha256:a168fd635fc52626bd634f7b254e5af51f7847f16a0e21485e572a2433bad4a0"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006580"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-arm64-musl"]
-checksum = "sha256:44b1be2f4dc0ba2292e145246328dab234632c2863f4ac06ab36c394656bd74b"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252257"
+checksum = "sha256:a168fd635fc52626bd634f7b254e5af51f7847f16a0e21485e572a2433bad4a0"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006580"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-x64"]
-checksum = "sha256:5d79cca42574e36a856a8d84b927bdc62ecabbddc4264c2b1e0a905ae0d4023a"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252416"
+checksum = "sha256:632201daaf811923bce6a8104da1f4a62fdf2e0a443b840904dc07a73cf39a64"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006775"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-x64-baseline"]
-checksum = "sha256:5d79cca42574e36a856a8d84b927bdc62ecabbddc4264c2b1e0a905ae0d4023a"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252416"
+checksum = "sha256:632201daaf811923bce6a8104da1f4a62fdf2e0a443b840904dc07a73cf39a64"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006775"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-x64-musl"]
-checksum = "sha256:5d79cca42574e36a856a8d84b927bdc62ecabbddc4264c2b1e0a905ae0d4023a"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252416"
+checksum = "sha256:632201daaf811923bce6a8104da1f4a62fdf2e0a443b840904dc07a73cf39a64"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006775"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:5d79cca42574e36a856a8d84b927bdc62ecabbddc4264c2b1e0a905ae0d4023a"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252416"
+checksum = "sha256:632201daaf811923bce6a8104da1f4a62fdf2e0a443b840904dc07a73cf39a64"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006775"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.macos-arm64"]
-checksum = "sha256:1dfba3ac36907f63e501713c2c7bbacd632c55ef3d29c7ab8e12801141b57bf3"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252258"
+checksum = "sha256:5eb6e8b18ecfb828964ec1ca51763f6039a760768bdbcc1c458b2b4efd3f183e"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006593"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.macos-x64"]
-checksum = "sha256:d121e5765d5d3759587f26987578ae422000574b8c8d737c8836c238643f0fe2"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252256"
+checksum = "sha256:87712b8335ecae97fddee2509ddcac3728b876a9292396cafbf8d84cd7883e39"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006589"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.macos-x64-baseline"]
-checksum = "sha256:d121e5765d5d3759587f26987578ae422000574b8c8d737c8836c238643f0fe2"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252256"
+checksum = "sha256:87712b8335ecae97fddee2509ddcac3728b876a9292396cafbf8d84cd7883e39"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006589"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.windows-x64"]
-checksum = "sha256:0753b9285a25b6527095ef283a40db938cc1af55372421372f20812f770cc539"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252338"
+checksum = "sha256:bb4a3cbe0ea88ac465c20fcfe57ab8b7fb6f82cf7aa584bc74e2e1861083105d"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006664"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.windows-x64-baseline"]
-checksum = "sha256:0753b9285a25b6527095ef283a40db938cc1af55372421372f20812f770cc539"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252338"
+checksum = "sha256:bb4a3cbe0ea88ac465c20fcfe57ab8b7fb6f82cf7aa584bc74e2e1861083105d"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006664"
 provenance = "github-attestations"
 
 [[tools.typos]]

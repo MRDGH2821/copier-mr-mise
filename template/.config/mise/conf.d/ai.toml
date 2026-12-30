@@ -21,4 +21,4 @@ postinstall = [{ task = "ai-setup" }]
 ai-setup = "capa install --yes"
 
 [tools]
-"github:infragate/capa" = { minimum_release_age = "0", version = "3.1.0" }
+"github:infragate/capa" = { minimum_release_age = "0", version = "3.1.2" }

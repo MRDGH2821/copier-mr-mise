@@ -253,8 +253,9 @@ function expectSplitWorkflows(
   );
   expect(releaseBuildStep?.if).toBe("${{ !inputs.snapshot }}");
   expect(releaseBuildStep?.env?.[tokenEnvName]).toBe("${{ secrets.token }}");
+  expect(releaseBuildStep?.env?.TARGET).toBe("${{ matrix.target }}");
   expect(snapshotBuildStep?.if).toBe("${{ inputs.snapshot }}");
-  expect(snapshotBuildStep?.env).toBeUndefined();
+  expect(snapshotBuildStep?.env).toEqual({ TARGET: "${{ matrix.target }}" });
   const uploadShard = buildSteps.find((step) =>
     (step.uses ?? "").includes("actions/upload-artifact@")
   );
