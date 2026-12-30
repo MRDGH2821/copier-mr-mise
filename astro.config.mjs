@@ -49,6 +49,10 @@ export default defineConfig({
               label: "Enable Optional Stacks",
               slug: "how-to/enable-optional-stacks"
             },
+            {
+              label: "Migrate from Zensical to Starlight",
+              slug: "how-to/migrate-zensical-to-starlight"
+            },
             { label: "Configure CI", slug: "how-to/configure-ci" },
             {
               label: "Work with hk Hooks and MegaLinter",
