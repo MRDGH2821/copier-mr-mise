@@ -1,6 +1,6 @@
 # Use the Agent Plugin
 
-This tutorial installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, and `suggest-skill`, then uses them to draft a release tag note, prepare a release branch, file template feedback, update repository metadata, and recommend installed skills.
+This tutorial installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, and `which-skill`, then uses them to draft a release tag note, prepare a release branch, file template feedback, update repository metadata, and recommend installed skills.
 
 A generated project and this template repository install those skills with the same command. The Capa configuration that names the source is different.
 
@@ -13,7 +13,7 @@ A generated project and this template repository install those skills with the s
 
 ## 1. Install the skills in a generated project
 
-For these five skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, or `suggest-skill`:
+For these five skills, a generated `.config/capa/config.yaml` loads one GitHub plugin. It does not list local paths for `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, or `which-skill`:
 
 ```yaml
 - def:
@@ -29,7 +29,7 @@ Run this command from the repository root:
 mise run ai-setup
 ```
 
-`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, and `suggest-skill` into `.agents/skills/`.
+`ai-setup` runs `capa install --yes`. Capa reads that GitHub plugin and installs `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, and `which-skill` into `.agents/skills/`.
 
 The generated project does not contain `plugins/copier-mr-mise/`. Copier does not copy that directory.
 
@@ -59,8 +59,8 @@ This repository is the Copier template, not a generated project. Its `.config/ca
   id: update-repo-metadata
   type: local
 - def:
-    path: plugins/copier-mr-mise/skills/suggest-skill
-  id: suggest-skill
+    path: plugins/copier-mr-mise/skills/which-skill
+  id: which-skill
   type: local
 ```
 
@@ -130,7 +130,7 @@ The skill proposes a description and merged topic list for the active **CI provi
 The skill sets `disable-model-invocation: true`. Start it with the slash command:
 
 ```text
-/suggest-skill <situation>
+/which-skill <situation>
 ```
 
 It reads only live YAML frontmatter from installed `SKILL.md` files across project, plugin-source, and user skill directories:
