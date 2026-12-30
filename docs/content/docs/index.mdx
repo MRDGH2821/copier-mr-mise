@@ -1,0 +1,44 @@
+---
+title: Copier mr-mise
+description: Copier template for mise-managed repositories with hk Git hooks, MegaLinter, Cocogitto, and optional language, Docs, AI, and Orca stacks.
+template: splash
+hero:
+  tagline: Copier template for mise-managed repositories with hk Git hooks, MegaLinter, Cocogitto, and optional stacks.
+  actions:
+    - text: Create your first project
+      link: /copier-mr-mise/tutorials/first-project/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/MRDGH2821/copier-mr-mise
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+## Quick Start
+
+```sh
+mise exec copier -- copier copy gh:MRDGH2821/copier-mr-mise "/path/to/folder"
+```
+
+> **Prerequisites:** Install [mise](https://mise.jdx.dev/getting-started.html) before running Copier. Post-copy tasks also run `mise` (for `lic` and to localize install scripts for non-GitHub CI providers).
+
+## Explore the docs
+
+This Docs site follows the [Diátaxis](https://diataxis.fr/) framework so you can jump straight to what you need.
+
+<CardGrid stagger>
+  <Card title="Tutorials" icon="rocket">
+    Follow step-by-step lessons to [scaffold your first project](/copier-mr-mise/tutorials/first-project/) or [use the agent plugin](/copier-mr-mise/tutorials/using-agent-plugin/).
+  </Card>
+  <Card title="How-to Guides" icon="list-format">
+    Task-focused recipes to [update an existing project](/copier-mr-mise/how-to/update-project/), [enable optional stacks](/copier-mr-mise/how-to/enable-optional-stacks/), and [configure CI](/copier-mr-mise/how-to/configure-ci/).
+  </Card>
+  <Card title="Reference" icon="open-book">
+    Complete tables of [Copier options](/copier-mr-mise/reference/copier-options/), [tools, tasks, and hooks](/copier-mr-mise/reference/tooling-and-tasks/), and the [repository layout](/copier-mr-mise/reference/repository-layout/).
+  </Card>
+  <Card title="Explanation" icon="information">
+    Understand [how the template works](/copier-mr-mise/explanation/architecture/) and the [design of optional stacks](/copier-mr-mise/explanation/optional-stacks/).
+  </Card>
+</CardGrid>
