@@ -1,6 +1,7 @@
 // @ts-check
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
+import starlightVersions from "starlight-versions";
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,6 +12,12 @@ export default defineConfig({
   base: "/copier-mr-mise",
   integrations: [
     starlight({
+      plugins: [
+        starlightVersions({
+          versions: [{ slug: "0.44.0", label: "v0.44.0" }],
+          current: { label: "v0.44.0" }
+        })
+      ],
       title: "MRDGH2821's Copier Mise Template",
       social: [
         {

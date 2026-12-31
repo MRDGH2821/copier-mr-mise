@@ -1,6 +1,6 @@
 version: 1
 generator: capa@3.1.2
-generatedAt: '2026-12-30T09:02:30.431Z'
+generatedAt: '2026-12-31T07:47:19.506Z'
 skills:
   - id: accuracy-verifier
     source: github
@@ -32,16 +32,16 @@ skills:
     skillName: bootstrap
     requestedVersion: null
     requestedRef: null
-    resolvedRef: e615336673afe5445919ee91e567710bc2ac95cb
-    resolvedVersion: v3.1.0
+    resolvedRef: f98d2f20f7c4575b9338587e5f7e196937248d06
+    resolvedVersion: v3.1.2
   - id: capabilities-manager
     source: github
     repo: infragate/capa
     skillName: capabilities-manager
     requestedVersion: null
     requestedRef: null
-    resolvedRef: e615336673afe5445919ee91e567710bc2ac95cb
-    resolvedVersion: v3.1.0
+    resolvedRef: f98d2f20f7c4575b9338587e5f7e196937248d06
+    resolvedVersion: v3.1.2
   - id: clarifying-questions
     source: github
     repo: meharshit/technical-writing-pro-max-skill
@@ -144,7 +144,7 @@ skills:
     skillName: git-commit
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 72b50b3a8e3730d0d4f715cb8202740894414f74
+    resolvedRef: a76e5d427864407dd014a49602153da65083da3e
     resolvedVersion: null
   - id: how-to-writer
     source: github
@@ -267,7 +267,7 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 0e858047db2b253aa03cf8385df1b56e3370bdb8
+    resolvedRef: 012490836211ac88b52854a5df2539bde6e6b32b
     resolvedVersion: null
     manifestName: paad
     manifestVersion: 2.1.0

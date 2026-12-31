@@ -79,6 +79,11 @@ rules:
     id: config-directory
     path: ../../template/.config/capa/rules/config-directory.md
     type: local
+  - alwaysApply: true
+    description: Keep Starlight Docs versions aligned with signed v* tags
+    id: versioned-docs
+    path: ../../template/.config/capa/rules/versioned-docs.md
+    type: local
 servers:
   - def:
       args:

@@ -40,6 +40,7 @@ Keep shared policies in `template/.config/capa/rules/`; the root Capa configurat
 - `template/astro.config.mjs.jinja`
 - `template/cog.toml.jinja`
 - `template/docs/content.config.ts.jinja`
+- `template/docs/content/docs/how-to/keep-starlight-docs-versions.md.jinja`
 - `template/docs/content/docs/index.mdx.jinja`
 - `template/docs/src/index.md.jinja`
 - `template/package.json.jinja`
