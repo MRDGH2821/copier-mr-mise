@@ -63,7 +63,15 @@ local typst = new Group {
 {% endif %}
 local typescript = new Group {
   steps {
+{% if q001_use_docs and q002_docs_engine == 'starlight' %}
+    ["bun-check"] = (Builtins.bun_check) {
+      check {
+        command = "bun run astro sync && bun check"
+      }
+    }
+{% else %}
     ["bun-check"] = Builtins.bun_check
+{% endif %}
     ["bun-test"] = (Builtins.bun_test) {
       check {
         command {

@@ -25,6 +25,7 @@ _exclude:
   - "{% if not q001_use_docs or q002_docs_engine != 'starlight' %}docs/content.config.ts{% endif %}"
   - "{% if not q001_use_docs or q002_docs_engine != 'starlight' %}docs/content/docs{% endif %}"
   - "{% if not q001_use_docs or q002_docs_engine != 'starlight' %}docs/public{% endif %}"
+  - "{% if not q001_use_docs or q002_docs_engine != 'starlight' %}lychee.toml{% endif %}"
   - "{% if not q001_use_docs or q002_docs_engine != 'starlight' %}tests/docs.test.ts{% endif %}"
   - "{% if not q001_use_docs or q002_docs_engine != 'starlight' %}tsconfig.json{% endif %}"
   - "{% if not q001_use_docs or q002_docs_engine != 'zensical' %}.config/mise/conf.d/zensical-docs.toml{% endif %}"
