@@ -16,6 +16,14 @@ _Avoid_: Docs builder, docs generator
 Markdown, MDX, and assets that feed the Docs site. Each Docs engine defines where its Docs source lives.
 _Avoid_: docs folder (ambiguous with non-site content under `docs/`)
 
+**Docs version**:
+The Docs site content frozen for one signed `v*` version tag. It describes the codebase at that tag and stays readable after later releases.
+_Avoid_: docs snapshot, old docs, archived docs
+
+**Next-release Docs source**:
+The live Docs source that describes the upcoming signed `v*` release and that release's codebase. It must match that release before the release tag is prepared.
+_Avoid_: latest docs, current docs, unreleased docs
+
 **Docs stack**:
 The optional Copier bundle for a Docs site: the selected Docs engine's dependencies and config, Docs source, tooling, and docs CI workflows.
 _Avoid_: Documentation feature, zensical option

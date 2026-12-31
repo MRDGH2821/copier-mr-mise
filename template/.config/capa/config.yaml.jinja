@@ -110,6 +110,13 @@ rules:
     path: ./rules/rust-cli-release.md
     type: local
 {% endif %}
+{% if q001_use_docs and q002_docs_engine == 'starlight' %}
+  - alwaysApply: true
+    description: Keep Starlight Docs versions aligned with signed v* tags
+    id: versioned-docs
+    path: ./rules/versioned-docs.md
+    type: local
+{% endif %}
 servers:
   - def:
       args:
@@ -163,6 +170,10 @@ skills:
         demand.
       repo: meharshit/technical-writing-pro-max-skill::skills/technical-writing-pro-max
     id: technical-writing-pro-max
+    type: github
+  - def:
+      repo: meharshit/technical-writing-pro-max-skill::skills/accuracy-verifier
+    id: accuracy-verifier
     type: github
 {% endif %}
 {% if q007_build_cli %}

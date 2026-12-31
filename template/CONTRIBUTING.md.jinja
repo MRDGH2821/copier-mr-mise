@@ -102,6 +102,27 @@ For a behavior change, add or update tests when a test suite exists.
 If no relevant test command exists, describe how you tested the behavior directly.
 Keep this guide current as the project adds setup steps, tests, or build commands.
 
+{% if q001_use_docs %}
+
+## Docs before a release tag
+
+Before you prepare a signed `v*` tag, update the Docs source under `docs/` so it
+describes that release. `docs/adr` and `docs/agents` do not count as Docs source
+updates.
+{% if q002_docs_engine == 'starlight' %}
+
+### Starlight Docs versions
+
+Keep one Docs version for every signed `v*` tag, including pre-releases.
+Follow `docs/content/docs/how-to/keep-starlight-docs-versions.md`.
+`prepare-release` checks `docs/` commits and the upcoming Docs version files.
+If those files are missing, it stops and asks whether to freeze that Docs
+version or continue. It does not copy Docs source and does not run
+`accuracy-verifier`. After a signed pre-release `v*` tag, ask which next
+signed tag the Next-release Docs source must describe.
+{% endif %}
+{% endif %}
+
 ## Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):

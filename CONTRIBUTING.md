@@ -160,6 +160,38 @@ merge commit. The package workflow publishes tags newly reachable from `main`
 after that merge. A tag pushed after its commit is already on `main` does not
 trigger publication.
 
+### Starlight Docs versions
+
+This repository keeps one Docs version for every signed `v*` tag from `v0.44.0`
+onward, including pre-releases. The slug is the tag without `v`. The label is
+the signed tag.
+
+`prepare-release` creates the release branch and learns the upcoming tag. If
+`docs/` exists, it checks for `docs/` commits since the last signed `v*` tag, or
+in the last 36 hours when no signed tag exists. It ignores `docs/adr` and
+`docs/agents`. If none exist, it stops and asks whether to continue or update
+docs. For Starlight, it also checks that `docs/content/docs/<slug>/` and
+`docs/content/versions/<slug>.json` exist. If those files are missing, it stops
+and asks whether to freeze that Docs version or continue. It does not copy Docs
+source and does not run `accuracy-verifier`. After a signed pre-release `v*`
+tag, ask which next signed tag the Next-release Docs source must describe.
+
+On the release branch, before the version bump:
+
+1. Make the Next-release Docs source describe the upcoming tag's codebase.
+2. Set `current.label` in `astro.config.mjs` to that tag.
+3. Add the slug and label to the `starlight-versions` list. Keep every earlier
+   signed `v*` entry.
+4. Run `bun run docs:build`, restore a final newline on copied Markdown if needed,
+   format the copied files if `bun fmt` requires it, and commit the copied Docs
+   version.
+5. Use `accuracy-verifier` when you need to check Docs claims against that
+   codebase.
+
+After the bump, update the Next-release Docs source on the same release branch.
+A Docs version must keep describing its own tag. The Docs version becomes public
+after the `main` Docs site deploy.
+
 ## Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
