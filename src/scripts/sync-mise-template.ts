@@ -1,47 +1,16 @@
-import { readdir } from "node:fs/promises";
-import { join, relative, resolve } from "node:path";
+import { relative, resolve } from "node:path";
+
+import { listMiseConfigFiles } from "./mise-config-files";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-async function listMiseConfigs(
-  dir: string,
-  includeJinja = false
-): Promise<string[]> {
-  const files = [join(dir, "config.toml")];
-  const confDir = join(dir, "conf.d");
-  try {
-    const entries = await readdir(confDir, { withFileTypes: true });
-    for (const entry of entries.toSorted((a, b) =>
-      a.name.localeCompare(b.name)
-    )) {
-      if (
-        entry.isFile() &&
-        (entry.name.endsWith(".toml") ||
-          (includeJinja && entry.name.endsWith(".toml.jinja")))
-      ) {
-        files.push(join(confDir, entry.name));
-      }
-    }
-  } catch (error) {
-    if (
-      typeof error !== "object" ||
-      error === null ||
-      !("code" in error) ||
-      error.code !== "ENOENT"
-    ) {
-      throw error;
-    }
-  }
-  return files;
 }
 
 const check = process.argv.slice(2).includes("--check");
 const root = resolve(import.meta.dir, "../..");
 const versions = new Map<string, string>();
 
-const rootConfigs = await listMiseConfigs(resolve(root, ".config/mise"));
+const rootConfigs = await listMiseConfigFiles(resolve(root, ".config/mise"));
 const rootTexts = await Promise.all(
   rootConfigs.map((file) => Bun.file(file).text())
 );
@@ -61,7 +30,7 @@ for (const text of rootTexts) {
 
 const missing = new Set(versions.keys());
 const outdated: string[] = [];
-const templateFiles = await listMiseConfigs(
+const templateFiles = await listMiseConfigFiles(
   resolve(root, "template/.config/mise"),
   true
 );

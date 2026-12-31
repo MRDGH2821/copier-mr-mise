@@ -1,6 +1,8 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
+import { listMiseConfigFiles } from "./mise-config-files";
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -105,27 +107,7 @@ async function loadMiseTasks(
   miseDir: string
 ): Promise<Map<string, Set<string>>> {
   const tasks = new Map<string, Set<string>>();
-  const files = [join(miseDir, "config.toml")];
-  const confDir = join(miseDir, "conf.d");
-  try {
-    const entries = await readdir(confDir, { withFileTypes: true });
-    for (const entry of entries.toSorted((a, b) =>
-      a.name.localeCompare(b.name)
-    )) {
-      if (entry.isFile() && entry.name.endsWith(".toml")) {
-        files.push(join(confDir, entry.name));
-      }
-    }
-  } catch (error) {
-    if (
-      typeof error !== "object" ||
-      error === null ||
-      !("code" in error) ||
-      error.code !== "ENOENT"
-    ) {
-      throw error;
-    }
-  }
+  const files = await listMiseConfigFiles(miseDir);
 
   const fileTexts = await Promise.all(
     files.map(async (file) => ((await exists(file)) ? readText(file) : null))

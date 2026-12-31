@@ -488,6 +488,10 @@ test("CLI reports multiple findings and exits 1", async () => {
       join(REPO_ROOT, "src/scripts/check-docs.ts"),
       "utf8"
     );
+    files["src/scripts/mise-config-files.ts"] = await readFile(
+      join(REPO_ROOT, "src/scripts/mise-config-files.ts"),
+      "utf8"
+    );
     await writeFiles(root, files);
     const result = Bun.spawnSync(["bun", "src/scripts/check-docs.ts"], {
       cwd: root,

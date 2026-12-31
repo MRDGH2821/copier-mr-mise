@@ -3,6 +3,17 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
+async function copySyncScripts(root: string): Promise<void> {
+  await cp(
+    resolve(import.meta.dir, "../src/scripts/sync-mise-template.ts"),
+    join(root, "src/scripts/sync-mise-template.ts")
+  );
+  await cp(
+    resolve(import.meta.dir, "../src/scripts/mise-config-files.ts"),
+    join(root, "src/scripts/mise-config-files.ts")
+  );
+}
+
 test("syncs root pins and pins template-only tools and latest requests by default", async () => {
   const root = await mkdtemp(join(tmpdir(), "sync-mise-template-"));
   const script = join(root, "src/scripts/sync-mise-template.ts");
@@ -21,10 +32,7 @@ test("syncs root pins and pins template-only tools and latest requests by defaul
     });
     await mkdir(join(root, ".config/mise/conf.d"), { recursive: true });
     await mkdir(join(root, "bin"));
-    await cp(
-      resolve(import.meta.dir, "../src/scripts/sync-mise-template.ts"),
-      script
-    );
+    await copySyncScripts(root);
     await writeFile(
       join(root, ".config/mise/config.toml"),
       '[tools]\nbun = "2.0.0"\nhk = { version = "2.1.0", workflow = "release.yml" }\npython = "3.15.2"\n'
@@ -113,10 +121,7 @@ test("leaves unresolved latest requests while updating other pins and checking",
     );
     const script = join(root, "src/scripts/sync-mise-template.ts");
     const template = join(root, "template/.config/mise/config.toml");
-    await cp(
-      resolve(import.meta.dir, "../src/scripts/sync-mise-template.ts"),
-      script
-    );
+    await copySyncScripts(root);
     await writeFile(
       join(root, ".config/mise/config.toml"),
       '[tools]\nbun = "2.0.0"\n'
