@@ -4,6 +4,63 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.44.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.43.0..v0.44.0) - 2026-12-31
+
+### Bug Fixes
+
+- **(hk)** strengthen documentation drift checks - ([d8f40be](https://github.com/MRDGH2821/copier-mr-mise/commit/d8f40be8bb321f456fa752e920cfff67e590250d)) - MRDGH2821
+- **(hk)** fail docs drift checks when inventory sources are missing - ([f019e2e](https://github.com/MRDGH2821/copier-mr-mise/commit/f019e2e4d26a93810339efd8e77519cdb1c70a64)) - MRDGH2821
+- **(hk)** generate Astro types before bun-check - ([de313d3](https://github.com/MRDGH2821/copier-mr-mise/commit/de313d33e3b1bb879790678efc10eb9f6d6f6312)) - MRDGH2821
+- **(megalinter)** share mise config file listing - ([fe16f59](https://github.com/MRDGH2821/copier-mr-mise/commit/fe16f5974c435b515a96e910d0354b8d79984f82)) - MRDGH2821
+- **(megalinter)** resolve Starlight Docs links in lychee - ([9534fea](https://github.com/MRDGH2821/copier-mr-mise/commit/9534feab2f9ea3f6f90ef715e445baa3daa493f7)) - MRDGH2821
+- restore bullet lists inside configure-ci MDX tabs - ([e9e777b](https://github.com/MRDGH2821/copier-mr-mise/commit/e9e777bb1f6e3b24b870f3bb6611429d8292122b)) - MRDGH2821
+
+### Documentation
+
+- migrate docs site content from zensical to starlight - ([e4785af](https://github.com/MRDGH2821/copier-mr-mise/commit/e4785af0fd42744e65c36a60e1f5c12c17024749)) - MRDGH2821
+- add Starlight splash home page - ([988b89b](https://github.com/MRDGH2821/copier-mr-mise/commit/988b89b8cfb6937dddbabbe068690bee4ff3a0e9)) - MRDGH2821
+- sync docs with current template config and tasks - ([30035ad](https://github.com/MRDGH2821/copier-mr-mise/commit/30035ad388e546a4241c8a23c98f2853e9d6e92b)) - MRDGH2821
+- align refpinner description with glossary - ([7afd056](https://github.com/MRDGH2821/copier-mr-mise/commit/7afd056049b8fc26c0926cf9e233bab3f23de797)) - MRDGH2821
+- add ADR 0008 and mark ADR 0001 as template-only - ([d8b56eb](https://github.com/MRDGH2821/copier-mr-mise/commit/d8b56eb35ee584ec7bbee6b661cfec16cdb7d6fc)) - MRDGH2821
+- add Zensical to Starlight migration guide - ([f4ba792](https://github.com/MRDGH2821/copier-mr-mise/commit/f4ba792fcd28306a84a9cfdad8cd69d01fb7f011)) - MRDGH2821
+- sync reference docs and agent instructions with current config - ([19b7e29](https://github.com/MRDGH2821/copier-mr-mise/commit/19b7e29ee0023de2c4ebb2cb0310028193275f98)) - MRDGH2821
+
+### Features
+
+- add new skills for stacks - ([3c36ed7](https://github.com/MRDGH2821/copier-mr-mise/commit/3c36ed7a40a36ce6040b9ff8ea616a54cd9d436c)) - MRDGH2821
+- add check:docs drift verification script and tests - ([2971527](https://github.com/MRDGH2821/copier-mr-mise/commit/2971527e55b8af25cd3e9c1663d07a51eed515f1)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- **(copier)** ignore mdx files in template bunfig - ([5c89217](https://github.com/MRDGH2821/copier-mr-mise/commit/5c89217f41a6c966f65ffa3483d5357bbc5af925)) - MRDGH2821
+- **(hk)** update check-placeholders exclusions for starlight docs - ([e3de5b6](https://github.com/MRDGH2821/copier-mr-mise/commit/e3de5b6e495a6130ae87c8bc9f55bc95599f9610)) - MRDGH2821
+- **(hk)** run check-docs in template_checks - ([b9aa5e6](https://github.com/MRDGH2821/copier-mr-mise/commit/b9aa5e662b5d6df2dd4892b9df57f26de3f2412c)) - MRDGH2821
+- **(hk)** exclude migration guide from check-placeholders - ([781986a](https://github.com/MRDGH2821/copier-mr-mise/commit/781986a7d354228545f65324289b7ad2e2fa291c)) - MRDGH2821
+- merge pull request #172 from MRDGH2821/chore/release-v0.43.0 - ([264eff0](https://github.com/MRDGH2821/copier-mr-mise/commit/264eff02c63c5bcc64b3a986f9abd2eaa0e93b5c)) - Mihir Rabade
+- format files & update lockfiles - ([ce5a022](https://github.com/MRDGH2821/copier-mr-mise/commit/ce5a02244f0cb416226f8039d40f049fb8d00a5a)) - MRDGH2821
+- add TWPM sister skills to capa config - ([ac1e5a9](https://github.com/MRDGH2821/copier-mr-mise/commit/ac1e5a9da2980f47304115f1d4ce8a97582c6d87)) - MRDGH2821
+- merge pull request #173 from MRDGH2821/MRDGH2821/feat/stack-skills-and-starlight-docs - ([d045842](https://github.com/MRDGH2821/copier-mr-mise/commit/d045842f258d982812b1f77c18beffaf1de92fe7)) - Mihir Rabade
+- merge pull request #174 from MRDGH2821/MRDGH2821/fix/docs-drift-checks - ([98543f4](https://github.com/MRDGH2821/copier-mr-mise/commit/98543f4ed91a18b8b60ff85f6a3b8d1afbedd8b8)) - Mihir Rabade
+
+### Style
+
+- match format with root - ([4d7d1ef](https://github.com/MRDGH2821/copier-mr-mise/commit/4d7d1efcaa3f3a60077bd3737a0bb527d46b5673)) - MRDGH2821
+
+### Tests
+
+- add starlight docs validation tests - ([bea5c51](https://github.com/MRDGH2821/copier-mr-mise/commit/bea5c51025b865d8e3eaad0c7353b358412e413b)) - MRDGH2821
+
+### Build
+
+- **(mise)** replace zensical with starlight deps and config - ([5ad8e9b](https://github.com/MRDGH2821/copier-mr-mise/commit/5ad8e9b3f914d57f0a27281722b19ed4646f296f)) - MRDGH2821
+- **(mise)** update pins - ([23c9c8f](https://github.com/MRDGH2821/copier-mr-mise/commit/23c9c8f9bada717834ab4d91ba2216df3d8923a2)) - MRDGH2821
+
+### Ci
+
+- **(github)** switch docs workflow from zensical to starlight - ([1e78ff4](https://github.com/MRDGH2821/copier-mr-mise/commit/1e78ff4c6633b209ca75c1f4bb73efba54b864fd)) - MRDGH2821
+
+---
+
 ## [0.43.0](https://github.com/MRDGH2821/copier-mr-mise/compare/v0.42.1..v0.43.0) - 2026-12-30
 
 ### Documentation
