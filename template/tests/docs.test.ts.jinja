@@ -46,8 +46,11 @@ describe("Starlight docs", () => {
     for (const slug of slugs) {
       const md = join(DOCS_DIR, slug + ".md");
       const mdx = join(DOCS_DIR, slug + ".mdx");
+      if (existsSync(md) || existsSync(mdx)) {
+        continue;
+      }
       expect(
-        existsSync(md) || existsSync(mdx),
+        existsSync(join(DOCS_DIR, slug)),
         "Missing doc for slug: " + slug
       ).toBe(true);
     }

@@ -106,7 +106,10 @@ test("renders both docs engines across providers and keeps them mutually exclusi
           expect(astro).toContain('site: "https://__FILL_ME_IN__"');
           expect(astro).toContain('base: "/docs-check"');
           expect(astro).toContain("starlight({");
+          expect(astro).toContain("starlight-versions");
+          expect(astro).toContain("versions: []");
           expect(contentConfig).toContain("docsLoader");
+          expect(contentConfig).toContain("docsVersionsLoader");
           expect(indexMdx).toContain('title: "Docs Check"');
           expect(hasFavicon).toBe(true);
           expect(hasAssets).toBe(true);
@@ -125,7 +128,8 @@ test("renders both docs engines across providers and keeps them mutually exclusi
           expect(pkg.dependencies).toEqual({
             "@astrojs/starlight": "^0.43.4",
             astro: "^7.3.6",
-            sharp: "^0.35.3"
+            sharp: "^0.35.3",
+            "starlight-versions": "^0.10.2"
           });
           expect(pkg.overrides).toEqual({
             "css-select": "^7.0.0",
