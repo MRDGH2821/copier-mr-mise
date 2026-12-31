@@ -344,6 +344,31 @@ test("reports a root-only scope that is also in the template", async () => {
   }
 });
 
+test("reports missing inventory sources instead of skipping those checks", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-missing-sources-"));
+  try {
+    const files = makeCleanFixture();
+    delete files["template/.config/hk.pkl.jinja"];
+    delete files["cog.toml"];
+    delete files["template/cog.toml.jinja"];
+    delete files["template/.config/capa/config.yaml.jinja"];
+    await writeFiles(root, files);
+    const findings = await checkDocs(root);
+    expect(findings).toContain(
+      "[hk-groups] missing source: `template/.config/hk.pkl.jinja`"
+    );
+    expect(findings).toContain("[cog-scopes] missing source: `cog.toml`");
+    expect(findings).toContain(
+      "[cog-scopes] missing source: `template/cog.toml.jinja`"
+    );
+    expect(findings).toContain(
+      "[capa] missing source: `template/.config/capa/config.yaml.jinja`"
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("reports a documented shared scope missing from the template", async () => {
   const root = await mkdtemp(join(tmpdir(), "check-docs-shared-scope-"));
   try {

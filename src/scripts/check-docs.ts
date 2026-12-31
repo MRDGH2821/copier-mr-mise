@@ -434,12 +434,24 @@ export async function checkDocs(root: string): Promise<string[]> {
       "tooling-and-tasks.md",
       findings
     );
+  } else {
+    findings.push(
+      "[hk-groups] missing source: `template/.config/hk.pkl.jinja`"
+    );
   }
 
   // 5d. cog.toml scopes
   const rootCogPath = join(root, "cog.toml");
   const templateCogPath = join(root, "template/cog.toml.jinja");
-  if ((await exists(rootCogPath)) && (await exists(templateCogPath))) {
+  const rootCogExists = await exists(rootCogPath);
+  const templateCogExists = await exists(templateCogPath);
+  if (!rootCogExists) {
+    findings.push("[cog-scopes] missing source: `cog.toml`");
+  }
+  if (!templateCogExists) {
+    findings.push("[cog-scopes] missing source: `template/cog.toml.jinja`");
+  }
+  if (rootCogExists && templateCogExists) {
     const rootScopes = parseScopesFromToml(await readText(rootCogPath));
     const templateScopes = parseScopesFromToml(await readText(templateCogPath));
     const allScopes = new Set([...rootScopes, ...templateScopes]);
@@ -493,7 +505,11 @@ export async function checkDocs(root: string): Promise<string[]> {
 
   // 5e. template Capa config
   const capaConfigPath = join(root, "template/.config/capa/config.yaml.jinja");
-  if (await exists(capaConfigPath)) {
+  if (!(await exists(capaConfigPath))) {
+    findings.push(
+      "[capa] missing source: `template/.config/capa/config.yaml.jinja`"
+    );
+  } else {
     const capaRaw = stripJinjaLines(await readText(capaConfigPath));
     const capa: unknown = Bun.YAML.parse(capaRaw);
     if (!isRecord(capa)) {
