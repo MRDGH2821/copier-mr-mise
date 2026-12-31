@@ -347,8 +347,8 @@ test("omits all docs files when q001_use_docs is disabled", async () => {
   }
 }, 120_000);
 
-test("repo-root zensical-docs workflow excludes .config and mise lockfile paths", async () => {
-  const workflowPathRel = ".github/workflows/zensical-docs.yml";
+test("repo-root starlight-docs workflow excludes .config and mise lockfile paths", async () => {
+  const workflowPathRel = ".github/workflows/starlight-docs.yml";
   const workflow = await readFile(
     resolve(import.meta.dir, "..", workflowPathRel),
     "utf8"
@@ -357,7 +357,17 @@ test("repo-root zensical-docs workflow excludes .config and mise lockfile paths"
   expect(workflow).not.toContain("mise.lock");
   const doc = asRecord(Bun.YAML.parse(workflow), workflowPathRel);
   const onBlock = asRecord(doc.on, `${workflowPathRel}.on`);
-  const expectedPaths = [workflowPathRel, "docs/src/**", "zensical.toml"];
+  const expectedPaths = [
+    workflowPathRel,
+    "astro.config.mjs",
+    "bun.lock",
+    "docs/assets/**",
+    "docs/content/**",
+    "docs/content.config.ts",
+    "docs/public/**",
+    "package.json",
+    "tsconfig.json"
+  ];
   expect(asRecord(onBlock.pull_request).paths).toEqual(expectedPaths);
   expect(asRecord(onBlock.push).paths).toEqual(expectedPaths);
 });

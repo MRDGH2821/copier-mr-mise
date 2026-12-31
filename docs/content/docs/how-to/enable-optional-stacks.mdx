@@ -1,4 +1,9 @@
-# Enable or Toggle Optional Stacks
+---
+description: Enable optional language, Docs, AI, Taste skill, and Orca stacks when scaffolding or updating a repository.
+title: Enable or Toggle Optional Stacks
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
 
 Enable an optional stack when you scaffold a repository, or toggle it later with `copier update`.
 
@@ -6,35 +11,34 @@ Pass `-d` (`--data`) on the Copier command. Each `use_*` question defaults to `f
 
 ## Language stacks
 
-<!-- rumdl-disable MD046 -->
-
-=== "Python"
-
+<Tabs>
+  <TabItem label="Python">
     Enable with `-d q005_use_python=true`:
 
     - Adds `.config/mise/conf.d/python.toml`. That file pins `python`, `ruff`, `ty`, and `uv`, and it sets `deps.uv.auto = true`.
     - Adds `pyproject.toml`. On release, `cog bump` runs `uv version {{version}} --no-sync` when this stack is on.
     - Adds an hk `python` group in `.config/hk.pkl`: `ruff-format`, `ruff` (it depends on `ruff-format`), `ty`, and `uv_lock`.
-
-=== "Rust"
-
+    - With `q010_use_ai=true`, adds the `python-pro` Capa skill.
+  </TabItem>
+  <TabItem label="Rust">
     Enable with `-d q005_use_rust=true`:
 
     - Adds `.config/mise/conf.d/rust.toml`. That file pins `rust` with the `clippy` and `rustfmt` components, `cargo:cargo-edit`, and `mr-boxington`.
     - Adds `Cargo.toml` (package name, edition `2024`, version `0.0.0`) and a starter hello-world binary at `src/main.rs`. There is no `src/lib.rs`.
     - Adds an hk `rust` group: `cargo_fmt`, `cargo_check` (it depends on `cargo_fmt`), `cargo_clippy` (it depends on `cargo_check`), and `cargo_test`.
     - On release, `cog bump` runs `cargo set-version {{version}}` when this stack is on.
+    - With `q010_use_ai=true`, adds the `rust-engineer` Capa skill.
 
-    With `q007_build_cli=true`, Copier also adds `.anodizer.yaml` with a top-level `crates:` entry for `q000_project_slug` at `path: "."`.
-
-=== "Typst"
-
+    With `q007_build_cli=true`, Copier also adds `.anodizer.yaml` with a top-level `crates:` entry for `q000_project_slug` at `path: "."`, and (with `q010_use_ai=true`) the `rust-cli-release` rule plus `cli-for-agents`, `unix-cli`, and `cli-developer` skills.
+  </TabItem>
+  <TabItem label="Typst">
     Enable with `-d q004_use_typst=true`:
 
     - Adds `.config/mise/conf.d/typst.toml` with `typst`, `tinymist`, and `typstyle`.
     - Adds an hk `typst` group: `typstyle`, and `tinymist` (it depends on `typstyle`).
 
-<!-- rumdl-enable MD046 -->
+  </TabItem>
+</Tabs>
 
 ## Docs stack (`q001_use_docs`)
 
@@ -57,7 +61,7 @@ Choose with `-d q002_docs_engine=zensical`. It adds:
 - `zensical.toml` with `docs_dir = "docs/src"` and a starter `docs/src/index.md`. Set `site_url` in place of `__FILL_ME_IN__`.
 - The Zensical docs workflow for the CI provider you chose: `.github/workflows/zensical-docs.yml`, `.gitlab/workflows/zensical-docs.yml`, or `.forgejo/workflows/zensical-docs.yml`.
 
-Existing Zensical projects updating with Copier answer `q002_docs_engine=zensical` to keep their current Docs engine.
+Existing Zensical projects updating with Copier answer `q002_docs_engine=zensical` to keep their current Docs engine, or follow [Migrate from Zensical to Starlight](/copier-mr-mise/how-to/migrate-zensical-to-starlight/) to switch manually.
 
 ## Capa (`q010_use_ai`)
 
@@ -82,7 +86,7 @@ That command generates `.agents/skills/`. `deps.capabilities` in the same file r
 
 The generated Capa configuration loads `tag-message`, `prepare-release`, `file-copier-mr-mise-feedback`, `update-repo-metadata`, and `which-skill` from the GitHub plugin `MRDGH2821/copier-mr-mise::plugins/copier-mr-mise`.
 Invoke `/file-copier-mr-mise-feedback` explicitly to draft scrubbed feedback for `MRDGH2821/copier-mr-mise`; if `gh` is unavailable or unauthenticated, it skips the remote duplicate check and prints local drafts with suggested `gh issue create --body-file` commands.
-The [agent plugin tutorial](../tutorials/using-agent-plugin.md) shows how that differs from this template repository.
+The [agent plugin tutorial](/copier-mr-mise/tutorials/using-agent-plugin/) shows how that differs from this template repository.
 
 ## Taste skill (`q010_use_taste_skill`)
 

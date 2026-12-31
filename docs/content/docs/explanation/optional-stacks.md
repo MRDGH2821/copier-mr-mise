@@ -1,4 +1,7 @@
-# Design of Optional Stacks
+---
+description: Why optional stacks are self-contained bundles, how Docs source layouts differ per engine, and why template/ ships no lockfiles.
+title: Design of Optional Stacks
+---
 
 Every optional capability in `copier-mr-mise` is a self-contained bundle: a question in `copier.yml`, a set of files under `template/`, and a matching `_exclude` rule. Disabling a bundle removes its files; enabling it later adds them back.
 
@@ -44,7 +47,7 @@ Enable with `-d q001_use_docs=true` (default is `false`) to add a Docs site to y
   chosen `CI provider`. Replace `__FILL_ME_IN__` in `astro.config.mjs`
   (`site`), and adjust `base` for a Forgejo `pages` repository.
 - **Zensical (`zensical`)** adds `.config/mise/conf.d/zensical-docs.toml` (pins `pypi:zensical`, `mise run docs` runs `zensical serve`), `zensical.toml` with `docs_dir = "docs/src"` and a starter `docs/src/index.md`, and the `zensical-docs.yml` workflow for the chosen `CI provider`.
-- **Existing projects on `copier update`** answer `q002_docs_engine=zensical` to keep Zensical. `starlight` is the default for new answers; there is no automated engine migration.
+- **Existing projects on `copier update`** answer `q002_docs_engine=zensical` to keep Zensical. `starlight` is the default for new answers; there is no automated engine migration (see [Migrate from Zensical to Starlight](/copier-mr-mise/how-to/migrate-zensical-to-starlight/)).
 
 ## AI and Orca stacks
 
@@ -58,7 +61,7 @@ Enable with `-d q001_use_docs=true` (default is `false`) to add a Docs site to y
 
 ## Why Docs source layout is engine-specific
 
-Zensical's default `docs_dir` is `docs`, which would ingest non-site material stored under `docs/` (such as agent notes or plugin directories). Setting `docs_dir = "docs/src"` in the root `zensical.toml` and in `template/zensical.toml.jinja` keeps the **Docs source** isolated from everything else under `docs/` and lets CI workflows filter cleanly on `docs/src/**`.
+Zensical's default `docs_dir` is `docs`, which would ingest non-site material stored under `docs/` (such as agent notes or plugin directories). Setting `docs_dir = "docs/src"` in `template/zensical.toml.jinja` keeps the **Docs source** isolated from everything else under `docs/` and lets CI workflows filter cleanly on `docs/src/**`.
 
 Starlight uses a root-config Astro layout: `astro.config.mjs` sits at the
 repository root and its content collections live under `docs/content/docs/`,
@@ -67,7 +70,7 @@ engine-specific layout is recorded in [ADR 0004: Docs source layout is
 engine-specific](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0004-docs-source-layout-per-engine.md);
 the Zensical layout is recorded in [ADR 0001: Docs source lives under
 `docs/src`](https://github.com/MRDGH2821/copier-mr-mise/blob/main/docs/adr/0001-docs-source-under-docs-src.md).
-The root repository's own Docs site stays on Zensical; generated projects
+The root repository's own Docs site uses Starlight; generated projects
 choose the engine with `q002_docs_engine`.
 
 ## Why generated projects ship without committed lockfiles
@@ -95,4 +98,4 @@ The same rule covers Bun lockfiles: `template/` ships no lockfiles of any kind. 
 
 ## Where to go next
 
-Start with [How the Template Works](architecture.md) for the layered stack, then [Enable or Toggle Optional Stacks](../how-to/enable-optional-stacks.md) for setup steps. The [GLOSSARY](https://github.com/MRDGH2821/copier-mr-mise/blob/main/GLOSSARY.md) defines the shared vocabulary.
+Start with [How the Template Works](/copier-mr-mise/explanation/architecture/) for the layered stack, then [Enable or Toggle Optional Stacks](/copier-mr-mise/how-to/enable-optional-stacks/) for setup steps. The [GLOSSARY](https://github.com/MRDGH2821/copier-mr-mise/blob/main/GLOSSARY.md) defines the shared vocabulary.

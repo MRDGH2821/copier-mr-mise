@@ -2,18 +2,34 @@
   "name": "copier-mr-mise",
   "version": "0.43.0",
   "license": "MIT",
+  "type": "module",
   "scripts": {
+    "astro": "astro",
     "bump:hk-template": "bun src/scripts/bump-hk-template.ts",
     "bump:plugin": "bun src/scripts/bump-plugin.ts",
+    "check:docs": "bun src/scripts/check-docs.ts",
     "diff:template": "bun src/scripts/diff-template.ts",
     "diff:template-file": "bun src/scripts/diff-template-file.ts",
+    "docs:build": "astro build",
+    "docs:dev": "astro dev",
+    "docs:preview": "astro preview",
     "pkl:gen": "bun src/scripts/gen-builtins.ts",
     "sync:bun": "bun src/scripts/sync-bun-version.ts",
     "sync:mise": "bun src/scripts/sync-mise-template.ts",
     "test": "bun test"
   },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.3.6",
+    "sharp": "^0.35.3"
+  },
   "devDependencies": {
     "@types/bun": "^1.5.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   },
   "engines": {
     "bun": "^1.5.0"

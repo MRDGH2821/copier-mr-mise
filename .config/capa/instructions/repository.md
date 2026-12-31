@@ -51,8 +51,11 @@ Keep shared policies in `template/.config/capa/rules/`; the root Capa configurat
 
 **Copier answers** (`copier.yml`): `q000_project_name`, `q000_ci` (`github`,
 `gitlab`, or `forgejo`), `q001_use_docs`, `q002_docs_engine` (`starlight` default
-or `zensical`, available only when `q001_use_docs` is enabled), `q010_use_ai`,
-and `q010_use_taste_skill` (available only when `q010_use_ai` is enabled).
+or `zensical`, available only when `q001_use_docs` is enabled), `q004_use_typst`,
+`q005_use_python`, `q005_use_rust`, `q007_build_cli` (available only when
+`q005_use_rust` is enabled), `q010_use_ai`, `q010_use_orca`, and
+`q010_use_taste_skill` (available only when `q010_use_ai` is enabled).
+`q000_project_slug` is derived automatically (`ask: false`).
 Post-copy checks mise; `lic` runs on copy; Capa installs managed agent files and
 skills from `.config/capa/config.yaml`.
 

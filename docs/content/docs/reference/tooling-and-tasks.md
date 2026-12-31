@@ -1,4 +1,7 @@
-# Tools, Tasks, and Hooks
+---
+description: Reference for mise tasks, hk step groups, Git hooks, custom mr-hk-hooks builtins, the agent plugin, and Cocogitto.
+title: Tools, Tasks, and Hooks
+---
 
 Generated projects and this template repository share some tasks but not all. This page lists the `mise` tasks a generated project receives first, then the tasks that exist only in the template repository, then the `hk` groups, Git hooks, custom builtins, agent plugin, and Cocogitto configuration.
 
@@ -17,7 +20,7 @@ These are the tasks a generated project exposes. They come from `template/.confi
 | `ai-setup`             | `capa install --yes`                       | Optional: requires `q010_use_ai`. Defined in `.config/mise/conf.d/ai.toml`; installs or refreshes agent skills and MCP configuration. It also runs from the `postinstall` hook. |
 | `docs`                 | `zensical serve` or `bun run docs:dev`     | Optional: requires `q001_use_docs`. Defined in `.config/mise/conf.d/zensical-docs.toml` or `starlight-docs.toml`; serves the Docs site with live reload.                        |
 
-Generated projects do not define `test`, `diff:template`, `pkl:*`, `sync:mise`, or `update-ci-refs`; those are maintainer tasks in the next section.
+Generated projects do not define `bump`, `test`, `diff:template`, `pkl:*`, `sync:mise`, or `update-ci-refs`; those are maintainer tasks in the next section.
 
 ## Maintainer `mise` Tasks (Template Repository Only)
 
@@ -25,6 +28,7 @@ These tasks exist only in this repository's `.config/mise/config.toml`; generate
 
 | Task                              | Command                                                                                                                                       | Notes                                                                                                                                                                                                                                                                                         |
 | :-------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bump`                            | `mise up --bump`, `mise lock --upgrade`, then `sync:mise`                                                                                     | Bumps pinned mise tools, upgrades `.config/mise/mise.lock`, and syncs template pins.                                                                                                                                                                                                          |
 | `check`                           | `mise run pkl:gen && git diff --exit-code -- src/hk-hooks/MrHkHooks.pkl`, then `mise run pkl:test`, `hk check --all --quiet`, and `cog check` | Generated-project `check` plus a Pkl generation gate and builtin tests.                                                                                                                                                                                                                       |
 | `diff:template`                   | `bun run diff:template`                                                                                                                       | Lists files unique to either tree and matching files that differ; exits with status `1` when differences exist.                                                                                                                                                                               |
 | `pkl:dist` (depends on `pkl:gen`) | `pkl project package src/hk-hooks`                                                                                                            | Packages the `mr-hk-hooks` Pkl project.                                                                                                                                                                                                                                                       |
@@ -45,7 +49,7 @@ Generated projects load `.config/hk.pkl.jinja`, which renders to `.config/hk.pkl
 | `python`            | `ruff` (depends on `ruff-format`), `ruff-format`, `ty`, `uv_lock`                                                                                                                                                                                        | `q005_use_python`                                    |
 | `rust`              | `cargo_fmt`, `cargo_check` (depends on `cargo_fmt`), `cargo_clippy` (depends on `cargo_check`), `cargo_test`                                                                                                                                             | `q005_use_rust`                                      |
 | `typst`             | `tinymist` (depends on `typstyle`), `typstyle`                                                                                                                                                                                                           | `q004_use_typst`                                     |
-| `typescript`        | `bun-check`, `bun-test`                                                                                                                                                                                                                                  | Always                                               |
+| `typescript`        | `bun-check`, `bun-test`, `bun-lint`                                                                                                                                                                                                                      | Always                                               |
 | `text-style`        | `trailing-whitespace`, `mixed-line-ending`, `editorconfig-checker`, `fix-smart-quotes`                                                                                                                                                                   | Always                                               |
 | `markdown`          | `rumdl-format`, `rumdl` (depends on `rumdl-format`), `ryl-markdown-format`, `ryl-markdown` (depends on `ryl-markdown-format`), `sort-markdown-tables`, `design.md`                                                                                       | Always; `design.md` only with `q010_use_taste_skill` |
 | `repository-checks` | `check-added-large-files`, `check-case-conflict`, `check-executables-have-shebangs`, `check-merge-conflict`, `check-portable-filenames`, `check-shebang-scripts-are-executable`, `check-symlinks`, `destroyed-symlinks`, `check-placeholders`, `ls-lint` | Always                                               |
@@ -64,6 +68,13 @@ Steps with a `depends` entry wait for the named step before running. The optiona
 ```
 
 It enforces a single newline at the end of each file. Because it is declared with `exclusive = true`, `hk` runs it after earlier steps and blocks later steps until it finishes, so it is not bundled with any group.
+
+### Maintainer-only `template_checks` group
+
+This repository's root `.config/hk.pkl` adds a `template_checks` group that generated projects do not receive:
+
+- `check-docs` — read-only step running `bun run check:docs` (`src/scripts/check-docs.ts`) once per invocation to verify Copier options/exclusions, `mise exec --no-deps`, `mise` tasks, `mr-hk-hooks` builtins, `hk` step groups, `cog.toml` scopes, and template Capa inventories against the Docs site.
+- `sync-pins` — runs `bun run sync:mise --check` (fix runs `bun run sync:mise`) when root or template `mise` configs change.
 
 ## Git Hooks
 
@@ -89,7 +100,18 @@ It enforces a single newline at the end of each file. Because it is declared wit
 
 `check_placeholders`, `cspell_sort`, `gitignore_tidy`, `jscpd_sort`, `key_sort`, `sort_markdown_tables`, and `toml_sort` are the complete set of custom builtins. The `sorting` and `repository-checks` groups combine them with `hk` builtins such as `keep-sorted` and `ls-lint`; other groups use builtins such as `pkl`, `tombi`, `ryl`, and `rumdl`.
 
-In this repository, `.config/hk.pkl` adds `docs/src/explanation/optional-stacks.md`, `docs/src/reference/copier-options.md`, and `tests/copier-docs.test.ts` to the `check-placeholders` exclusions because they intentionally mention the placeholder marker.
+In this repository, `.config/hk.pkl` adds the following paths to the
+`check-placeholders` exclusions because they intentionally mention the
+placeholder marker:
+
+- `docs/content/docs/explanation/optional-stacks.md`
+- `docs/content/docs/how-to/enable-optional-stacks.mdx`
+- `docs/content/docs/how-to/hk-and-megalinter.md`
+- `docs/content/docs/how-to/migrate-zensical-to-starlight.md`
+- `docs/content/docs/reference/copier-options.md`
+- `docs/content/docs/reference/tooling-and-tasks.md`
+- `docs/content/docs/tutorials/first-project.md`
+- `tests/copier-docs.test.ts`
 
 ## Agent Plugin (`plugins/copier-mr-mise/`)
 
@@ -106,8 +128,8 @@ Its version in `plugins/copier-mr-mise/plugin.json` is kept in sync by `cog bump
 ## Cocogitto (`cog.toml`)
 
 - **Tag prefix**: `v`
-- **Valid scopes**: `cocogitto`, `copier`, `cspell`, `github`, `hk`, `jscpd`, `megalinter`, `mise`, `pre-commit`, `prettier`, `treefmt`, `version`, `vscode`, `zed`
+- **Valid scopes**: `cocogitto`, `copier`, `cspell`, `github`, `hk`, `jscpd`, `main` (root repository only), `megalinter`, `mise`, `pre-commit`, `prettier`, `treefmt`, `version`, `vscode`, `zed`
 - **Pre-bump hooks**: Update `package.json` with `bun pm version`, update the `hk` template and plugin versions with `bun run bump:hk-template` and `bun run bump:plugin`, regenerate `CHANGELOG.md` with `bunx git-cliff`, and format it with `hk fix CHANGELOG.md`.
 - **Post-bump hooks**: Force-sign the created Git tag with `git tag {{version_tag}} {{version_tag}}^{} --force --sign`.
 
-Generated projects use the same scopes and tag prefix in their `cog.toml.jinja`, but their pre-bump hooks also bump the version in `Cargo.toml` when `q005_use_rust` is enabled and in `pyproject.toml` when `q005_use_python` is enabled.
+Generated projects use the same tag prefix and scopes in `cog.toml.jinja` (without `main`), and their pre-bump hooks also bump the version in `Cargo.toml` when `q005_use_rust` is enabled and in `pyproject.toml` when `q005_use_python` is enabled.

@@ -14,8 +14,8 @@ Researched on 2026-12-11 how generated projects should publish Zensical docs usi
   On GitLab, this repository's template already uses the official `jdxcode/mise` image and a committed `./bin/mise` wrapper with `.mise/` caching.
   [mise: Continuous integration](https://mise.jdx.dev/continuous-integration.html);
   [mise-action: Lock files and inputs](https://github.com/jdx/mise-action/blob/main/README.md)
-- **This Copier template repository (root) already pins Zensical and builds docs through mise on GitHub Pages**, not pip: `jdx/mise-action` then `mise exec pypi:zensical -- zensical build --clean --strict`, with deploy gated to non-PR pushes to `main` or `master`. [`.github/workflows/zensical-docs.yml`](../../.github/workflows/zensical-docs.yml#L15-L37)
-- **Root mise declares Zensical in a `conf.d` fragment** with a local `docs` serve task and a pinned PyPI tool version. [`.config/mise/conf.d/zensical-docs.toml`](../../.config/mise/conf.d/zensical-docs.toml#L1-L5)
+- **This Copier template repository (root) already pins Zensical and builds docs through mise on GitHub Pages**, not pip: `jdx/mise-action` then `mise exec pypi:zensical -- zensical build --clean --strict`, with deploy gated to non-PR pushes to `main` or `master`. `.github/workflows/zensical-docs.yml` (removed)
+- **Root mise declares Zensical in a `conf.d` fragment** with a local `docs` serve task and a pinned PyPI tool version. `.config/mise/conf.d/zensical-docs.toml` (removed)
 - **Root `mise.lock` records `pypi:zensical` 0.1.5 with a uv dependency graph** under `.config/mise/locks/pypi-zensical/0.1.5/`. [`.config/mise/mise.lock`](../../.config/mise/mise.lock#L891-L895); [`.config/mise/locks/pypi-zensical/0.1.5/pyproject.toml`](https://github.com/MRDGH2821/copier-mr-mise/blob/2b2229c1e2dc49a525d309c93254113cd065ee27/.config/mise/locks/pypi-zensical/0.1.5/pyproject.toml#L1-L5)
 - **Template docs workflows added on this branch still use `actions/setup-python` / `python:3.13` and unpinned `pip install zensical`**,
   while sibling `mise-check` workflows on the same platforms already use mise.
@@ -39,8 +39,8 @@ Researched on 2026-12-11 how generated projects should publish Zensical docs usi
 | Forgejo            | (no root docs workflow)                                                          | pip + `git-pages/action`; should use full `https://github.com/jdx/mise-action@…` URL like `mise-check`                       |
 | Lockfile           | Committed `.config/mise/mise.lock` + `locks/pypi-zensical/`                      | No committed `mise.lock` under `template/.config/mise/` (generated projects rely on `lockfile = true` to create one locally) |
 
-**Concrete reuse target:** treat root [`.github/workflows/zensical-docs.yml`](../../.github/workflows/zensical-docs.yml) and
-[`.config/mise/conf.d/zensical-docs.toml`](../../.config/mise/conf.d/zensical-docs.toml) as the GitHub reference
+**Concrete reuse target:** treat root `.github/workflows/zensical-docs.yml` (removed) and
+`.config/mise/conf.d/zensical-docs.toml` (removed) as the GitHub reference
 implementation, and transplant the **tooling** half of that pattern into each template CI file using the same
 machinery as the existing `mise-check` workflows on that platform. Keep platform-specific **Pages publish** steps
 already encoded in each template file (GitHub artifact + `deploy-pages`, GitLab `pages: publish: site`,
@@ -58,7 +58,7 @@ Forgejo `codeberg.org/git-pages/action`).
    [`template/.github/workflows/mise-check.yml`](../../template/.github/workflows/mise-check.yml)
    (pinned `jdx/mise-action@…`, `cache: true`), then `mise exec pypi:zensical -- zensical build --clean --strict`.
    Align deploy/upload `if:` conditions and concurrency with root
-   [`.github/workflows/zensical-docs.yml`](../../.github/workflows/zensical-docs.yml#L2-L28)
+   `.github/workflows/zensical-docs.yml` (removed)
    (PR builds only; deploy on non-PR `main`/`master`).
    Extend `paths` triggers to include `.config/mise/conf.d/zensical-docs.toml`, `.config/mise/mise.lock`, and
    zensical lock sidecars—not only `docs/**`.
@@ -83,8 +83,8 @@ Forgejo `codeberg.org/git-pages/action`).
 
 ### In-repository
 
-- [`.github/workflows/zensical-docs.yml`](../../.github/workflows/zensical-docs.yml)
-- [`.config/mise/conf.d/zensical-docs.toml`](../../.config/mise/conf.d/zensical-docs.toml)
+- `.github/workflows/zensical-docs.yml` (removed)
+- `.config/mise/conf.d/zensical-docs.toml` (removed)
 - [`.config/mise/config.toml`](../../.config/mise/config.toml)
 - [`.config/mise/mise.lock`](../../.config/mise/mise.lock)
 - [`.config/mise/locks/pypi-zensical/0.1.5/pyproject.toml`](https://github.com/MRDGH2821/copier-mr-mise/blob/2b2229c1e2dc49a525d309c93254113cd065ee27/.config/mise/locks/pypi-zensical/0.1.5/pyproject.toml)

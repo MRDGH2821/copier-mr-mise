@@ -1,4 +1,7 @@
-# Create Your First Project
+---
+description: Scaffold a repository from copier-mr-mise, install its mise tools, and make a first commit accepted by the Git hooks.
+title: Create Your First Project
+---
 
 This tutorial scaffolds a repository from `copier-mr-mise`, installs its mise tools, and makes a first commit that the Git hooks accept.
 
@@ -128,5 +131,5 @@ The `commit-msg` hook also runs cspell on the commit message. Add the term to th
 
 ## Next steps
 
-- Learn how to [enable or toggle optional stacks](../how-to/enable-optional-stacks.md) on an existing project.
-- Read the [Copier options reference](../reference/copier-options.md) for every question and default.
+- Learn how to [enable or toggle optional stacks](/copier-mr-mise/how-to/enable-optional-stacks/) on an existing project.
+- Read the [Copier options reference](/copier-mr-mise/reference/copier-options/) for every question and default.

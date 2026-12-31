@@ -1,4 +1,7 @@
-# Test and Sync Template Changes
+---
+description: Compare root and template/ files, render test copies, update pinned CI refs, and run the repository check suite.
+title: Test and Sync Template Changes
+---
 
 If you are contributing to `copier-mr-mise` itself, changes to shared tooling must stay aligned between the repository root and `template/`.
 
@@ -55,12 +58,30 @@ The command requires network access; when offline (or passed `--offline`), it ex
 refpinner: update needs network access and cannot run offline
 ```
 
-## Run Repository Checks
+## Bump Pinned Tools and Build Docs
 
-Before committing, run the full check suite:
+Bump pinned root `mise` tools, upgrade `.config/mise/mise.lock`, and sync `template/` pins in one step:
 
 ```sh
+mise run bump
+```
+
+Preview or build this repository's Starlight Docs site:
+
+```sh
+mise run docs
+bun run docs:build
+```
+
+## Run Repository Checks
+
+Before committing, run the doc-drift check and the full check suite:
+
+```sh
+bun run check:docs
 mise run check
 ```
 
-This regenerates and verifies `src/hk-hooks/MrHkHooks.pkl`, runs `hk test`, checks all files with `hk check --all --quiet`, and validates commit history with `cog check`.
+`bun run check:docs` checks structured documentation tables and local references against `copier.yml`, `mise` configs, `src/hk-hooks/MrHkHooks.pkl`, `template/.config/hk.pkl.jinja`, `cog.toml`, and `template/.config/capa/`.
+
+`mise run check` regenerates and verifies `src/hk-hooks/MrHkHooks.pkl`, runs `hk test`, checks all files with `hk check --all --quiet` (which includes `template_checks.check-docs` and `sync-pins`), and validates commit history with `cog check`.
