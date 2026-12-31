@@ -1,5 +1,5 @@
 import { readdir, readFile, stat } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -67,8 +67,8 @@ function parseMarkdownTableRows(section: string): string[][] {
   return rows;
 }
 
-function firstBacktick(cell: string): string | undefined {
-  return cell.match(/`([^`]+)`/)?.[1];
+function tableName(cell: string): string {
+  return cell.match(/`([^`]+)`/)?.[1] ?? cell.trim();
 }
 
 function allBackticks(cell: string): string[] {
@@ -155,11 +155,15 @@ function checkMiseExecNoDeps(
   for (let i = 0; i < entries.length; i++) {
     const entry = entries[i];
     const command =
-      isRecord(entry) && typeof entry.command === "string" ? entry.command : "";
+      typeof entry === "string"
+        ? entry
+        : isRecord(entry) && typeof entry.command === "string"
+          ? entry.command
+          : "";
     if (!command) continue;
-    const lines = command.split(/\r?\n/);
+    const lines = command.replace(/\\\r?\n/g, "").split(/\r?\n/);
     for (const line of lines) {
-      for (const match of line.matchAll(/\bmise exec\b/g)) {
+      for (const match of line.matchAll(/\bmise\s+exec\b/g)) {
         const start = match.index ?? 0;
         const segment = line
           .slice(start)
@@ -265,7 +269,9 @@ export async function checkDocs(root: string): Promise<string[]> {
   const excludes = Array.isArray(rawExcludes) ? rawExcludes : [];
   for (const entry of excludes) {
     if (typeof entry !== "string") continue;
-    const match = entry.match(/^\{%\s*if\s+.+?%\}(.+?)\{%\s*endif\s*%\}$/);
+    const match = entry.match(
+      /^\{%-?\s*if\s+.+?-?%\}(.+?)\{%-?\s*endif\s*-?%\}$/
+    );
     if (!match) continue;
     conditionalExcludePaths.push(match[1].trim());
   }
@@ -287,8 +293,8 @@ export async function checkDocs(root: string): Promise<string[]> {
 
   const questions = Object.entries(copier)
     .filter(([key, val]) => {
-      if (!key.startsWith("q") || !isRecord(val)) return false;
-      return val.ask !== false;
+      if (!key.startsWith("q")) return false;
+      return !isRecord(val) || val.ask !== false;
     })
     .map(([key]) => key);
 
@@ -300,7 +306,7 @@ export async function checkDocs(root: string): Promise<string[]> {
     extractSection(copierOptionsDoc, /^## Template Questions\s*$/)
   );
   const docQuestions = questionRows
-    .map((cells) => firstBacktick(cells[0] ?? ""))
+    .map((cells) => tableName(cells[0] ?? ""))
     .filter((item): item is string => Boolean(item));
   diffSets(
     questions,
@@ -318,7 +324,12 @@ export async function checkDocs(root: string): Promise<string[]> {
   for (const cells of excludeRows) {
     const cond = cells[0] ?? "";
     if (/^Always\b/i.test(cond)) continue;
-    docExcludePaths.push(...allBackticks(cells[1] ?? ""));
+    docExcludePaths.push(
+      ...(cells[1] ?? "")
+        .split(/,|\s+and\s+/)
+        .map(tableName)
+        .filter(Boolean)
+    );
   }
   diffSets(
     conditionalExcludePaths,
@@ -349,7 +360,7 @@ export async function checkDocs(root: string): Promise<string[]> {
   const docGeneratedTasks = parseMarkdownTableRows(
     extractSection(toolingDoc, /^## Generated Project `mise` Tasks\s*$/)
   )
-    .map((cells) => firstBacktick(cells[0] ?? ""))
+    .map((cells) => tableName(cells[0] ?? ""))
     .filter((item): item is string => Boolean(item));
   diffSets(
     templateTasks.keys(),
@@ -363,7 +374,7 @@ export async function checkDocs(root: string): Promise<string[]> {
   const docMaintainerTasks = parseMarkdownTableRows(
     extractSection(toolingDoc, /^## Maintainer `mise` Tasks/)
   )
-    .map((cells) => firstBacktick(cells[0] ?? ""))
+    .map((cells) => tableName(cells[0] ?? ""))
     .filter((item): item is string => Boolean(item));
   diffSets(
     maintainerTasks,
@@ -380,7 +391,7 @@ export async function checkDocs(root: string): Promise<string[]> {
   const docBuiltins = parseMarkdownTableRows(
     extractSection(toolingDoc, /^## `mr-hk-hooks` Builtins\s*$/)
   )
-    .map((cells) => firstBacktick(cells[0] ?? ""))
+    .map((cells) => tableName(cells[0] ?? ""))
     .filter((item): item is string => Boolean(item));
   diffSets(
     builtins,
@@ -400,7 +411,7 @@ export async function checkDocs(root: string): Promise<string[]> {
     );
     const docGroupNames: string[] = [];
     for (const cells of docGroupRows) {
-      const name = firstBacktick(cells[0] ?? "");
+      const name = tableName(cells[0] ?? "");
       if (!name) continue;
       docGroupNames.push(name);
       const expectedSteps = hkGroups.get(name);
@@ -446,6 +457,38 @@ export async function checkDocs(root: string): Promise<string[]> {
       "tooling-and-tasks.md",
       findings
     );
+    const rootOnlyScopes = new Set<string>();
+    for (const match of scopesLine.matchAll(
+      /`([^`]+)`\s*\(root repository only\)/g
+    )) {
+      const scope = match[1];
+      rootOnlyScopes.add(scope);
+      if (!rootScopes.includes(scope)) {
+        findings.push(
+          `[cog-scopes] root-only scope \`${scope}\` is missing from cog.toml`
+        );
+      }
+      if (templateScopes.includes(scope)) {
+        findings.push(
+          `[cog-scopes] \`${scope}\` is documented as root-only but also exists in template/cog.toml.jinja`
+        );
+      }
+    }
+    for (const scope of docScopes) {
+      if (rootOnlyScopes.has(scope)) continue;
+      if (rootScopes.includes(scope) && !templateScopes.includes(scope)) {
+        findings.push(
+          `[cog-scopes] shared scope \`${scope}\` is missing from template/cog.toml.jinja`
+        );
+      } else if (
+        templateScopes.includes(scope) &&
+        !rootScopes.includes(scope)
+      ) {
+        findings.push(
+          `[cog-scopes] shared scope \`${scope}\` is missing from cog.toml`
+        );
+      }
+    }
   }
 
   // 5e. template Capa config
@@ -508,13 +551,20 @@ export async function checkDocs(root: string): Promise<string[]> {
     }
 
     const localPathChecks = await Promise.all(
-      localPaths.map(async (lp) => ({
-        lp,
-        present: await exists(resolve(capaDir, lp.path))
-      }))
+      localPaths.map(async (lp) => {
+        const target = resolve(capaDir, lp.path);
+        const rel = relative(capaDir, target);
+        const outside =
+          rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel);
+        return { lp, outside, present: !outside && (await exists(target)) };
+      })
     );
-    for (const { lp, present } of localPathChecks) {
-      if (!present) {
+    for (const { lp, outside, present } of localPathChecks) {
+      if (outside) {
+        findings.push(
+          `[capa-local-path] ${lp.label} points outside template/.config/capa: ${lp.path}`
+        );
+      } else if (!present) {
         findings.push(
           `[capa-local-path] ${lp.label} points to missing file: ${lp.path}`
         );
@@ -536,7 +586,7 @@ export async function checkDocs(root: string): Promise<string[]> {
     const docRules = parseMarkdownTableRows(
       extractSection(capaDoc, /^### Rules\s*$/)
     )
-      .map((cells) => firstBacktick(cells[0] ?? ""))
+      .map((cells) => tableName(cells[0] ?? ""))
       .filter((item): item is string => Boolean(item));
     diffSets(
       [...rules.map((r) => r.id), ...policyRuleIds],
@@ -550,7 +600,7 @@ export async function checkDocs(root: string): Promise<string[]> {
     const docServers = parseMarkdownTableRows(
       extractSection(capaDoc, /^### MCP servers\s*$/)
     )
-      .map((cells) => firstBacktick(cells[0] ?? ""))
+      .map((cells) => tableName(cells[0] ?? ""))
       .filter((item): item is string => Boolean(item));
     diffSets(
       servers.map((s) => s.id),
@@ -564,7 +614,7 @@ export async function checkDocs(root: string): Promise<string[]> {
     const docPlugins = parseMarkdownTableRows(
       extractSection(capaDoc, /^### Plugins\s*$/)
     )
-      .map((cells) => firstBacktick(cells[0] ?? ""))
+      .map((cells) => tableName(cells[0] ?? ""))
       .filter((item): item is string => Boolean(item));
     diffSets(
       plugins.map((p) => p.id),
@@ -578,7 +628,7 @@ export async function checkDocs(root: string): Promise<string[]> {
     const docSkills = parseMarkdownTableRows(
       extractSection(capaDoc, /^### Skills\s*$/)
     )
-      .map((cells) => firstBacktick(cells[0] ?? ""))
+      .map((cells) => tableName(cells[0] ?? ""))
       .filter((item): item is string => Boolean(item));
     diffSets(
       skills.map((s) => s.id),

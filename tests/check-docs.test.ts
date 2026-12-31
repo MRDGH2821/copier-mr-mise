@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
@@ -199,6 +199,168 @@ test("clean fixture passes including .jinja targets, ask: false, and policy-only
   }
 });
 
+test("checks conditional exclusions with Jinja whitespace control", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-trimmed-exclude-"));
+  try {
+    const files = makeCleanFixture();
+    files["copier.yml"] = files["copier.yml"].replace(
+      "{% if not q001_use_docs %}docs/index.md{% endif %}",
+      "{%- if not q001_use_docs -%}missing.md{%- endif -%}"
+    );
+    await writeFiles(root, files);
+    expect(await checkDocs(root)).toContain(
+      "[exclude-path] conditional _exclude path missing under template/: `missing.md`"
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("reports missing --no-deps in string-form Copier tasks", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-string-task-"));
+  try {
+    const files = makeCleanFixture();
+    files["copier.yml"] = files["copier.yml"].replace(
+      "_tasks:",
+      "_tasks:\n  - mise  exec yq -- yq --version"
+    );
+    await writeFiles(root, files);
+    expect(await checkDocs(root)).toContain(
+      "[mise-exec] copier.yml _tasks[0] missing --no-deps: mise  exec yq"
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("checks mise exec split across shell continuation lines", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-continued-task-"));
+  try {
+    const files = makeCleanFixture();
+    files["copier.yml"] = files["copier.yml"].replace(
+      "  - command: mise exec --no-deps pypi:lic-cli -- lic",
+      [
+        "  - command: |",
+        "      mise\\",
+        "        exec yq -- yq --version",
+        "      mise exec --no-deps\\",
+        "        yq -- yq --version"
+      ].join("\n")
+    );
+    await writeFiles(root, files);
+    expect(
+      (await checkDocs(root)).filter((f) => f.includes("[mise-exec]"))
+    ).toEqual([
+      "[mise-exec] copier.yml _tasks[0] missing --no-deps: mise  exec yq"
+    ]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("reports undocumented scalar Copier questions", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-scalar-question-"));
+  try {
+    const files = makeCleanFixture();
+    files["copier.yml"] += "\nq002_author: Example\n";
+    await writeFiles(root, files);
+    expect(await checkDocs(root)).toContain(
+      "[copier-questions] missing from copier-options.md: `q002_author` (present in copier.yml)"
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("reports stale table entries without code formatting", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-plain-row-"));
+  try {
+    const files = makeCleanFixture();
+    files["docs/content/docs/reference/copier-options.md"] = files[
+      "docs/content/docs/reference/copier-options.md"
+    ].replace("| `q001_use_docs` | `bool` |", "| q999_stale | `bool` |");
+    await writeFiles(root, files);
+    expect(await checkDocs(root)).toContain(
+      "[copier-questions] stale in copier-options.md: `q999_stale` (not found in copier.yml)"
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("reports unformatted stale exclusion paths", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-plain-exclude-"));
+  try {
+    const files = makeCleanFixture();
+    files["docs/content/docs/reference/copier-options.md"] = files[
+      "docs/content/docs/reference/copier-options.md"
+    ].replace(
+      "`docs/index.md` |",
+      "`docs/index.md` and `stale.md`, stale2.md |"
+    );
+    await writeFiles(root, files);
+    const findings = await checkDocs(root);
+    expect(findings).toContain(
+      "[copier-excludes] stale in copier-options.md: `stale.md` (not found in copier.yml _exclude)"
+    );
+    expect(findings).toContain(
+      "[copier-excludes] stale in copier-options.md: `stale2.md` (not found in copier.yml _exclude)"
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("rejects local Capa paths outside the template Capa directory", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-capa-path-"));
+  try {
+    const files = makeCleanFixture();
+    files["template/.config/capa/config.yaml.jinja"] = files[
+      "template/.config/capa/config.yaml.jinja"
+    ].replace("./instructions/project.md", "../../../copier.yml");
+    await writeFiles(root, files);
+    expect(await checkDocs(root)).toContain(
+      "[capa-local-path] agents.base points outside template/.config/capa: ../../../copier.yml"
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("reports a root-only scope that is also in the template", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-cog-scopes-"));
+  try {
+    const files = makeCleanFixture();
+    files["template/cog.toml.jinja"] = files["template/cog.toml.jinja"].replace(
+      'scopes = ["copier"]',
+      'scopes = ["copier", "main"]'
+    );
+    await writeFiles(root, files);
+    expect(await checkDocs(root)).toContain(
+      "[cog-scopes] `main` is documented as root-only but also exists in template/cog.toml.jinja"
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("reports a documented shared scope missing from the template", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-shared-scope-"));
+  try {
+    const files = makeCleanFixture();
+    files["template/cog.toml.jinja"] = files["template/cog.toml.jinja"].replace(
+      'scopes = ["copier"]',
+      "scopes = []"
+    );
+    await writeFiles(root, files);
+    expect(await checkDocs(root)).toContain(
+      "[cog-scopes] shared scope `copier` is missing from template/cog.toml.jinja"
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("reports multi-finding drift across all invariant categories", async () => {
   const root = await mkdtemp(join(tmpdir(), "check-docs-drift-"));
   try {
@@ -288,4 +450,31 @@ test("CLI exits 0 on clean repo", () => {
     stderr: "pipe"
   });
   expect(result.exitCode).toBe(0);
+});
+
+test("CLI reports multiple findings and exits 1", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-cli-"));
+  try {
+    const files = makeCleanFixture();
+    files["copier.yml"] = files["copier.yml"]
+      .replace("docs/index.md", "missing/file.md")
+      .replace("mise exec --no-deps pypi:lic-cli", "mise exec pypi:lic-cli");
+    files["src/scripts/check-docs.ts"] = await readFile(
+      join(REPO_ROOT, "src/scripts/check-docs.ts"),
+      "utf8"
+    );
+    await writeFiles(root, files);
+    const result = Bun.spawnSync(["bun", "src/scripts/check-docs.ts"], {
+      cwd: root,
+      stdout: "pipe",
+      stderr: "pipe"
+    });
+    expect(result.exitCode).toBe(1);
+    const stderr = result.stderr.toString();
+    expect(stderr).toContain("[exclude-path]");
+    expect(stderr).toContain("[mise-exec]");
+    expect(stderr).toContain("[copier-excludes]");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
