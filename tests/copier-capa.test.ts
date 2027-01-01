@@ -109,12 +109,16 @@ test("renders a project-local Capa config for each CI provider and AI gate", asy
         }
 
         const localRules = config.rules.filter((rule) => rule.type === "local");
-        expect(localRules.map((rule) => rule.path)).toEqual([
+        const expectedLocalRules = [
           "./rules/engineering.md",
           "./rules/commits.md",
           "./rules/ai-artifacts.md",
           "./rules/config-directory.md"
-        ]);
+        ];
+        if (useDocs) {
+          expectedLocalRules.push("./rules/versioned-docs.md");
+        }
+        expect(localRules.map((rule) => rule.path)).toEqual(expectedLocalRules);
         const [configDirRule, readme, ...ruleExists] = await Promise.all([
           readFile(
             join(project, ".config/capa/rules/config-directory.md"),
@@ -162,6 +166,7 @@ test("renders a project-local Capa config for each CI provider and AI gate", asy
         expect(ids(config.skills).includes("technical-writing-pro-max")).toBe(
           useDocs
         );
+        expect(ids(config.skills).includes("accuracy-verifier")).toBe(useDocs);
         const router = config.skills.find(
           (skill) => skill.id === "technical-writing-pro-max"
         );

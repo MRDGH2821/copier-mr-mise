@@ -1,6 +1,7 @@
 // @ts-check
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
+import starlightVersions from "starlight-versions";
 
 // https://astro.build/config
 export default defineConfig({
@@ -16,8 +17,24 @@ export default defineConfig({
   base: "/{{ q000_project_slug }}",
   integrations: [
     starlight({
+      plugins: [
+        starlightVersions({
+          versions: []
+        })
+      ],
       title: "{{ q000_project_name }}",
-      sidebar: [{ label: "Home", slug: "index" }]
+      sidebar: [
+        { label: "Home", slug: "index" },
+        {
+          label: "How-to Guides",
+          items: [
+            {
+              label: "Keep Starlight Docs versions",
+              slug: "how-to/keep-starlight-docs-versions"
+            }
+          ]
+        }
+      ]
     })
   ]
 });

@@ -33,7 +33,8 @@ local typescript = new Group {
   steps {
     ["bun-check"] = (Builtins.bun_check) {
       check {
-        command = "bun run astro sync && bun check"
+        command =
+          "bun run astro sync && bun check --no-follow-imports astro.config.mjs $(find docs -type f -name '*.ts')"
       }
     }
     ["bun-test"] = (Builtins.bun_test) {
@@ -81,6 +82,13 @@ local repository_checks = new Group {
         MrHkHooks.check_placeholders.exclude
           + List(
             // keep-sorted start
+            "docs/content/docs/*/explanation/optional-stacks.md",
+            "docs/content/docs/*/how-to/enable-optional-stacks.mdx",
+            "docs/content/docs/*/how-to/hk-and-megalinter.md",
+            "docs/content/docs/*/how-to/migrate-zensical-to-starlight.md",
+            "docs/content/docs/*/reference/copier-options.md",
+            "docs/content/docs/*/reference/tooling-and-tasks.md",
+            "docs/content/docs/*/tutorials/first-project.md",
             "docs/content/docs/explanation/optional-stacks.md",
             "docs/content/docs/how-to/enable-optional-stacks.mdx",
             "docs/content/docs/how-to/hk-and-megalinter.md",

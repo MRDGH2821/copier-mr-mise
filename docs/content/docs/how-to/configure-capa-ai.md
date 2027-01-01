@@ -86,22 +86,24 @@ The base instruction set names the policies to read before a task:
 
 ### Rules
 
-| Rule                  | Source                                                                        | Summary                                                                                      |
-| --------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `karpathy-guidelines` | `multica-ai/andrej-karpathy-skills` (`.cursor/rules/karpathy-guidelines.mdc`) | Andrej Karpathy's guidelines.                                                                |
-| `engineering`         | `./rules/engineering.md`                                                      | Engineering workflow and change discipline.                                                  |
-| `commits`             | `./rules/commits.md`                                                          | Branch naming and atomic Conventional Commits. Applied always.                               |
-| `ai-artifacts`        | `./rules/ai-artifacts.md`                                                     | Where to save AI-generated artifacts. Applied always.                                        |
-| `config-directory`    | `./rules/config-directory.md`                                                 | Prefer project-level `.config/` for app configuration. Applied always.                       |
-| `rust-cli-release`    | `./rules/rust-cli-release.md`                                                 | Rust CLI Release bump, tag, and PR flow. Included when `q007_build_cli` and `q005_use_rust`. |
-| `ai-attribution`      | `./rules/ai-attribution.md`                                                   | Attribution requirements for commits, reviews, and published text.                           |
-| `ai-logs`             | `./rules/ai-logs.md`                                                          | AI-assisted work logs.                                                                       |
-| `ai-reviews`          | `./rules/ai-reviews.md`                                                       | AI-assisted reviews.                                                                         |
-| `tooling`             | `./rules/tooling.md`                                                          | mise, hk, checks, CSpell, and formatting.                                                    |
+| Rule                  | Source                                                                        | Summary                                                                                                |
+| --------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `karpathy-guidelines` | `multica-ai/andrej-karpathy-skills` (`.cursor/rules/karpathy-guidelines.mdc`) | Andrej Karpathy's guidelines.                                                                          |
+| `engineering`         | `./rules/engineering.md`                                                      | Engineering workflow and change discipline.                                                            |
+| `commits`             | `./rules/commits.md`                                                          | Branch naming and atomic Conventional Commits. Applied always.                                         |
+| `ai-artifacts`        | `./rules/ai-artifacts.md`                                                     | Where to save AI-generated artifacts. Applied always.                                                  |
+| `config-directory`    | `./rules/config-directory.md`                                                 | Prefer project-level `.config/` for app configuration. Applied always.                                 |
+| `rust-cli-release`    | `./rules/rust-cli-release.md`                                                 | Rust CLI Release bump, tag, and PR flow. Included when `q007_build_cli` and `q005_use_rust`.           |
+| `versioned-docs`      | `./rules/versioned-docs.md`                                                   | Keep Starlight Docs versions aligned with signed `v*` tags. Included when Starlight and `q010_use_ai`. |
+| `ai-attribution`      | `./rules/ai-attribution.md`                                                   | Attribution requirements for commits, reviews, and published text.                                     |
+| `ai-logs`             | `./rules/ai-logs.md`                                                          | AI-assisted work logs.                                                                                 |
+| `ai-reviews`          | `./rules/ai-reviews.md`                                                       | AI-assisted reviews.                                                                                   |
+| `tooling`             | `./rules/tooling.md`                                                          | mise, hk, checks, CSpell, and formatting.                                                              |
 
 Only `karpathy-guidelines`, `engineering`, `commits`, `ai-artifacts`, and `config-directory` are listed under the `rules` key of `.config/capa/config.yaml` by default;
 `commits`, `ai-artifacts`, and `config-directory` are marked `alwaysApply: true`.
 With `q007_build_cli` and `q005_use_rust`, `rust-cli-release` is listed as well.
+With `q001_use_docs`, Starlight, and `q010_use_ai`, `versioned-docs` is listed as well.
 The other four policies are not installed as rules: `.config/capa/instructions/project.md` names them for the agent to read before the action they cover.
 
 ### MCP servers
@@ -139,6 +141,7 @@ All entries below are part of the `q010_use_ai=true` stack.
 | `atomic-commits`            | `atomic-commits`            | `nullswan/atomic-commits@atomic-commits`                                      | Always                    |
 | `gh`                        | `gh`                        | `cli/cli@gh`                                                                  | `CI provider` is `github` |
 | `technical-writing-pro-max` | `technical-writing-pro-max` | `meharshit/technical-writing-pro-max-skill::skills/technical-writing-pro-max` | `q001_use_docs`           |
+| `accuracy-verifier`         | `accuracy-verifier`         | `meharshit/technical-writing-pro-max-skill::skills/accuracy-verifier`         | `q001_use_docs`           |
 | `cli-for-agents`            | `cli-for-agents`            | `pproenca/dot-skills::skills/.experimental/cli-for-agents`                    | `q007_build_cli`          |
 | `unix-cli`                  | `unix-cli`                  | `pproenca/dot-skills::skills/.experimental/unix-cli`                          | `q007_build_cli`          |
 | `cli-developer`             | `cli-developer`             | `jeffallan/claude-skills@cli-developer`                                       | `q007_build_cli`          |
@@ -147,8 +150,8 @@ All entries below are part of the `q010_use_ai=true` stack.
 
 The `CI provider` values Copier accepts are `github`, `gitlab`, and `forgejo`.
 On Forgejo, no `gh`, `glab`, or `gitlab-pipeline-watch` skill or plugin is added, so the stack keeps its always-included set (plus the enabled optional-stack skills: `cli-for-agents`, `unix-cli`, and `cli-developer` for `q007_build_cli`, `rust-engineer` for `q005_use_rust`, and `python-pro` for `q005_use_python`).
-With `q010_use_ai=true` and `q001_use_docs=true`, the `Docs stack` adds `technical-writing-pro-max` regardless of the `CI provider`.
-Generated projects install only the `technical-writing-pro-max` router skill by default; add sister skills on demand with `capabilities-manager`. (This template repository's own `.config/capa/config.yaml` also installs 22 TWPM sister skills.)
+With `q010_use_ai=true` and `q001_use_docs=true`, the `Docs stack` adds `technical-writing-pro-max` and `accuracy-verifier` regardless of the `CI provider`.
+Generated projects install the `technical-writing-pro-max` router skill and `accuracy-verifier` by default; add other sister skills on demand with `capabilities-manager`. (This template repository's own `.config/capa/config.yaml` also installs 22 TWPM sister skills.)
 
 ## Use the optional taste skill
 

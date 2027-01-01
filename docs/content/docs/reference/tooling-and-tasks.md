@@ -111,14 +111,23 @@ placeholder marker:
 - `docs/content/docs/reference/copier-options.md`
 - `docs/content/docs/reference/tooling-and-tasks.md`
 - `docs/content/docs/tutorials/first-project.md`
+- `docs/content/docs/*/explanation/optional-stacks.md`
+- `docs/content/docs/*/how-to/enable-optional-stacks.mdx`
+- `docs/content/docs/*/how-to/hk-and-megalinter.md`
+- `docs/content/docs/*/how-to/migrate-zensical-to-starlight.md`
+- `docs/content/docs/*/reference/copier-options.md`
+- `docs/content/docs/*/reference/tooling-and-tasks.md`
+- `docs/content/docs/*/tutorials/first-project.md`
 - `tests/copier-docs.test.ts`
+
+The `docs/content/docs/*/` paths cover frozen Docs versions so those copies can keep the placeholder examples from their own tags.
 
 ## Agent Plugin (`plugins/copier-mr-mise/`)
 
 The repository includes an agent plugin under `plugins/copier-mr-mise/` (`plugin.json` and `skills/`) providing workflow skills for `copier-mr-mise` projects. Capa installs it as the `copier-mr-mise` plugin from `MRDGH2821/copier-mr-mise::plugins/copier-mr-mise`.
 
 - **`file-copier-mr-mise-feedback`** — Explicitly invoked (`/file-copier-mr-mise-feedback`, `disable-model-invocation: true`); drafts and files scrubbed feedback issues to `MRDGH2821/copier-mr-mise` via `gh`, or prints ready-to-paste drafts and suggested `gh issue create --body-file` commands when `gh` is unavailable or unauthenticated.
-- **`prepare-release`** — Prepares a release or pre-release branch, tag message, version bump, and PR.
+- **`prepare-release`** — Prepares a release or pre-release branch, checks `docs/` commits when `docs/` exists, drafts the tag message, bumps the version, and opens a PR. It does not copy Docs source.
 - **`tag-message`** — Drafts annotated SemVer tag messages from commits since the previous release tag.
 - **`update-repo-metadata`** — Explicitly invoked (`/update-repo-metadata`, `disable-model-invocation: true`); inspects maintained project files, proposes merged topics and a description, confirms before writing, and updates GitHub (`gh`), GitLab (`glab`), or Forgejo/Gitea (`fj` for descriptions, REST API fallback and topics) metadata.
 - **`which-skill`** — Explicitly invoked (`/which-skill <situation>`, `disable-model-invocation: true`); scans live YAML frontmatter from installed `SKILL.md` files across project, plugin-source, and user skill directories and recommends the top 1–3 domain/process matches without auto-invoking them.
