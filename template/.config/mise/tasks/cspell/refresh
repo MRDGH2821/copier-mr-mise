@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+#MISE description="Refresh and sort the cspell words list"
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unicodedata
+
+
+def sort_key(word: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", word)
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).lower()
+
+
+def main() -> int:
+    cfg = sys.argv[1] if len(sys.argv) > 1 else ".config/cspell.yaml"
+    ext = os.path.splitext(cfg)[1] or ".json"
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = os.path.join(td, f"cspell{ext}")
+        empty = subprocess.run(
+            ["yq", ".words = []", cfg],
+            check=True,
+            capture_output=True,
+        )
+        with open(tmp, "wb") as f:
+            f.write(empty.stdout)
+
+        result = subprocess.run(
+            [
+                "cspell",
+                "lint",
+                ".",
+                "--config",
+                tmp,
+                "--root",
+                ".",
+                "--dot",
+                "--words-only",
+                "--unique",
+                "--quiet",
+                "--no-progress",
+                "--no-summary",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode not in (0, 1):
+            sys.stderr.write(result.stderr)
+            return result.returncode
+
+    seen: dict[str, str] = {}
+    for word in result.stdout.splitlines():
+        if word:
+            seen.setdefault(sort_key(word), word)
+
+    ordered = [seen[key] for key in sorted(seen)]
+    env = dict(os.environ, WORDS=json.dumps(ordered))
+    expr = ".words = env(WORDS)"
+    if ext in (".yaml", ".yml"):
+        # Match ryl's unquoted block sequence style without running hk.
+        expr += ' | .words style="" | .words[] style=""'
+
+    subprocess.run(["yq", "-i", expr, cfg], check=True, env=env)
+    print(f"Updated {cfg} with {len(ordered)} words")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
