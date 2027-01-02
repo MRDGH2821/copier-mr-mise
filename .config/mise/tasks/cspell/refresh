@@ -1,5 +1,7 @@
 #!/usr/bin/env bun
 //MISE description="Refresh and sort the cspell words list"
+//USAGE flag "--filenames" help="Also check non-gitignored repo file paths"
+//USAGE arg "[config]" help="Path to cspell config file" default=".config/cspell.yaml"
 
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -8,9 +10,8 @@ import { extname, join, relative, resolve } from "node:path";
 const sortKey = (word) =>
   word.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 
-const args = process.argv.slice(2);
-const checkFilenames = args.includes("--filenames");
-const cfg = args.find((arg) => arg !== "--filenames") ?? ".config/cspell.yaml";
+const checkFilenames = process.env.usage_filenames === "true";
+const cfg = process.env.usage_config || ".config/cspell.yaml";
 const ext = extname(cfg) || ".json";
 const exclude = relative(process.cwd(), resolve(cfg));
 const td = await mkdtemp(join(tmpdir(), "cspell-refresh-"));
