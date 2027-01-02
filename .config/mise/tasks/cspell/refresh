@@ -8,7 +8,9 @@ import { extname, join, relative, resolve } from "node:path";
 const sortKey = (word) =>
   word.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 
-const cfg = process.argv[2] ?? ".config/cspell.yaml";
+const args = process.argv.slice(2);
+const checkFilenames = args.includes("--filenames");
+const cfg = args.find((arg) => arg !== "--filenames") ?? ".config/cspell.yaml";
 const ext = extname(cfg) || ".json";
 const exclude = relative(process.cwd(), resolve(cfg));
 const td = await mkdtemp(join(tmpdir(), "cspell-refresh-"));
@@ -23,27 +25,52 @@ try {
   }
   await writeFile(tmp, empty.stdout);
 
-  const result = Bun.spawnSync([
+  const commonArgs = [
     "cspell",
     "lint",
-    ".",
     "--config",
     tmp,
     "--root",
     ".",
-    "--dot",
-    ...(exclude && !exclude.startsWith("..") ? ["--exclude", exclude] : []),
     "--words-only",
     "--unique",
     "--quiet",
     "--no-progress",
     "--no-summary"
+  ];
+  const result = Bun.spawnSync([
+    ...commonArgs,
+    "--dot",
+    ...(exclude && !exclude.startsWith("..") ? ["--exclude", exclude] : []),
+    "."
   ]);
   if (result.exitCode !== 0 && result.exitCode !== 1) {
     process.stderr.write(result.stderr);
     process.exit(result.exitCode);
   }
   stdout = result.stdout.toString("utf8");
+
+  if (checkFilenames) {
+    const files = Bun.spawnSync([
+      "git",
+      "ls-files",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ]);
+    if (files.exitCode !== 0) {
+      process.stderr.write(files.stderr);
+      process.exit(files.exitCode);
+    }
+    const nameResult = Bun.spawnSync([...commonArgs, "stdin://filenames.txt"], {
+      stdin: files.stdout
+    });
+    if (nameResult.exitCode !== 0 && nameResult.exitCode !== 1) {
+      process.stderr.write(nameResult.stderr);
+      process.exit(nameResult.exitCode);
+    }
+    stdout += `\n${nameResult.stdout.toString("utf8")}`;
+  }
 } finally {
   await rm(td, { recursive: true, force: true });
 }
