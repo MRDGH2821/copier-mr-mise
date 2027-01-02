@@ -1,15 +1,78 @@
 import { expect, test } from "bun:test";
-import { mkdtemp, readdir, readFile, rm, stat } from "node:fs/promises";
+import { constants } from "node:fs";
+import {
+  cp,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  stat,
+  writeFile
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 import {
   asRecord,
+  envWithoutGit,
   isRecord,
   providers,
   renderCopierProject,
   stageTemplate
 } from "./copier-helpers";
+
+test("builds a generated Starlight site before and after its first Docs version", async () => {
+  const root = await mkdtemp(join(tmpdir(), "copier-docs-build-"));
+  try {
+    const source = await stageTemplate(root);
+    const project = join(root, "project");
+    renderCopierProject(source, project, [
+      "q000_project_name=Docs Check",
+      "q001_use_docs=true",
+      "q002_docs_engine=starlight"
+    ]);
+    await cp(
+      resolve(import.meta.dir, "../node_modules"),
+      join(project, "node_modules"),
+      {
+        recursive: true,
+        mode: constants.COPYFILE_FICLONE,
+        verbatimSymlinks: true
+      }
+    );
+    const configPath = join(project, "astro.config.mjs");
+    const config = await readFile(configPath, "utf8");
+    const build = () => {
+      const result = Bun.spawnSync([process.execPath, "run", "docs:build"], {
+        cwd: project,
+        env: envWithoutGit(),
+        stdout: "pipe",
+        stderr: "pipe"
+      });
+      expect(
+        result.exitCode,
+        result.stdout.toString() + result.stderr.toString()
+      ).toBe(0);
+    };
+    build();
+    expect(await exists(join(project, "dist/index.html"))).toBe(true);
+
+    await writeFile(
+      configPath,
+      config.replace(
+        "const versions = [];",
+        'const versions = [{ slug: "0.1.0", label: "v0.1.0" }];'
+      )
+    );
+    build();
+    expect(await exists(join(project, "dist/0.1.0/index.html"))).toBe(true);
+    expect(
+      await exists(join(project, "docs/content/versions/0.1.0.json"))
+    ).toBe(true);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}, 120_000);
 
 function workflowPath(ci: string, name: string) {
   if (ci === "github") return `.github/workflows/${name}`;
@@ -107,7 +170,7 @@ test("renders both docs engines across providers and keeps them mutually exclusi
           expect(astro).toContain('base: "/docs-check"');
           expect(astro).toContain("starlight({");
           expect(astro).toContain("starlight-versions");
-          expect(astro).toContain("versions: []");
+          expect(astro).toContain("const versions = []");
           expect(contentConfig).toContain("docsLoader");
           expect(contentConfig).toContain("docsVersionsLoader");
           expect(indexMdx).toContain('title: "Docs Check"');
