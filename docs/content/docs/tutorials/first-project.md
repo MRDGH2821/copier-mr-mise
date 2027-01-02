@@ -127,7 +127,7 @@ The spelling step runs `cspell`. It uses the `words` list in `.config/cspell.yam
 
 When cspell reports a project term it does not know, add that term to `words`. Run `hk fix --step ryl .config/cspell.yaml` to sort the list, then run `hk check --all` again.
 
-The `commit-msg` hook also runs cspell on the commit message. Add the term to the same `words` array when the message is the text that failed.
+The `commit-msg` hook also runs cspell on the commit message. Add the term to the same `words` list when the message is the text that failed.
 
 ## Next steps
 

@@ -55,6 +55,14 @@ hk fix --step ryl .config/cspell.yaml
 
 For JSON, JSONC, and TOML cspell configs, the fix-only `cspell-sort` step runs `yq` with `.words |= sort_by(downcase)` (and the same for `ignorePaths`).
 
+To rebuild and sort the entire `words` list from scratch, run the `cspell:refresh` mise task:
+
+```sh
+mise run cspell:refresh
+```
+
+It lints the repository with `cspell` using a temporary copy of the config with `words` cleared, sorts entries case- and accent-insensitively, and writes unquoted YAML block sequence style to match `ryl`. Pass `--filenames` to also check non-gitignored file paths from `git ls-files`, or pass a path argument to target a different cspell config file.
+
 `key-sort` sorts the keys of JSON objects, and `toml-sort` sorts TOML tables and keys. The `cspell` step runs `cspell lint --no-progress --no-summary --no-must-find-files --file {{files}}`; a separate `cspell` step in the `commit-msg` hook checks the message with the same tool, so a typo in a commit message is caught there.
 
 If a whole path should be skipped, add it to `ignorePaths` rather than allowing individual words.
@@ -81,6 +89,7 @@ The `check-placeholders` step fails when a checked file contains one of these ex
 - `NOCOMMIT`
 
 The markers are matched literally, so a lowercase `changeme` is not reported. The step skips `.config/cspell.json`, `.config/cspell.yaml` (when present), `.config/hk.pkl`, `src/hk-hooks/**`, and `template/**` (the last two only exist in the template repository).
+Generated Starlight Docs projects also exclude `docs/content/docs/[0-9]*/**` so frozen Docs versions can keep historical placeholder examples.
 
 Replace the marker with the real value. If the marker is legitimate content — for example, a documentation page that shows the placeholder a user must replace — add that file to the step's `exclude` list in `.config/hk.pkl`. Be aware that `.config/hk.pkl` is generated from the template, so a later `copier update` may overwrite a local edit.
 
