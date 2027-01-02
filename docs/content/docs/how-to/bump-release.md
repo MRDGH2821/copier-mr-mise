@@ -15,7 +15,7 @@ This page is for a generated project. It does not describe the bump hooks in the
 2. Make sure that the working tree is clean and that `cog check` passes.
 3. Make sure that Git can sign tags. After the bump commit, `post_bump_hooks` runs `git tag {{version_tag}} {{version_tag}}^{} --force --sign`.
 4. Set `[changelog].remote` in `cog.toml` to the Git host, for example `github.com`. Set `owner` and `repo` in each remote block of `.config/cliff.toml`. The [first-project tutorial](/copier-mr-mise/tutorials/first-project/) lists those fields.
-5. If `docs/` exists, update the Docs source so it describes the upcoming signed tag. `docs/adr` and `docs/agents` do not count as Docs source updates.
+5. If a Docs site exists, update its Docs source so it describes the upcoming signed tag. `prepare-release` checks `docs/content/docs/` (excluding frozen versions), `docs/assets/`, and `docs/public/` for Starlight, or `docs/src/` for Zensical.
 6. If the project uses Starlight, freeze the upcoming Docs version on the release branch before `prepare-release` bumps manifests.
 
 `tag_prefix` is `v`. A release tag looks like `v0.1.0`.
@@ -25,7 +25,7 @@ This page is for a generated project. It does not describe the bump hooks in the
 Do this on the release branch after the Next-release Docs source matches the upcoming tag's codebase.
 
 1. Set `current.label` in `astro.config.mjs` to the upcoming signed tag.
-2. Add the slug and label to the `starlight-versions` list. The slug is the tag without `v`. Keep every earlier signed `v*` entry.
+2. Add the slug and label to the `versions` list in `astro.config.mjs`. The slug is the tag without `v`. Keep every earlier signed `v*` entry.
 3. Run `bun run docs:build`. The plugin copies the current Docs source into `docs/content/docs/<slug>/` and writes `docs/content/versions/<slug>.json`.
 4. If a copied Markdown file lost its final newline, restore that newline.
 5. Run `bun fmt` on the copied Docs version files if the repository format check requires it.
@@ -78,6 +78,6 @@ Allowed Conventional Commit scopes are the `scopes` list in `cog.toml`.
 
 If the project uses Starlight, keep the frozen Docs version unchanged unless you are restoring what that tag's codebase did. Update the Next-release Docs source on the same release branch so later work describes the next release.
 
-`prepare-release` checks `docs/` commits and, for Starlight, the upcoming Docs version files. If those files are missing, it stops and asks whether to freeze that Docs version or continue. It does not copy Docs source and does not run `accuracy-verifier`. Use `accuracy-verifier` when you need to check Docs claims against the matching codebase.
+`prepare-release` checks Docs source commits and, for Starlight, requires the upcoming Docs version files. If those files are missing, freeze and commit the Docs version, then re-run the skill on the same release branch. It does not copy Docs source or run `accuracy-verifier`. Use `accuracy-verifier` when you need to check Docs claims against the matching codebase.
 
 After a signed pre-release `v*` tag, ask which next signed tag the Next-release Docs source must describe.

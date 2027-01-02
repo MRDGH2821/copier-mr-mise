@@ -166,15 +166,16 @@ This repository keeps one Docs version for every signed `v*` tag from `v0.44.0`
 onward, including pre-releases. The slug is the tag without `v`. The label is
 the signed tag.
 
-`prepare-release` creates the release branch and learns the upcoming tag. If
-`docs/` exists, it checks for `docs/` commits since the last signed `v*` tag, or
-in the last 36 hours when no signed tag exists. It ignores `docs/adr` and
-`docs/agents`. If none exist, it stops and asks whether to continue or update
-docs. For Starlight, it also checks that `docs/content/docs/<slug>/` and
-`docs/content/versions/<slug>.json` exist. If those files are missing, it stops
-and asks whether to freeze that Docs version or continue. It does not copy Docs
-source and does not run `accuracy-verifier`. After a signed pre-release `v*`
-tag, ask which next signed tag the Next-release Docs source must describe.
+`prepare-release` creates or resumes the release branch and learns the upcoming
+tag. For Starlight, it checks commits affecting `docs/content/docs/` (excluding
+frozen versions), `docs/assets/`, and `docs/public/` since the last signed `v*`
+tag, or in the last 36 hours when no signed tag exists. If none exist, it asks
+whether to continue or update Docs source. It also requires
+`docs/content/docs/<slug>/` and `docs/content/versions/<slug>.json` before the
+bump. If either is missing, freeze the Docs version, commit it, and re-run the
+skill on the same branch. The skill does not copy Docs source or run
+`accuracy-verifier`. After a signed pre-release `v*` tag, ask which next signed
+tag the Next-release Docs source must describe.
 
 On the release branch, before the version bump:
 

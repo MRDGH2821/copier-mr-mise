@@ -5,7 +5,7 @@ title: Keep Starlight Docs versions
 
 This project publishes Starlight Docs versions with `starlight-versions`. Each signed `v*` tag keeps its own Docs version. The live Docs site stays selectable beside those earlier versions.
 
-`prepare-release` checks `docs/` commits and the upcoming Docs version files. It does not copy Docs source and does not run `accuracy-verifier`.
+`prepare-release` checks Docs source commits and requires the upcoming Docs version files. It does not copy Docs source or run `accuracy-verifier`.
 
 ## Before you freeze a Docs version
 
@@ -18,12 +18,12 @@ The slug is the tag without `v`. The label is the signed tag. For `v0.1.0`, the 
 
 ## Freeze the upcoming Docs version
 
-1. In `astro.config.mjs`, set `current.label` to the upcoming signed tag.
-2. Add `{ slug: "<slug>", label: "<tag>" }` to the plugin `versions` list. Keep every earlier signed `v*` entry.
+1. In `astro.config.mjs`, add `{ slug: "<slug>", label: "<tag>" }` to the `versions` list. Keep every earlier signed `v*` entry. The plugin is enabled when this list is nonempty.
+2. Set `current.label` to the upcoming signed tag in the `starlightVersions({ versions })` options.
 3. Run `bun run docs:build`. The plugin copies the current Docs source into `docs/content/docs/<slug>/` and writes `docs/content/versions/<slug>.json`.
 4. If a copied Markdown file lost its final newline, restore that newline.
 5. Run `bun fmt` on the copied Docs version files if the repository format check requires it.
-6. Commit those files on the release branch.
+6. Commit the configuration and those files on the release branch. Re-run `prepare-release` on the same branch.
 
 ## After the version bump
 
