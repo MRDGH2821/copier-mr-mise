@@ -103,6 +103,57 @@ function diffSets(
   }
 }
 
+function addTaskDef(
+  tasks: Map<string, Set<string>>,
+  name: string,
+  def: string
+): void {
+  let defs = tasks.get(name);
+  if (!defs) {
+    defs = new Set<string>();
+    tasks.set(name, defs);
+  }
+  defs.add(def);
+}
+
+async function loadMiseFileTasks(
+  tasksDir: string,
+  currentDir: string,
+  tasks: Map<string, Set<string>>
+): Promise<void> {
+  let entries;
+  try {
+    entries = await readdir(currentDir, { withFileTypes: true });
+  } catch (error) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === "ENOENT"
+    ) {
+      return;
+    }
+    throw error;
+  }
+  await Promise.all(
+    entries
+      .filter(
+        (entry) => !entry.name.startsWith(".") && !entry.name.startsWith("_")
+      )
+      .map(async (entry) => {
+        const fullPath = join(currentDir, entry.name);
+        if (entry.isDirectory()) {
+          await loadMiseFileTasks(tasksDir, fullPath, tasks);
+        } else if (entry.isFile()) {
+          const info = await stat(fullPath);
+          if ((info.mode & 0o111) === 0) return;
+          const name = relative(tasksDir, fullPath).split(sep).join(":");
+          addTaskDef(tasks, name, await readText(fullPath));
+        }
+      })
+  );
+}
+
 async function loadMiseTasks(
   miseDir: string
 ): Promise<Map<string, Set<string>>> {
@@ -117,14 +168,11 @@ async function loadMiseTasks(
     const parsed: unknown = Bun.TOML.parse(text);
     if (!isRecord(parsed) || !isRecord(parsed.tasks)) continue;
     for (const [name, def] of Object.entries(parsed.tasks)) {
-      let defs = tasks.get(name);
-      if (!defs) {
-        defs = new Set<string>();
-        tasks.set(name, defs);
-      }
-      defs.add(JSON.stringify(def));
+      addTaskDef(tasks, name, JSON.stringify(def));
     }
   }
+  const tasksDir = join(miseDir, "tasks");
+  await loadMiseFileTasks(tasksDir, tasksDir, tasks);
   return tasks;
 }
 
