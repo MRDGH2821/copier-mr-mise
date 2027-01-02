@@ -1,72 +1,75 @@
-#!/usr/bin/env python3
-#MISE description="Refresh and sort the cspell words list"
+#!/usr/bin/env bun
+//MISE description="Refresh and sort the cspell words list"
 
-import json
-import os
-import subprocess
-import sys
-import tempfile
-import unicodedata
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { extname, join, relative, resolve } from "node:path";
 
+const sortKey = (word) =>
+  word.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 
-def sort_key(word: str) -> str:
-    decomposed = unicodedata.normalize("NFKD", word)
-    return "".join(c for c in decomposed if not unicodedata.combining(c)).lower()
+const cfg = process.argv[2] ?? ".config/cspell.yaml";
+const ext = extname(cfg) || ".json";
+const exclude = relative(process.cwd(), resolve(cfg));
+const td = await mkdtemp(join(tmpdir(), "cspell-refresh-"));
 
+let stdout = "";
+try {
+  const tmp = join(td, `cspell${ext}`);
+  const empty = Bun.spawnSync(["yq", ".words = []", cfg]);
+  if (empty.exitCode !== 0) {
+    process.stderr.write(empty.stderr);
+    process.exit(empty.exitCode);
+  }
+  await writeFile(tmp, empty.stdout);
 
-def main() -> int:
-    cfg = sys.argv[1] if len(sys.argv) > 1 else ".config/cspell.yaml"
-    ext = os.path.splitext(cfg)[1] or ".json"
+  const result = Bun.spawnSync([
+    "cspell",
+    "lint",
+    ".",
+    "--config",
+    tmp,
+    "--root",
+    ".",
+    "--dot",
+    ...(exclude && !exclude.startsWith("..") ? ["--exclude", exclude] : []),
+    "--words-only",
+    "--unique",
+    "--quiet",
+    "--no-progress",
+    "--no-summary"
+  ]);
+  if (result.exitCode !== 0 && result.exitCode !== 1) {
+    process.stderr.write(result.stderr);
+    process.exit(result.exitCode);
+  }
+  stdout = result.stdout.toString("utf8");
+} finally {
+  await rm(td, { recursive: true, force: true });
+}
 
-    with tempfile.TemporaryDirectory() as td:
-        tmp = os.path.join(td, f"cspell{ext}")
-        empty = subprocess.run(
-            ["yq", ".words = []", cfg],
-            check=True,
-            capture_output=True,
-        )
-        with open(tmp, "wb") as f:
-            f.write(empty.stdout)
+const seen = new Map();
+for (const word of stdout.split(/\r?\n/)) {
+  if (!word) continue;
+  const key = sortKey(word);
+  if (!seen.has(key)) seen.set(key, word);
+}
 
-        result = subprocess.run(
-            [
-                "cspell",
-                "lint",
-                ".",
-                "--config",
-                tmp,
-                "--root",
-                ".",
-                "--dot",
-                "--words-only",
-                "--unique",
-                "--quiet",
-                "--no-progress",
-                "--no-summary",
-            ],
-            capture_output=True,
-            text=True,
-        )
-        if result.returncode not in (0, 1):
-            sys.stderr.write(result.stderr)
-            return result.returncode
+const ordered = [...seen.keys()]
+  .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+  .map((key) => seen.get(key));
 
-    seen: dict[str, str] = {}
-    for word in result.stdout.splitlines():
-        if word:
-            seen.setdefault(sort_key(word), word)
+// Match ryl's unquoted block sequence style without running hk.
+const expr =
+  ext === ".yaml" || ext === ".yml"
+    ? '.words = env(WORDS) | .words style="" | .words[] style=""'
+    : ".words = env(WORDS)";
 
-    ordered = [seen[key] for key in sorted(seen)]
-    env = dict(os.environ, WORDS=json.dumps(ordered))
-    expr = ".words = env(WORDS)"
-    if ext in (".yaml", ".yml"):
-        # Match ryl's unquoted block sequence style without running hk.
-        expr += ' | .words style="" | .words[] style=""'
+const write = Bun.spawnSync(["yq", "-i", expr, cfg], {
+  env: { ...process.env, WORDS: JSON.stringify(ordered) },
+  stdout: "inherit",
+  stderr: "inherit"
+});
+if (write.exitCode !== 0) process.exit(write.exitCode);
 
-    subprocess.run(["yq", "-i", expr, cfg], check=True, env=env)
-    print(f"Updated {cfg} with {len(ordered)} words")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+console.log(`Updated ${cfg} with ${ordered.length} words`);
