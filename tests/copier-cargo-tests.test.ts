@@ -8,10 +8,10 @@ import { asRecord, renderCopierProject, stageTemplate } from "./copier-helpers";
 const expectedRustTestPaths = [
   ".cargo/**",
   ".github/workflows/cargo-tests.yml",
-  "Cargo.lock",
-  "Cargo.toml",
   "benches/**",
   "build.rs",
+  "Cargo.lock",
+  "Cargo.toml",
   "examples/**",
   "src/**",
   "tests/**"
@@ -55,9 +55,9 @@ test("Cargo Multiplatform Test is present with its display name and restrictive 
             `${workflowRel}.on.pull_request`
           );
           const push = asRecord(onBlock.push, `${workflowRel}.on.push`);
-          expect(pr.branches).toEqual(["main", "master", "dev"]);
+          expect(pr.branches).toEqual(["dev", "main", "master"]);
           expect(pr.paths).toEqual(expectedRustTestPaths);
-          expect(push.branches).toEqual(["main", "master", "dev"]);
+          expect(push.branches).toEqual(["dev", "main", "master"]);
           expect(push.paths).toEqual(expectedRustTestPaths);
         }
       })

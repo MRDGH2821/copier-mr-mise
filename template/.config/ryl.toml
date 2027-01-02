@@ -124,5 +124,33 @@ path = "$.providers"
 files = ["mega-linter.yml"]
 path = "$.ADDITIONAL_EXCLUDED_DIRECTORIES"
 
+[[lint.rules.sequence-ordering.orders]]
+files = [".forgejo/workflows/*.yml", ".github/workflows/*.yml"]
+path = "$.on.pull_request.branches"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".forgejo/workflows/*.yml", ".github/workflows/*.yml"]
+path = "$.on.push.branches"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".forgejo/workflows/*.yml", ".github/workflows/*.yml"]
+path = "$.on.pull_request.paths"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".forgejo/workflows/*.yml", ".github/workflows/*.yml"]
+path = "$.on.push.paths"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".gitlab/workflows/*.yml"]
+path = "$.*.cache.key.files"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".gitlab/workflows/*.yml"]
+path = "$.*.cache.paths"
+
+[[lint.rules.sequence-ordering.orders]]
+files = ["cargo-tests.yml"]
+path = "$.jobs['cargo-test'].strategy.matrix.os"
+
 [lint.rules.truthy]
 level = "warning"

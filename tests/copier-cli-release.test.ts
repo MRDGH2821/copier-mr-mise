@@ -84,10 +84,10 @@ function expectedSnapshotPaths(provider: "github" | "forgejo"): string[] {
     ".config/mise/conf.d/rust.toml",
     `.${provider}/workflows/rust-cli-build.yml`,
     `.${provider}/workflows/rust-cli-snapshot.yml`,
-    "Cargo.lock",
-    "Cargo.toml",
     "benches/**",
     "build.rs",
+    "Cargo.lock",
+    "Cargo.toml",
     "examples/**",
     "src/**"
   ];
@@ -183,14 +183,14 @@ function expectSplitWorkflows(
   const snapshotDoc = parseWorkflow(snapshotRaw);
   expect(snapshotDoc.name).toBe("Rust CLI Snapshot");
   expect(snapshotDoc.on?.pull_request?.branches).toEqual([
+    "dev",
     "main",
-    "master",
-    "dev"
+    "master"
   ]);
   expect(snapshotDoc.on?.pull_request?.paths).toEqual(
     expectedSnapshotPaths(provider)
   );
-  expect(snapshotDoc.on?.push?.branches).toEqual(["main", "master", "dev"]);
+  expect(snapshotDoc.on?.push?.branches).toEqual(["dev", "main", "master"]);
   expect(snapshotDoc.on?.push?.paths).toEqual(expectedSnapshotPaths(provider));
   expect(snapshotDoc.on?.push?.tags).toBeUndefined();
   expect(snapshotRaw.includes("workflow_dispatch")).toBe(false);
