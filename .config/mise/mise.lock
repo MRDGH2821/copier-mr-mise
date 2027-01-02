@@ -902,6 +902,69 @@ checksum_source = "mise-versions"
 url = "https://github.com/loeffel-io/ls-lint/releases/download/v2.3.2/ls-lint-windows-amd64.exe"
 url_api = "https://api.github.com/repos/loeffel-io/ls-lint/releases/assets/649806526"
 
+[[tools."packslip:owenlamont/ryl"]]
+version = "0.32.0"
+backend = "packslip:owenlamont/ryl"
+specifiers = ["0.32.0"]
+unsupported_platforms = [
+    "macos-x64",
+    "macos-x64-baseline",
+]
+
+[tools."packslip:owenlamont/ryl"."platforms.linux-arm64"]
+checksum = "sha256:2a495ff36e9674112a52f60c87ebb9741d61cf67de8aa0f25819a02a7e59bbad"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.32.0/ryl-aarch64-unknown-linux-gnu.tar.gz"
+signer = "sigstore-oidc:https://github.com/owenlamont/ryl/.github/workflows/release.yml"
+repository_ids = { repository = "1040735874" }
+
+[tools."packslip:owenlamont/ryl"."platforms.linux-arm64-musl"]
+checksum = "sha256:ad2c0df2e96cde523b726a3b72ef86f097d6ac956c2708646a61a09f0f8d0313"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.32.0/ryl-aarch64-unknown-linux-musl.tar.gz"
+signer = "sigstore-oidc:https://github.com/owenlamont/ryl/.github/workflows/release.yml"
+repository_ids = { repository = "1040735874" }
+
+[tools."packslip:owenlamont/ryl"."platforms.linux-x64"]
+checksum = "sha256:5310f1f460c0ab800c53ece826ba29c93954d0a9f28e73d3ff33c2724431fa1a"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.32.0/ryl-x86_64-unknown-linux-gnu.tar.gz"
+signer = "sigstore-oidc:https://github.com/owenlamont/ryl/.github/workflows/release.yml"
+repository_ids = { repository = "1040735874" }
+
+[tools."packslip:owenlamont/ryl"."platforms.linux-x64-baseline"]
+checksum = "sha256:5310f1f460c0ab800c53ece826ba29c93954d0a9f28e73d3ff33c2724431fa1a"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.32.0/ryl-x86_64-unknown-linux-gnu.tar.gz"
+signer = "sigstore-oidc:https://github.com/owenlamont/ryl/.github/workflows/release.yml"
+repository_ids = { repository = "1040735874" }
+
+[tools."packslip:owenlamont/ryl"."platforms.linux-x64-musl"]
+checksum = "sha256:360a2e6b5d7e2c35344c176f9adcc22eaa503ee362ec96c6999acd32222ac70a"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.32.0/ryl-x86_64-unknown-linux-musl.tar.gz"
+signer = "sigstore-oidc:https://github.com/owenlamont/ryl/.github/workflows/release.yml"
+repository_ids = { repository = "1040735874" }
+
+[tools."packslip:owenlamont/ryl"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:360a2e6b5d7e2c35344c176f9adcc22eaa503ee362ec96c6999acd32222ac70a"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.32.0/ryl-x86_64-unknown-linux-musl.tar.gz"
+signer = "sigstore-oidc:https://github.com/owenlamont/ryl/.github/workflows/release.yml"
+repository_ids = { repository = "1040735874" }
+
+[tools."packslip:owenlamont/ryl"."platforms.macos-arm64"]
+checksum = "sha256:19ccd4a039df962cf388a673bfa9a3686cce47c9c9b951a4212c31d8170f9600"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.32.0/ryl-aarch64-apple-darwin.tar.gz"
+signer = "sigstore-oidc:https://github.com/owenlamont/ryl/.github/workflows/release.yml"
+repository_ids = { repository = "1040735874" }
+
+[tools."packslip:owenlamont/ryl"."platforms.windows-x64"]
+checksum = "sha256:e56fc06839ca4b0ed0f318a680ab1c059f036f7943b9f216d0fc5119058a2a07"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.32.0/ryl-x86_64-pc-windows-msvc.zip"
+signer = "sigstore-oidc:https://github.com/owenlamont/ryl/.github/workflows/release.yml"
+repository_ids = { repository = "1040735874" }
+
+[tools."packslip:owenlamont/ryl"."platforms.windows-x64-baseline"]
+checksum = "sha256:e56fc06839ca4b0ed0f318a680ab1c059f036f7943b9f216d0fc5119058a2a07"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.32.0/ryl-x86_64-pc-windows-msvc.zip"
+signer = "sigstore-oidc:https://github.com/owenlamont/ryl/.github/workflows/release.yml"
+repository_ids = { repository = "1040735874" }
+
 [[tools.pkl]]
 version = "0.33.2"
 backend = "aqua:apple/pkl"

@@ -25,31 +25,31 @@ name: Cargo Multiplatform Test
 on: # ryl disable-line rule:truthy
   pull_request:
     branches:
+      - dev
       - main
       - master
-      - dev
     paths:
       - .cargo/**
       - .github/workflows/cargo-tests.yml
-      - Cargo.lock
-      - Cargo.toml
       - benches/**
       - build.rs
+      - Cargo.lock
+      - Cargo.toml
       - examples/**
       - src/**
       - tests/**
   push:
     branches:
+      - dev
       - main
       - master
-      - dev
     paths:
       - .cargo/**
       - .github/workflows/cargo-tests.yml
-      - Cargo.lock
-      - Cargo.toml
       - benches/**
       - build.rs
+      - Cargo.lock
+      - Cargo.toml
       - examples/**
       - src/**
       - tests/**

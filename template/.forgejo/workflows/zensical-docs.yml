@@ -30,9 +30,9 @@ name: Docs
 on: # ryl disable-line rule:truthy
   pull_request:
     branches:
+      - dev
       - main
       - master
-      - dev
     paths:
       - .forgejo/workflows/zensical-docs.yml
       - docs/src/**

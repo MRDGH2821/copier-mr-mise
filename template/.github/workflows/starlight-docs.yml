@@ -36,16 +36,16 @@ name: Docs
 on: # ryl disable-line rule:truthy
   pull_request:
     branches:
+      - dev
       - main
       - master
-      - dev
     paths:
       - .github/workflows/starlight-docs.yml
       - astro.config.mjs
       - bun.lock
       - docs/assets/**
-      - docs/content/**
       - docs/content.config.ts
+      - docs/content/**
       - docs/public/**
       - package.json
       - tsconfig.json
@@ -58,8 +58,8 @@ on: # ryl disable-line rule:truthy
       - astro.config.mjs
       - bun.lock
       - docs/assets/**
-      - docs/content/**
       - docs/content.config.ts
+      - docs/content/**
       - docs/public/**
       - package.json
       - tsconfig.json

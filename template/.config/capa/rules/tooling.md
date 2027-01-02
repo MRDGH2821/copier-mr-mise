@@ -60,7 +60,7 @@ should use `inspect_project`, `plan`, safe run tools, paged output, and
 ### CSpell
 
 Use the hk `cspell` step configured in `.config/hk.pkl`. Fix spelling errors
-and add legitimate project terms to `.config/cspell.json` instead of disabling
+and add legitimate project terms to `.config/cspell.yaml` instead of disabling
 the check.
 
 ### Formatting and hooks

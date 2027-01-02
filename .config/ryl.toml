@@ -9,6 +9,7 @@ exclude = [
   "**/pnpm-lock.yaml"
 ]
 line-length = 800
+locale = "en_US.UTF-8"
 
 [files]
 yaml = ["*.yaml", "*.yml"]
@@ -62,6 +63,118 @@ allow-double-quotes-for-escaping = true
 allow-quoted-quotes = true
 quote-type = "any"
 required = "only-when-needed"
+
+[lint.rules.sequence-ordering]
+level = "error"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [
+  ".cspell.config.yaml",
+  ".cspell.config.yml",
+  ".cspell.yaml",
+  ".cspell.yml",
+  "cspell.config.yaml",
+  "cspell.config.yml",
+  "cspell.yaml",
+  "cspell.yml"
+]
+path = "$.words"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [
+  ".cspell.config.yaml",
+  ".cspell.config.yml",
+  ".cspell.yaml",
+  ".cspell.yml",
+  "cspell.config.yaml",
+  "cspell.config.yml",
+  "cspell.yaml",
+  "cspell.yml"
+]
+path = "$.ignorePaths"
+
+[[lint.rules.sequence-ordering.orders]]
+files = ["mega-linter.yml", ".config/mega-linter.yml"]
+path = "$.DISABLE_LINTERS"
+
+[[lint.rules.sequence-ordering.orders]]
+files = ["copier.yml"]
+path = "$._exclude"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".ls-lint.yml"]
+path = "$.ignore"
+
+[[lint.rules.sequence-ordering.orders]]
+by = "id"
+files = [".config/capa/config.yaml"]
+path = "$.skills"
+
+[[lint.rules.sequence-ordering.orders]]
+by = "id"
+files = [".config/capa/config.yaml"]
+path = "$.plugins"
+
+[[lint.rules.sequence-ordering.orders]]
+by = "id"
+files = [".config/capa/config.yaml"]
+path = "$.servers"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".config/capa/config.yaml"]
+path = "$.providers"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".config/mega-linter.yml", "mega-linter.yml"]
+path = "$.ADDITIONAL_EXCLUDED_DIRECTORIES"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [
+  ".forgejo/workflows/*.yml",
+  ".github/workflows/*.yml",
+  "template/.forgejo/workflows/*.yml",
+  "template/.github/workflows/*.yml"
+]
+path = "$.on.pull_request.branches"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [
+  ".forgejo/workflows/*.yml",
+  ".github/workflows/*.yml",
+  "template/.forgejo/workflows/*.yml",
+  "template/.github/workflows/*.yml"
+]
+path = "$.on.push.branches"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [
+  ".forgejo/workflows/*.yml",
+  ".github/workflows/*.yml",
+  "template/.forgejo/workflows/*.yml",
+  "template/.github/workflows/*.yml"
+]
+path = "$.on.pull_request.paths"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [
+  ".forgejo/workflows/*.yml",
+  ".github/workflows/*.yml",
+  "template/.forgejo/workflows/*.yml",
+  "template/.github/workflows/*.yml"
+]
+path = "$.on.push.paths"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".gitlab/workflows/*.yml", "template/.gitlab/workflows/*.yml"]
+path = "$.*.cache.key.files"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".gitlab/workflows/*.yml", "template/.gitlab/workflows/*.yml"]
+path = "$.*.cache.paths"
+
+[[lint.rules.sequence-ordering.orders]]
+files = ["cargo-tests.yml"]
+path = "$.jobs['cargo-test'].strategy.matrix.os"
 
 [lint.rules.truthy]
 level = "warning"

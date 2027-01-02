@@ -18,12 +18,12 @@ mise-check:
   cache:
     key:
       files:
-        - bin/mise
         - .config/mise/config.toml
+        - bin/mise
       prefix: mise-debian13-${MISE_ARCH}
     paths:
-      - .mise/installs/
       - .mise/cache/
+      - .mise/installs/
   image: jdxcode/mise:2026.12.15@sha256:a91c955b883f6ea1f24d595685e2e5d5b59e5c664b90fa9145f309e596ce16e2
   needs:
     - artifacts: true

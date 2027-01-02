@@ -10,18 +10,19 @@ import "./test/helpers.pkl"
 }
 cspell_sort = new Config.Step {
   // {.,} needs hk's empty_alternates(true) glob option. Covers cspell's
-  // supported data-format configs at the project root, in .config/, and in
-  // .vscode/ (via **/). JS/TS config files (cspell.config.js|mjs|cjs|ts|mts|cts)
-  // and commented .jsonc are matched by cspell but not sortable by yq, so they
-  // are deliberately excluded rather than failing the step.
+  // supported non-YAML data-format configs at the project root, in .config/,
+  // and in .vscode/ (via **/). JS/TS config files
+  // (cspell.config.js|mjs|cjs|ts|mts|cts) and commented .jsonc are matched by
+  // cspell but not sortable by yq, and YAML configs (.yaml/.yml) are sorted by
+  // ryl's sequence-ordering rule instead, so they are deliberately excluded.
   glob =
     List(
       // keep-sorted start
-      "**/{.,}cspell.config.{json,jsonc,toml,yaml,yml}",
-      "**/{.,}cspell.{json,jsonc,yaml,yml}",
+      "**/{.,}cspell.config.{json,jsonc,toml}",
+      "**/{.,}cspell.{json,jsonc}",
       "**/{.,}c{S,s}pell.json",
-      "{.,}cspell.config.{json,jsonc,toml,yaml,yml}",
-      "{.,}cspell.{json,jsonc,yaml,yml}",
+      "{.,}cspell.config.{json,jsonc,toml}",
+      "{.,}cspell.{json,jsonc}",
       "{.,}c{S,s}pell.json"
       // keep-sorted end
     )
@@ -72,5 +73,34 @@ cspell_sort = new Config.Step {
 
         """,
       )
+    ["skip yaml config"] =
+      let (
+        yaml =
+          """
+          words:
+            - direnv
+            - Diátaxis
+          ignorePaths:
+            - Z
+            - a
+
+          """
+      )
+        new Config.StepTest {
+          run = "fix"
+          files = null
+          tmpdir = true
+          write {
+            [".cspell.json"] = bad
+            ["cspell.yaml"] = yaml
+          }
+          expect {
+            code = 0
+            files {
+              [".cspell.json"] = good
+              ["cspell.yaml"] = yaml
+            }
+          }
+        }
   }
 }

@@ -1,0 +1,103 @@
+#!/usr/bin/env bun
+//MISE description="Refresh and sort the cspell words list"
+//USAGE flag "--filenames" help="Also check non-gitignored repo file paths"
+//USAGE arg "[config]" help="Path to cspell config file" default=".config/cspell.yaml"
+
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { extname, join, relative, resolve } from "node:path";
+
+const sortKey = (word) =>
+  word.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+const checkFilenames = process.env.usage_filenames === "true";
+const cfg = process.env.usage_config || ".config/cspell.yaml";
+const ext = extname(cfg) || ".json";
+const exclude = relative(process.cwd(), resolve(cfg));
+const td = await mkdtemp(join(tmpdir(), "cspell-refresh-"));
+
+let stdout = "";
+try {
+  const tmp = join(td, `cspell${ext}`);
+  const empty = Bun.spawnSync(["yq", ".words = []", cfg]);
+  if (empty.exitCode !== 0) {
+    process.stderr.write(empty.stderr);
+    process.exit(empty.exitCode);
+  }
+  await writeFile(tmp, empty.stdout);
+
+  const commonArgs = [
+    "cspell",
+    "lint",
+    "--config",
+    tmp,
+    "--root",
+    ".",
+    "--words-only",
+    "--unique",
+    "--quiet",
+    "--no-progress",
+    "--no-summary"
+  ];
+  const result = Bun.spawnSync([
+    ...commonArgs,
+    "--dot",
+    ...(exclude && !exclude.startsWith("..") ? ["--exclude", exclude] : []),
+    "."
+  ]);
+  if (result.exitCode !== 0 && result.exitCode !== 1) {
+    process.stderr.write(result.stderr);
+    process.exit(result.exitCode);
+  }
+  stdout = result.stdout.toString("utf8");
+
+  if (checkFilenames) {
+    const files = Bun.spawnSync([
+      "git",
+      "ls-files",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ]);
+    if (files.exitCode !== 0) {
+      process.stderr.write(files.stderr);
+      process.exit(files.exitCode);
+    }
+    const nameResult = Bun.spawnSync([...commonArgs, "stdin://filenames.txt"], {
+      stdin: files.stdout
+    });
+    if (nameResult.exitCode !== 0 && nameResult.exitCode !== 1) {
+      process.stderr.write(nameResult.stderr);
+      process.exit(nameResult.exitCode);
+    }
+    stdout += `\n${nameResult.stdout.toString("utf8")}`;
+  }
+} finally {
+  await rm(td, { recursive: true, force: true });
+}
+
+const seen = new Map();
+for (const word of stdout.split(/\r?\n/)) {
+  if (!word) continue;
+  const key = sortKey(word);
+  if (!seen.has(key)) seen.set(key, word);
+}
+
+const ordered = [...seen.keys()]
+  .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+  .map((key) => seen.get(key));
+
+// Match ryl's unquoted block sequence style without running hk.
+const expr =
+  ext === ".yaml" || ext === ".yml"
+    ? '.words = env(WORDS) | .words style="" | .words[] style=""'
+    : ".words = env(WORDS)";
+
+const write = Bun.spawnSync(["yq", "-i", expr, cfg], {
+  env: { ...process.env, WORDS: JSON.stringify(ordered) },
+  stdout: "inherit",
+  stderr: "inherit"
+});
+if (write.exitCode !== 0) process.exit(write.exitCode);
+
+console.log(`Updated ${cfg} with ${ordered.length} words`);

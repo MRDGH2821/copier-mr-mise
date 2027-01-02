@@ -228,8 +228,8 @@ test("renders both docs engines across providers and keeps them mutually exclusi
                   "astro.config.mjs",
                   "bun.lock",
                   "docs/assets/**",
-                  "docs/content/**",
                   "docs/content.config.ts",
+                  "docs/content/**",
                   "docs/public/**",
                   "package.json",
                   "tsconfig.json"
@@ -429,8 +429,8 @@ test("repo-root starlight-docs workflow excludes .config and mise lockfile paths
     "astro.config.mjs",
     "bun.lock",
     "docs/assets/**",
-    "docs/content/**",
     "docs/content.config.ts",
+    "docs/content/**",
     "docs/public/**",
     "package.json",
     "tsconfig.json"
