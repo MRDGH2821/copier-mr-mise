@@ -93,5 +93,13 @@ files = [
 ]
 path = "$.ignorePaths"
 
+[[lint.rules.sequence-ordering.orders]]
+files = ["mega-linter.yml"]
+path = "$.DISABLE_LINTERS"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".ls-lint.yml"]
+path = "$.ignore"
+
 [lint.rules.truthy]
 level = "warning"
