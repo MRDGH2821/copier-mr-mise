@@ -9,6 +9,7 @@ exclude = [
   "**/pnpm-lock.yaml"
 ]
 line-length = 800
+locale = "en_US.UTF-8"
 
 [files]
 yaml = ["*.yaml", "*.yml"]
@@ -62,6 +63,35 @@ allow-double-quotes-for-escaping = true
 allow-quoted-quotes = true
 quote-type = "any"
 required = "only-when-needed"
+
+[lint.rules.sequence-ordering]
+level = "error"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [
+  ".cspell.config.yaml",
+  ".cspell.config.yml",
+  ".cspell.yaml",
+  ".cspell.yml",
+  "cspell.config.yaml",
+  "cspell.config.yml",
+  "cspell.yaml",
+  "cspell.yml"
+]
+path = "$.words"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [
+  ".cspell.config.yaml",
+  ".cspell.config.yml",
+  ".cspell.yaml",
+  ".cspell.yml",
+  "cspell.config.yaml",
+  "cspell.config.yml",
+  "cspell.yaml",
+  "cspell.yml"
+]
+path = "$.ignorePaths"
 
 [lint.rules.truthy]
 level = "warning"
