@@ -69,6 +69,7 @@ words:
   - msvc
   - multica
   - nesac
+  - NFKD
   - nixpkgs
   - NOCOMMIT
   - nomock
@@ -95,6 +96,7 @@ words:
   - rignore
   - robgonnella
   - rumdl
+  - slugified
   - stefanzweifel
   - templatify
   - Tera
