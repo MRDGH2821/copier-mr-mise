@@ -105,5 +105,28 @@ path = "$._exclude"
 files = [".ls-lint.yml"]
 path = "$.ignore"
 
+[[lint.rules.sequence-ordering.orders]]
+by = "id"
+files = [".config/capa/config.yaml"]
+path = "$.skills"
+
+[[lint.rules.sequence-ordering.orders]]
+by = "id"
+files = [".config/capa/config.yaml"]
+path = "$.plugins"
+
+[[lint.rules.sequence-ordering.orders]]
+by = "id"
+files = [".config/capa/config.yaml"]
+path = "$.servers"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".config/capa/config.yaml"]
+path = "$.providers"
+
+[[lint.rules.sequence-ordering.orders]]
+files = [".config/mega-linter.yml", "mega-linter.yml"]
+path = "$.ADDITIONAL_EXCLUDED_DIRECTORIES"
+
 [lint.rules.truthy]
 level = "warning"
