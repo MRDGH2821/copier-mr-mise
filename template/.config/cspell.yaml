@@ -24,7 +24,6 @@ noConfigSearch: true
 useGitignore: true
 version: "0.2"
 words:
-  - amelnagdy
   - andrej
   - anodizer
   - artipacked

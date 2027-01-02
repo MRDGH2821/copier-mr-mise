@@ -95,7 +95,6 @@ words:
   - rignore
   - robgonnella
   - rumdl
-  - starlight-versions
   - stefanzweifel
   - templatify
   - Tera
@@ -103,7 +102,7 @@ words:
   - topo
   - treefmt
   - twemoji
-  - twpm
+  - TWPM
   - Typst
   - unindexed
   - venv
