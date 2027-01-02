@@ -91,12 +91,14 @@ The skill sets `disable-model-invocation: true`. Start it with the slash command
 /prepare-release
 ```
 
-The skill uses four steps:
+The skill uses five steps:
 
-1. Choose **release** or **pre-release**. Release uses `cog bump --auto` and the branch `chore/release-<version>`. Pre-release uses `cog bump --auto --pre` (optional pattern) and the branch `chore/pre-release-<version>`. The skill runs the bump command with `--dry-run` to get `<version>`.
-2. It creates that branch from the current branch. When `HEAD` is detached, the base branch is `main`.
-3. It runs `tag-message` and shows the mode, the base branch, `<version>`, the branch name, and the drafted message.
-4. It asks you to confirm before it runs the bump with `--annotated`, pushes the refs, and opens a pull request.
+1. Choose **release** or **pre-release**. Release uses `cog bump --auto` and the branch `chore/release-<version>`. Pre-release uses `cog bump --auto --pre` (optional pattern) and the branch `chore/pre-release-<version>`. The skill runs the bump command with `--dry-run` to get `<version>` and applies the project's branch naming rules.
+2. Run `scripts/branch-action.sh` to create or resume `<branch>`. When resuming an existing release branch, it asks for the original base branch to use for the pull request. When `HEAD` is detached on a new release, the base branch is `main`.
+3. Check Docs source when `docs/` exists: list commits touching Docs source since the latest signed `v*` tag (or the last 36 hours if none exist). For Starlight projects with `starlight-versions`, it verifies that `docs/content/docs/<slug>/` and `docs/content/versions/<slug>.json` exist before continuing.
+   It does not copy Docs source or run `accuracy-verifier`. After a signed pre-release `v*` tag, it asks which next signed tag the Next-release Docs source must describe.
+4. Run `tag-message` and show the release mode, base branch, `<version>`, branch name, and drafted message.
+5. Ask you to confirm before running `cog bump --annotated`, pushing refs, and opening a pull request. For Starlight projects, it reminds you to update the Next-release Docs source on the same release branch after the bump.
 
 ## 5. File template feedback
 

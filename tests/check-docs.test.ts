@@ -1,5 +1,12 @@
 import { expect, test } from "bun:test";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import {
+  chmod,
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  writeFile
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
@@ -463,6 +470,28 @@ test("reports multi-finding drift across all invariant categories", async () => 
     expect(findings.some((f) => f.includes("[capa-servers]"))).toBe(true);
     expect(findings.some((f) => f.includes("[capa-plugins]"))).toBe(true);
     expect(findings.some((f) => f.includes("[capa-skills]"))).toBe(true);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("reports undocumented mise file tasks under tasks/", async () => {
+  const root = await mkdtemp(join(tmpdir(), "check-docs-file-tasks-"));
+  try {
+    const files = makeCleanFixture();
+    files["template/.config/mise/tasks/cspell/refresh"] =
+      "#!/usr/bin/env bun\n";
+    files[".config/mise/tasks/cspell/refresh"] = "#!/usr/bin/env bun\n";
+    await writeFiles(root, files);
+    await chmod(
+      join(root, "template/.config/mise/tasks/cspell/refresh"),
+      0o755
+    );
+    await chmod(join(root, ".config/mise/tasks/cspell/refresh"), 0o755);
+    const findings = await checkDocs(root);
+    expect(findings).toContain(
+      "[mise-tasks-generated] missing from tooling-and-tasks.md: `cspell:refresh` (present in template/.config/mise)"
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }
