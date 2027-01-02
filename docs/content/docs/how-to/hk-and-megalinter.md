@@ -5,7 +5,7 @@ title: Work with hk Hooks and MegaLinter
 
 A generated project runs [hk](https://hk.jdx.dev/) as Git hooks and `mise` tasks, and [MegaLinter](https://megalinter.io/) in CI. This page describes the everyday loop — run the checks, apply the fixes, and recover from the failures you are most likely to hit — without bypassing a check.
 
-Paths are the ones in a generated project (`.config/hk.pkl`, `.config/cspell.json`, and so on). The template definition keeps the corresponding files under `template/` (some as Jinja templates); if you are changing the template itself, see [Test and Sync Template Changes](/copier-mr-mise/how-to/maintain-template/).
+Paths are the ones in a generated project (`.config/hk.pkl`, `.config/cspell.yaml`, and so on). The template definition keeps the corresponding files under `template/` (some as Jinja templates); if you are changing the template itself, see [Test and Sync Template Changes](/copier-mr-mise/how-to/maintain-template/).
 
 ## The check loop
 
@@ -39,7 +39,7 @@ In the template repository itself, `mise run check` also regenerates and tests t
 
 ### cspell
 
-The spell checker for code and text is configured in `.config/cspell.json`. It sets `language = "en,en-GB"`, allows compound words, reads `.gitignore`, and ignores paths such as `node_modules`, lockfiles, `.mise`, `megalinter-reports`, and `report`.
+The spell checker for code and text is configured in `.config/cspell.yaml`. It sets `language = "en,en-GB"`, allows compound words, reads `.gitignore`, and ignores paths such as `node_modules`, lockfiles, `.mise`, `megalinter-reports`, and `report`.
 
 When cspell finds an unknown word, the error names the file, line, column, and word:
 
@@ -47,11 +47,13 @@ When cspell finds an unknown word, the error names the file, line, column, and w
 path/to/file.md:12:5 - Unknown word (acme)
 ```
 
-Add legitimate project terms to the `words` array in `.config/cspell.json`. Keep that array sorted case-insensitively: the `cspell-sort` step runs `yq` with `.words |= sort_by(downcase)` (and the same for `ignorePaths`). The sort step is fix-only, so `hk check` does not fail on ordering; run a fix pass to sort the file:
+Add legitimate project terms to the `words` list in `.config/cspell.yaml`. Keep `words` and `ignorePaths` sorted with `ryl`'s `sequence-ordering` rule (case- and accent-normalized via `locale = "en_US.UTF-8"` in `.config/ryl.toml`):
 
 ```sh
-hk fix --step cspell-sort .config/cspell.json
+hk fix --step ryl .config/cspell.yaml
 ```
+
+For JSON, JSONC, and TOML cspell configs, the fix-only `cspell-sort` step runs `yq` with `.words |= sort_by(downcase)` (and the same for `ignorePaths`).
 
 `key-sort` sorts the keys of JSON objects, and `toml-sort` sorts TOML tables and keys. The `cspell` step runs `cspell lint --no-progress --no-summary --no-must-find-files --file {{files}}`; a separate `cspell` step in the `commit-msg` hook checks the message with the same tool, so a typo in a commit message is caught there.
 
@@ -238,7 +240,7 @@ When CI fails but `mise run check` passes, compare the MegaLinter report with `.
 | `Cannot commit directly to protected branch 'main'` | `no-commit-to-branch`       | Move the work to a feature branch.                                                       |
 | `Commit scope '...' not allowed`                    | `cocogitto-commit-msg`      | Use a scope from `cog.toml`, or omit the scope.                                          |
 | `Invalid commit type: '...'`                        | `check-conventional-commit` | Use one of the allowed types.                                                            |
-| `Unknown word (...)`                                | `cspell`                    | Fix the word or add it to `.config/cspell.json` `words`, sorted.                         |
+| `Unknown word (...)`                                | `cspell`                    | Fix the word or add it to `.config/cspell.yaml` `words`, sorted.                         |
 | typos output                                        | `typos`                     | Fix the misspelling, or configure it in `.typos.toml`.                                   |
 | `[MD013] Line length ... exceeds 400`               | `rumdl`                     | Wrap or restructure the line, or adjust the MD013 setting.                               |
 | `failed for '.ts' rules: kebabcase`                 | `ls-lint`                   | Rename the file with hyphens, not underscores.                                           |

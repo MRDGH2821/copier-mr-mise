@@ -150,7 +150,7 @@ For a smaller formatting change, pass the affected files to
 lives in `AGENTS.md`, when that file exists.
 
 Fix hook failures and retry without bypassing the hooks.
-Correct spelling errors. Add legitimate project terms to `.config/cspell.json`.
+Correct spelling errors. Add legitimate project terms to `.config/cspell.yaml`.
 CI also runs MegaLinter. Read its reports and `.config/mega-linter.yml` when a check fails.
 
 ## Releases

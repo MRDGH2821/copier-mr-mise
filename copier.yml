@@ -80,12 +80,18 @@ _migrations:
         mv .config/capa/config.toml .copier-migration-capa-config.yaml
         mise exec --no-deps yq -- yq -i -p toml -o yaml .copier-migration-capa-config.yaml
       fi
+      if [ -e .config/cspell.json ]; then
+        mv .config/cspell.json .copier-migration-cspell.yaml
+        mise exec --no-deps yq -- yq -i -p json -o yaml .copier-migration-cspell.yaml
+      elif [ -e .cspell.json ]; then
+        mv .cspell.json .copier-migration-cspell.yaml
+        mise exec --no-deps yq -- yq -i -p json -o yaml .copier-migration-cspell.yaml
+      fi
     when: "{{ _stage == 'before' }}"
   - command: |
       set -e
       stage() { if [ -e "$1" ]; then mv "$1" "$2"; fi; }
       stage cliff.toml .copier-migration-cliff.toml
-      stage .cspell.json .copier-migration-cspell.json
       stage hk.pkl .copier-migration-hk.pkl
       stage .rumdl.toml .copier-migration-rumdl.toml
       stage .ryl.toml .copier-migration-ryl.toml
@@ -139,7 +145,6 @@ _migrations:
         fi
       }
       restore .copier-migration-cliff.toml .config/cliff.toml
-      restore .copier-migration-cspell.json .config/cspell.json
       restore .copier-migration-hk.pkl .config/hk.pkl
       restore .copier-migration-rumdl.toml .config/rumdl.toml
       restore .copier-migration-ryl.toml .config/ryl.toml
@@ -157,13 +162,14 @@ _migrations:
         done
         rm -rf .copier-migration-capabilities
       fi
-      for f in .copier-migration-capabilities.yaml .copier-migration-capa-config.yaml; do
+      for f in .copier-migration-capabilities.yaml .copier-migration-capa-config.yaml .copier-migration-cspell.yaml; do
         if [ -e "$f" ]; then
           mise exec --no-deps aqua:owenlamont/ryl -- ryl format "$f"
         fi
       done
       restore .copier-migration-capabilities.yaml .config/capa/config.yaml
       restore .copier-migration-capa-config.yaml .config/capa/config.yaml
+      restore .copier-migration-cspell.yaml .config/cspell.yaml
       rm -f .yamlfix.toml .yamllint.yml .yamllint.yaml .yamllint .github/workflows/cocogitto.yml .github/workflows/treefmt.yml apm.yml apm.lock.yaml .treefmt.toml .config/treefmt.toml
     when: "{{ _stage == 'after' }}"
 _min_copier_version: 9.3.0

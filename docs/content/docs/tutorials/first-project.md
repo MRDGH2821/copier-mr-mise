@@ -123,9 +123,9 @@ git commit -m "chore: initial scaffold from copier-mr-mise"
 
 ### Unknown project terms
 
-The spelling step runs `cspell`. It uses the `words` array in `.config/cspell.json`.
+The spelling step runs `cspell`. It uses the `words` list in `.config/cspell.yaml`.
 
-When cspell reports a project term it does not know, add that term to `words`. The `cspell-sort` step orders the array on a later fix. Run `hk check --all` again.
+When cspell reports a project term it does not know, add that term to `words`. Run `hk fix --step ryl .config/cspell.yaml` to sort the list, then run `hk check --all` again.
 
 The `commit-msg` hook also runs cspell on the commit message. Add the term to the same `words` array when the message is the text that failed.
 
