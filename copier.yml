@@ -69,21 +69,21 @@ _migrations:
   - command: |
       set -e
       if [ -e .yamlfix.toml ] || [ -e .yamllint.yml ] || [ -e .yamllint.yaml ] || [ -e .yamllint ]; then
-        mise exec --no-deps aqua:owenlamont/ryl@latest -- ryl --migrate-configs --migrate-stdout > .copier-migration-ryl-migrated.toml
+        MISE_IGNORED_CONFIG_PATHS="$PWD" mise exec --no-deps packslip:owenlamont/ryl@latest -- ryl --migrate-configs --migrate-stdout > .copier-migration-ryl-migrated.toml
         if [ ! -s .copier-migration-ryl-migrated.toml ]; then
           rm -f .copier-migration-ryl-migrated.toml
         fi
       fi
       if [ -e .config/capa/config.toml ]; then
         mv .config/capa/config.toml .copier-migration-capa-config.yaml
-        mise exec --no-deps yq -- yq -i -p toml -o yaml .copier-migration-capa-config.yaml
+        MISE_IGNORED_CONFIG_PATHS="$PWD" mise exec --no-deps yq -- yq -i -p toml -o yaml .copier-migration-capa-config.yaml
       fi
       if [ -e .config/cspell.json ]; then
         mv .config/cspell.json .copier-migration-cspell.yaml
-        mise exec --no-deps yq -- yq -i -p json -o yaml .copier-migration-cspell.yaml
+        MISE_IGNORED_CONFIG_PATHS="$PWD" mise exec --no-deps yq -- yq -i -p json -o yaml .copier-migration-cspell.yaml
       elif [ -e .cspell.json ]; then
         mv .cspell.json .copier-migration-cspell.yaml
-        mise exec --no-deps yq -- yq -i -p json -o yaml .copier-migration-cspell.yaml
+        MISE_IGNORED_CONFIG_PATHS="$PWD" mise exec --no-deps yq -- yq -i -p json -o yaml .copier-migration-cspell.yaml
       fi
     when: "{{ _stage == 'before' }}"
   - command: |
@@ -95,7 +95,14 @@ _migrations:
       stage .ryl.toml .copier-migration-ryl.toml
       stage typos.toml .copier-migration-typos.toml
       stage .jscpd.json .copier-migration-jscpd.json
-      stage mise.toml .copier-migration-mise.toml
+      stage .mega-linter.yml .copier-migration-mega-linter.yml
+      stage .config/mise/mise.toml .copier-migration-mise.toml
+      if [ ! -e .copier-migration-mise.toml ]; then
+        stage mise.toml .copier-migration-mise.toml
+      fi
+      stage .forgejo/workflows/docs.yml .copier-migration-forgejo-docs.yml
+      stage .github/workflows/docs.yml .copier-migration-github-docs.yml
+      stage .gitlab/workflows/docs.yml .copier-migration-gitlab-docs.yml
       stage capabilities.yaml .copier-migration-capabilities.yaml
       if [ -d .config/capabilities ]; then
         mv .config/capabilities .copier-migration-capabilities
@@ -149,6 +156,10 @@ _migrations:
       restore .copier-migration-ryl-migrated.toml .config/ryl.toml
       restore .copier-migration-typos.toml .typos.toml
       restore .copier-migration-jscpd.json .config/jscpd.json
+      restore .copier-migration-mega-linter.yml .config/mega-linter.yml
+      restore .copier-migration-forgejo-docs.yml .forgejo/workflows/zensical-docs.yml
+      restore .copier-migration-github-docs.yml .github/workflows/zensical-docs.yml
+      restore .copier-migration-gitlab-docs.yml .gitlab/workflows/zensical-docs.yml
       if [ -e .copier-migration-mise.toml ]; then
         restore .copier-migration-mise.toml .config/mise/config.toml
         rm -rf .mise/locks
@@ -156,13 +167,17 @@ _migrations:
       fi
       if [ -d .copier-migration-capabilities ]; then
         find .copier-migration-capabilities \( -type f -o -type l \) | while IFS= read -r src; do
-          restore "$src" ".config/capa/${src#.copier-migration-capabilities/}"
+          rel="${src#.copier-migration-capabilities/}"
+          if [ "$rel" = "rules/ai-co-author.md" ]; then
+            rel="rules/ai-attribution.md"
+          fi
+          restore "$src" ".config/capa/$rel"
         done
         rm -rf .copier-migration-capabilities
       fi
       for f in .copier-migration-capabilities.yaml .copier-migration-capa-config.yaml .copier-migration-cspell.yaml; do
         if [ -e "$f" ]; then
-          mise exec --no-deps aqua:owenlamont/ryl -- ryl format "$f"
+          MISE_IGNORED_CONFIG_PATHS="$PWD" mise exec --no-deps packslip:owenlamont/ryl@latest -- ryl format "$f"
         fi
       done
       restore .copier-migration-capabilities.yaml .config/capa/config.yaml
