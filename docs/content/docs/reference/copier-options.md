@@ -61,7 +61,8 @@ Copier requires `>= 9.3.0` (`_min_copier_version`). `_envops` keeps trailing new
   `starlight-docs.yml` workflow. Its `astro.config.mjs` has a `__FILL_ME_IN__`
   `site` placeholder and a `base` derived from `q000_project_slug`.
   Starlight projects also install `starlight-versions` and start with an empty
-  `versions` list. With `q010_use_ai`, they also get the `versioned-docs` rule.
+  `versions` list; the plugin is enabled when that list is nonempty. With
+  `q010_use_ai`, they also get the `versioned-docs` rule.
 - `q002_docs_engine=zensical` adds `.config/mise/conf.d/zensical-docs.toml`
   (`pypi:zensical` pin, `docs` task = `zensical serve`), `zensical.toml` with
   `docs_dir = "docs/src"` and a `site_url` placeholder, `docs/src/index.md`,

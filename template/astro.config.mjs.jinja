@@ -3,6 +3,9 @@ import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 import starlightVersions from "starlight-versions";
 
+/** @type {import("starlight-versions").StarlightVersionsUserConfig["versions"]} */
+const versions = [];
+
 // https://astro.build/config
 export default defineConfig({
   srcDir: "./docs",
@@ -17,11 +20,7 @@ export default defineConfig({
   base: "/{{ q000_project_slug }}",
   integrations: [
     starlight({
-      plugins: [
-        starlightVersions({
-          versions: []
-        })
-      ],
+      plugins: versions.length ? [starlightVersions({ versions })] : [],
       title: "{{ q000_project_name }}",
       sidebar: [
         { label: "Home", slug: "index" },

@@ -1,6 +1,6 @@
 version: 1
 generator: capa@3.1.2
-generatedAt: '2026-12-31T07:47:19.506Z'
+generatedAt: '2027-01-02T03:18:20.127Z'
 skills:
   - id: accuracy-verifier
     source: github
@@ -267,7 +267,7 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 012490836211ac88b52854a5df2539bde6e6b32b
+    resolvedRef: 00dfa686806a8437c40fb2b5584c229f1864ca3a
     resolvedVersion: null
     manifestName: paad
     manifestVersion: 2.1.0

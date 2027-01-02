@@ -10,5 +10,5 @@ When this project uses the Starlight Docs engine and `starlight-versions`:
 - Before `prepare-release` bumps manifests, freeze the upcoming Docs version on the release branch: set the live label to the upcoming tag, add the slug, run `docs:build`, restore a final newline on copied Markdown if the plugin stripped it, and commit the copied Docs version.
 - After the bump, update the Next-release Docs source on the same release branch so later work describes the next release.
 - After a signed pre-release `v*` tag, ask which next signed tag the Next-release Docs source must describe.
-- `prepare-release` checks `docs/` commits and Starlight Docs version files. It does not copy Docs source and does not run `accuracy-verifier`.
+- `prepare-release` checks Docs source commits and requires Starlight Docs version files. If files are missing, commit the frozen version and re-run the skill on the same release branch. It does not copy Docs source or run `accuracy-verifier`.
 - Use `accuracy-verifier` when you need to check Docs claims against the matching codebase.
